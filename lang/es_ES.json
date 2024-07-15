@@ -1,0 +1,49 @@
+{
+    "onbording" : {
+        "skip" : "Saltar",
+        "register" : "Registrar",
+        "login" : "Iniciar sesion",
+        "text1" : "Como socios, trabajamos con un equipo integral, con diversas capacidades y habilidades, quienes a lo largo de los años han aprendido a crear sinergia, para brindar a nuestros clientes los resultados más satisfactorios en sus proyectos de construcción, realizando cada trabajo con amor y dedicación, como si fuera parte de nosotros mismos.",
+        "text2" : "Son más de 18 años de trabajo, aprendizaje y crecimiento, no hay límites mientras haya algo nuevo que explorar, estamos listos para construir tu sueño, desde lo más básico hasta lo más complejo, podemos hacerlo realidad. Somos tu mejor aliado en cada proyecto, crecemos juntos, construimos futuro.",
+        "text3" : "Una empresa guiada por valores como: compromiso, responsabilidad, excelencia y diligencia, que nos han permitido alcanzar los más altos estándares de trabajo y servicio que se pueden requerir en la industria de la construcción americana."
+    },
+    "login" : {
+        "hello": "¡Hola!",
+        "wellcome": "Bienvenido, te hemos extrañado por mucho tiempo.",
+        "email" : "Correo electronico",
+        "password" : "Contraseña",
+        "forgot" : "¿ Olvido la contraseña ?",
+        "login" : "Iniciar sesion",
+        "account" : "¿No tienes cuenta?",
+        "signup" : "Registrate",
+        "or" : "O continua con",
+        "save" : "Enviar",
+        "email_alert" : "Ingresa tu correo",
+        "response_email" : "Recibiras un correo con los pasos para recuperar tu contraseña",
+        "error_email" : "Ingresa un correo valido",
+        "pass_error" : "La contraseña debe tener minimo 8 caracteres",
+        "fill" : "Debes llenar todos los campos",
+        "wrong" : "Correo electrinco o contraseña incorrecto",
+        "error" : "Ocurrio un error"
+    },
+    "register" : {
+        "hello": "¡Hola!",
+        "wellcome": "Bienvenido, te hemos extrañado por mucho tiempo.",
+        "email" : "Correo electronico",
+        "password" : "Contraseña",
+        "name" : "Nombres",
+        "lastname" : "Apellidos",
+        "phone" : "Numero de telefono",
+        "register" : "Registrar",
+        "user_type" : "Tipo de usuario",
+        "account" : "¿Ya tienes cuenta?",
+        "signup" : "Ingresar",
+        "companyId" : "Id de la empresa",
+        "error_email" : "Ingresa un correo valido",
+        "fill" : "Debes llenar todos los campos",
+        "succes_title" : "Bien hecho",
+        "succes_subtitle" : "Usuario registrado correctamente",
+        "pass_error" : "La contraseña debe tener minimo 8 caracteres",
+        "companyId_error" : "Id de la empresa incorrecto"
+    }
+}

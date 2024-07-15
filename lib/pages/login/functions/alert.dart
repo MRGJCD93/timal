@@ -1,0 +1,150 @@
+import 'package:flutter/material.dart';
+import 'package:quickalert/models/quickalert_type.dart';
+import 'package:quickalert/widgets/quickalert_dialog.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:timal/pages/login/functions/pocketbase.dart';
+import 'package:timal/pages/menu/menu.dart';
+
+void forgotFunctionAlert(
+  dynamic context,
+  dynamic langdata,
+) {
+  String emailRecovery = '';
+  QuickAlert.show(
+    context: context,
+    type: QuickAlertType.warning,
+    barrierDismissible: true,
+    confirmBtnText: langdata.getValue(route: ['save']),
+    confirmBtnTextStyle: const TextStyle(
+      color: Colors.black,
+    ),
+    confirmBtnColor: const Color.fromARGB(245, 251, 200, 139),
+    title: langdata.getValue(route: ['email']),
+    text: '',
+    widget: TextFormField(
+      decoration: InputDecoration(
+        alignLabelWithHint: true,
+        hintText: langdata.getValue(route: ['email_alert']),
+        prefixIcon: const Icon(
+          Icons.email,
+        ),
+      ),
+      textInputAction: TextInputAction.next,
+      keyboardType: TextInputType.phone,
+      onChanged: (value) => {
+        emailRecovery = value,
+      },
+    ),
+    onConfirmBtnTap: () async {
+      if (emailRecovery.length < 5) {
+        await QuickAlert.show(
+          context: context,
+          type: QuickAlertType.error,
+          text: langdata.getValue(route: ['error_email']),
+          confirmBtnText: 'OK',
+          confirmBtnTextStyle: const TextStyle(
+            color: Colors.black,
+          ),
+          confirmBtnColor: const Color.fromARGB(245, 251, 200, 139),
+        );
+        return;
+      } else {
+        recoveryPass(emailRecovery);
+      }
+      Navigator.pop(context);
+      await Future.delayed(const Duration(milliseconds: 1000));
+      await QuickAlert.show(
+        // ignore: use_build_context_synchronously
+        context: context,
+        type: QuickAlertType.success,
+        text: langdata.getValue(route: ['response_email']),
+        confirmBtnText: 'OK',
+        confirmBtnTextStyle: const TextStyle(
+          color: Colors.black,
+        ),
+        confirmBtnColor: const Color.fromARGB(245, 251, 200, 139),
+      );
+    },
+  );
+}
+
+Future<void> loginFunctionAlert(
+  String user,
+  String pass,
+  dynamic context,
+  dynamic langdata,
+) async {
+  if (isValidEmail(user)) {
+    if (isValidLength(pass, 1) && isValidLength(user, 1)) {
+      final res = await loginFunction(
+        user,
+        pass,
+      );
+      if (res.toString() == 'error') {
+        QuickAlert.show(
+          // ignore: use_build_context_synchronously
+          context: context,
+          type: QuickAlertType.error,
+          title: "Error",
+          text: langdata.getValue(route: ['wrong']),
+          confirmBtnText: 'OK',
+          confirmBtnTextStyle: const TextStyle(
+            color: Colors.black,
+          ),
+          confirmBtnColor: const Color.fromARGB(245, 251, 200, 139),
+        );
+      } else {
+        final SharedPreferences prefs = await SharedPreferences.getInstance();
+        final bool? loginPage = prefs.getBool('loginpage');
+        if (loginPage.toString() == 'true') {
+          //
+          Navigator.push(
+            // ignore: use_build_context_synchronously
+            context,
+            MaterialPageRoute(
+              builder: (context) => const MenuPage(),
+            ),
+          );
+          //
+        } else {
+          QuickAlert.show(
+            // ignore: use_build_context_synchronously
+            context: context,
+            type: QuickAlertType.error,
+            title: "Error",
+            text: langdata.getValue(route: ['error']),
+            confirmBtnText: 'OK',
+            confirmBtnTextStyle: const TextStyle(
+              color: Colors.black,
+            ),
+            confirmBtnColor: const Color.fromARGB(245, 251, 200, 139),
+          );
+        }
+      }
+    } else {
+      QuickAlert.show(
+        context: context,
+        type: QuickAlertType.error,
+        title: 'Error',
+        text: langdata.getValue(route: ['fill']),
+        confirmBtnText: 'OK',
+        confirmBtnTextStyle: const TextStyle(
+          color: Colors.black,
+        ),
+        confirmBtnColor: const Color.fromARGB(245, 251, 200, 139),
+      );
+    }
+  } else {
+    QuickAlert.show(
+      context: context,
+      type: QuickAlertType.error,
+      title: 'Error',
+      text: langdata.getValue(route: ['error_email']),
+      confirmBtnText: 'OK',
+      confirmBtnTextStyle: const TextStyle(
+        color: Colors.black,
+      ),
+      confirmBtnColor: const Color.fromARGB(245, 251, 200, 139),
+    );
+  }
+}

@@ -1,0 +1,39 @@
+import 'package:pocketbase/pocketbase.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+final pb = PocketBase(dotenv.env['URL'].toString());
+
+bool isValidEmail(String email) {
+  // Expresión regular para validar el correo electrónico
+  final RegExp emailRegex = RegExp(r'^[^@]+@[^@]+\.[^@]+');
+  return emailRegex.hasMatch(email);
+}
+
+bool isValidLength(String text, int minLength) {
+  // Verifica si la longitud del texto está dentro del rango permitido
+  return text.length >= minLength;
+}
+
+Future<dynamic> loginFunction(String user, String pass) async {
+  try {
+    final authData = await pb.collection('users').authWithPassword(
+          user,
+          pass,
+        );
+
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    await prefs.setBool('loginpage', true);
+    await prefs.setString('token', pb.authStore.token);
+    await prefs.setString('model', pb.authStore.model.id);
+    await prefs.setString('email', user);
+
+    return authData;
+  } catch (e) {
+    return 'error';
+  }
+}
+
+Future<void> recoveryPass(String user) async {
+  await pb.collection('users').requestPasswordReset(user);
+}

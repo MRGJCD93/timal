@@ -1,0 +1,49 @@
+{
+    "onbording" : {
+        "skip" : "Skip",
+        "register" : "Register",
+        "login" : "Login",
+        "text1" : "As partners, we work with a comprehensive team, with diverse capabilities and skills, who over the years have learned to create synergy, to provide our clients with the most satisfactory results in their construction projects, carrying out each job with love and dedication, as if it were part of ourselves.",
+        "text2" : "There are more than 18 years of work, learning and growth, there are no limits as long as there is something new to explore, we are ready to build your dream, from the most basic to the most complex, we can make it happen. We are your best ally in each project, we grow together, we build futures.",
+        "text3" : "A company guided by values ​​such as: commitment, responsibility, excellence, and diligence, which have allowed us to achieve the highest standards of work and service that may be required in the American construction industry."
+    },
+    "login" : {
+        "hello": "Hello!",
+        "wellcome": "Welcome back, you have been missed for long time.",
+        "email" : "Email address",
+        "password" : "Password",
+        "forgot" : "Forgot password ?",
+        "login" : "Login",
+        "account" : "Dont`t have an account?",
+        "signup" : "Sign up",
+        "or" : "Or continue with",
+        "save" : "Send",
+        "email_alert" : "Enter you email",
+        "response_email" : "You will receive an email with the steps to recover your password",
+        "error_email" : "Please input a valid email",
+        "pass_error" : "The password must have a minimum of 8 characters",
+        "fill" : "You must fill out all the fields",
+        "wrong" : "Wrong email or password",
+        "error" : "An error ocurred"
+    },
+    "register" : {
+        "hello": "Hello!",
+        "wellcome": "Welcome back, you have been missed for long time.",
+        "email" : "Email address",
+        "password" : "Password",
+        "name" : "Name",
+        "lastname" : "Lastname",
+        "phone" : "Contac number",
+        "register" : "Register",
+        "user_type" : "Type user",
+        "account" : "Already have an account?",
+        "signup" : "Sign in",
+        "companyId" : "Company id",
+        "error_email" : "Please input a valid email",
+        "fill" : "You must fill out all the fields",
+        "succes_title" : "Well done",
+        "succes_subtitle" : "Successfully registered user",
+        "pass_error" : "The password must have a minimum of 8 characters",
+        "companyId_error" : "Incorrect company id"
+    }
+}
