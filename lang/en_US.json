@@ -1,4 +1,9 @@
 {
+    "config" : {
+        "iso_code" : "US",
+        "prefix" : "en_US",
+        "title" : "English"
+    },
     "onbording" : {
         "skip" : "Skip",
         "register" : "Register",
@@ -45,5 +50,22 @@
         "succes_subtitle" : "Successfully registered user",
         "pass_error" : "The password must have a minimum of 8 characters",
         "companyId_error" : "Incorrect company id"
+    },
+    "home" : {
+        "welcome" : "Welcome back",
+        "total_earning" : "Total\nprojects",
+        "total_services" : "Pending\nprojects",
+        "end_services" : "Completed\nprojects",
+        "my_services" : "Active\nprojects",
+        "last_projects" : "Last projects",
+        "view_all" : "View all"
+    },
+    "profile" : {
+        "last" : "Last\nupdate",
+        "created" : "Created\naccount",
+        "languaje" : "App languaje",
+        "password" : "Change password",
+        "company" : "Compnay profile",
+        "logout" : "Logout"
     }
 }

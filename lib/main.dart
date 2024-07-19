@@ -1,3 +1,4 @@
+import 'package:fast_cached_network_image/fast_cached_network_image.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
@@ -7,7 +8,9 @@ import 'package:timal/pages/login/login.dart';
 import 'package:timal/pages/menu/menu.dart';
 import 'package:timal/pages/splash/splash.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await FastCachedImageConfig.init(clearCacheAfter: const Duration(days: 15));
   runApp(const MyApp());
 }
 
@@ -71,8 +74,12 @@ class _MyAppState extends State<MyApp> {
           ),
           home: kIsWeb
               ? showLoginPage
-                  ? const MenuPage()
-                  : const LoginPage()
+                  ? MenuPage(
+                      changeLang: changeLang,
+                    )
+                  : LoginPage(
+                      changeLang: changeLang,
+                    )
               : SplashPage(
                   changeLang: changeLang,
                 ),

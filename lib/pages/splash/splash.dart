@@ -50,8 +50,12 @@ class _SplashPageState extends State<SplashPage> {
       gifHeight: 300,
       nextScreen: showOnBordingPage
           ? showLoginPage
-              ? const MenuPage()
-              : const LoginPage()
+              ? MenuPage(
+                  changeLang: widget.changeLang,
+                )
+              : LoginPage(
+                  changeLang: widget.changeLang,
+                )
           : OnBordingPage(
               changeLang: widget.changeLang,
             ),

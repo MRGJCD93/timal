@@ -73,6 +73,7 @@ Future<void> loginFunctionAlert(
   String pass,
   dynamic context,
   dynamic langdata,
+  void Function(String) changeLang,
 ) async {
   if (isValidEmail(user)) {
     if (isValidLength(pass, 1) && isValidLength(user, 1)) {
@@ -98,12 +99,15 @@ Future<void> loginFunctionAlert(
         final bool? loginPage = prefs.getBool('loginpage');
         if (loginPage.toString() == 'true') {
           //
-          Navigator.push(
+          Navigator.pushAndRemoveUntil(
             // ignore: use_build_context_synchronously
             context,
             MaterialPageRoute(
-              builder: (context) => const MenuPage(),
+              builder: (context) => MenuPage(
+                changeLang: changeLang,
+              ),
             ),
+            (Route<dynamic> route) => false,
           );
           //
         } else {

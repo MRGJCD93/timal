@@ -44,6 +44,8 @@ dependencies:
   quickalert: ^1.1.0
   water_drop_nav_bar: ^2.2.2
   easy_sidemenu: ^0.6.0
+  fast_cached_network_image: ^1.2.9
+  fluid_dialog: ^2.0.0
 
 dev_dependencies:
   flutter_test:

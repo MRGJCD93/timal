@@ -9,7 +9,11 @@ import 'package:timal/pages/projects/projects.dart';
 import 'package:water_drop_nav_bar/water_drop_nav_bar.dart';
 
 class MenuPage extends StatefulWidget {
-  const MenuPage({super.key});
+  final void Function(String) changeLang;
+  const MenuPage({
+    super.key,
+    required this.changeLang,
+  });
 
   @override
   State<MenuPage> createState() => _MenuPageState();
@@ -32,6 +36,21 @@ class _MenuPageState extends State<MenuPage> {
   @override
   void dispose() {
     super.dispose();
+  }
+
+  void mobileRouter(int index) {
+    if (kIsWeb) {
+      sideMenu.changePage(index);
+    } else {
+      setState(() {
+        selectedIndex = index;
+      });
+      pageController.animateToPage(
+        selectedIndex,
+        duration: const Duration(milliseconds: 400),
+        curve: Curves.easeOutQuad,
+      );
+    }
   }
 
   @override
@@ -92,7 +111,7 @@ class _MenuPageState extends State<MenuPage> {
                       padding: const EdgeInsets.symmetric(
                           vertical: 4, horizontal: 10),
                       child: Text(
-                        '© Timal',
+                        '© Timal Group',
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontSize: 15,
@@ -212,11 +231,16 @@ class _MenuPageState extends State<MenuPage> {
               Expanded(
                 child: PageView(
                   controller: pageControllerSideMenu,
-                  children: const [
-                    HomePage(),
-                    ProjectsPage(),
-                    NotificationsPage(),
-                    ProfilePage(),
+                  children: [
+                    HomePage(
+                      mobileRouter: mobileRouter,
+                      changeLang: widget.changeLang,
+                    ),
+                    const ProjectsPage(),
+                    const NotificationsPage(),
+                    ProfilePage(
+                      changeLang: widget.changeLang,
+                    ),
                   ],
                 ),
               ),
@@ -234,23 +258,23 @@ class _MenuPageState extends State<MenuPage> {
           body: PageView(
             physics: const NeverScrollableScrollPhysics(),
             controller: pageController,
-            children: const <Widget>[
-              HomePage(),
-              ProjectsPage(),
-              NotificationsPage(),
-              ProfilePage(),
+            children: <Widget>[
+              HomePage(
+                mobileRouter: mobileRouter,
+                changeLang: widget.changeLang,
+              ),
+              const ProjectsPage(),
+              const NotificationsPage(),
+              ProfilePage(
+                changeLang: widget.changeLang,
+              ),
             ],
           ),
           bottomNavigationBar: WaterDropNavBar(
             backgroundColor: Colors.white,
             waterDropColor: const Color.fromARGB(245, 251, 200, 139),
             onItemSelected: (int index) {
-              setState(() {
-                selectedIndex = index;
-              });
-              pageController.animateToPage(selectedIndex,
-                  duration: const Duration(milliseconds: 400),
-                  curve: Curves.easeOutQuad);
+              mobileRouter(index);
             },
             selectedIndex: selectedIndex,
             barItems: <BarItem>[

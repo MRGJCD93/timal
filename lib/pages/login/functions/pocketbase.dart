@@ -17,7 +17,7 @@ bool isValidLength(String text, int minLength) {
 
 Future<dynamic> loginFunction(String user, String pass) async {
   try {
-    final authData = await pb.collection('users').authWithPassword(
+    final dynamic authData = await pb.collection('users').authWithPassword(
           user,
           pass,
         );

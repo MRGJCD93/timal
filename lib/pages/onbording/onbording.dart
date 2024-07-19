@@ -27,7 +27,9 @@ class OnBordingPage extends StatelessWidget {
           Navigator.push(
             context,
             CupertinoPageRoute(
-              builder: (context) => const RegisterPage(),
+              builder: (context) => RegisterPage(
+                changeLang: changeLang,
+              ),
             ),
           );
         },
@@ -55,7 +57,9 @@ class OnBordingPage extends StatelessWidget {
           Navigator.push(
             context,
             CupertinoPageRoute(
-              builder: (context) => const LoginPage(),
+              builder: (context) => LoginPage(
+                changeLang: changeLang,
+              ),
             ),
           );
         },

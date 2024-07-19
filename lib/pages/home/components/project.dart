@@ -1,0 +1,98 @@
+import 'package:fast_cached_network_image/fast_cached_network_image.dart';
+import 'package:flutter/material.dart';
+import 'package:timal/pages/home/functions/utils.dart';
+
+class ProjectComponent extends StatelessWidget {
+  final String img;
+  final String title;
+  final String subtitle;
+  final String id;
+  const ProjectComponent({
+    super.key,
+    required this.img,
+    required this.title,
+    required this.subtitle,
+    required this.id,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: () {
+        goToProjectById(context, id);
+      },
+      child: Container(
+        decoration: BoxDecoration(
+          color: Colors.white,
+          border: Border.all(
+            color: const Color.fromARGB(255, 238, 238, 238),
+          ),
+          borderRadius: const BorderRadius.all(
+            Radius.circular(8),
+          ),
+        ),
+        padding: const EdgeInsets.symmetric(
+          vertical: 10,
+          horizontal: 12,
+        ),
+        margin: const EdgeInsets.symmetric(
+          vertical: 2,
+        ),
+        child: Row(
+          children: [
+            ClipOval(
+              child: FastCachedImage(
+                url: img,
+                height: 60,
+                width: 60,
+                fit: BoxFit.cover,
+                fadeInDuration: const Duration(seconds: 1),
+                errorBuilder: (context, exception, stacktrace) {
+                  return Text(stacktrace.toString());
+                },
+                loadingBuilder: (context, progress) {
+                  return Center(
+                    child: SizedBox(
+                      width: 40,
+                      height: 40,
+                      child: CircularProgressIndicator(
+                        color: Colors.blue[300],
+                        value: progress.progressPercentage.value,
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ),
+            const SizedBox(
+              width: 12,
+            ),
+            Container(
+              margin: const EdgeInsets.symmetric(
+                horizontal: 10,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w600,
+                      fontSize: 16,
+                    ),
+                  ),
+                  Text(
+                    subtitle,
+                    style: const TextStyle(
+                      color: Colors.grey,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

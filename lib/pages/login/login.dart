@@ -5,7 +5,11 @@ import 'package:timal/pages/login/functions/alert.dart';
 import 'package:timal/pages/register/register.dart';
 
 class LoginPage extends StatefulWidget {
-  const LoginPage({super.key});
+  final void Function(String) changeLang;
+  const LoginPage({
+    super.key,
+    required this.changeLang,
+  });
 
   @override
   State<LoginPage> createState() => _LoginPageState();
@@ -214,6 +218,7 @@ class _LoginPageState extends State<LoginPage> {
                               passController.text,
                               context,
                               langdata,
+                              widget.changeLang,
                             );
                             setState(() {
                               loadingbtn = false;
@@ -252,7 +257,9 @@ class _LoginPageState extends State<LoginPage> {
                               Navigator.push(
                                 context,
                                 MaterialPageRoute(
-                                  builder: (context) => const RegisterPage(),
+                                  builder: (context) => RegisterPage(
+                                    changeLang: widget.changeLang,
+                                  ),
                                 ),
                               );
                             },
@@ -539,6 +546,7 @@ class _LoginPageState extends State<LoginPage> {
                           passController.text,
                           context,
                           langdata,
+                          widget.changeLang,
                         );
                         setState(() {
                           loadingbtn = false;
@@ -577,7 +585,9 @@ class _LoginPageState extends State<LoginPage> {
                           Navigator.push(
                             context,
                             MaterialPageRoute(
-                              builder: (context) => const RegisterPage(),
+                              builder: (context) => RegisterPage(
+                                changeLang: widget.changeLang,
+                              ),
                             ),
                           );
                         },

@@ -1,4 +1,9 @@
 {
+    "config" : {
+        "iso_code" : "ES",
+        "prefix" : "es_ES",
+        "title" : "Español"
+    },
     "onbording" : {
         "skip" : "Saltar",
         "register" : "Registrar",
@@ -45,5 +50,22 @@
         "succes_subtitle" : "Usuario registrado correctamente",
         "pass_error" : "La contraseña debe tener minimo 8 caracteres",
         "companyId_error" : "Id de la empresa incorrecto"
+    },
+    "home" : {
+        "welcome" : "Bienvenido",
+        "total_earning" : "Proyectos\ntotales",
+        "total_services" : "Proyectos\npendientes",
+        "end_services" : "Proyectos\ncompletados",
+        "my_services" : "Proyectos\nactivos",
+        "last_projects" : "Ultimos proyectos",
+        "view_all" : "Ver todos"
+    },
+    "profile" : {
+        "last" : "Ultma\nactualizacion",
+        "created" : "Cuenta\ncreada",
+        "languaje" : "Idioma",
+        "password" : "Cambiar contraseña",
+        "company" : "Perfil empresarial",
+        "logout" : "Cerrar sesion"
     }
 }

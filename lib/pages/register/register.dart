@@ -5,7 +5,11 @@ import 'package:timal/pages/login/login.dart';
 import 'package:timal/pages/register/functions/alerts.dart';
 
 class RegisterPage extends StatefulWidget {
-  const RegisterPage({super.key});
+  final void Function(String) changeLang;
+  const RegisterPage({
+    super.key,
+    required this.changeLang,
+  });
 
   @override
   State<RegisterPage> createState() => _RegisterPageState();
@@ -453,7 +457,9 @@ class _RegisterPageState extends State<RegisterPage> {
                             Navigator.push(
                               context,
                               MaterialPageRoute(
-                                builder: (context) => const LoginPage(),
+                                builder: (context) => LoginPage(
+                                  changeLang: widget.changeLang,
+                                ),
                               ),
                             );
                           },
@@ -874,7 +880,9 @@ class _RegisterPageState extends State<RegisterPage> {
                           Navigator.push(
                             context,
                             MaterialPageRoute(
-                              builder: (context) => const LoginPage(),
+                              builder: (context) => LoginPage(
+                                changeLang: widget.changeLang,
+                              ),
                             ),
                           );
                         },
