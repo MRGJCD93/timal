@@ -73,9 +73,33 @@
         "pic_subtitle" : "Imagen actualizada"
     },
     "menu_desktop" : {
-        "company" : "Perfil empresarial"
+        "company" : "Perfil empresarial",
+        "materials" : "Materiales",
+        "permissions" : "Permisos",
+        "logout" : "Cerrar sesion",
+        "profile" : "Perfil",
+        "notifications" : "Notificaciones",
+        "projects" : "Proyectos",
+        "home" : "Inicio"
     },
     "company_profile" : {
-
+        "code" : "Codigo empresarial",
+        "address" : "Direccion",
+        "materials" : "Materiales",
+        "permissions" : "Permisos",
+        "copy" : "Copiado",
+        "name_company" : "Nombre empresarial",
+        "email_company" : "Correo empresarial",
+        "phone_company" : "Telefono empresarial",
+        "saved" : "Guardado",
+        "profile_company_updated" : "Perfil empresarial actualizado",
+        "edit_company_profile" : "Editar perfil empresarial",
+        "save" : "Guardar",
+        "address_company" : "Direccion empresarial",
+        "city_company" : "Ciudad",
+        "state_company" : "Estado o provincia",
+        "country_company" : "Pais",
+        "address_company_updated" : "Direccion empresarial actualizada",
+        "edit_company_address" : "Editar direccion empresarial"
     }
 }

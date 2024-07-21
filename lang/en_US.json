@@ -73,9 +73,33 @@
         "pic_subtitle" : "Updated image"
     },
     "menu_desktop" : {
-        "company" : "Company profile"
+        "company" : "Company profile",
+        "materials" : "Materials",
+        "permissions" : "Worker permissions",
+        "logout" : "Logout",
+        "profile" : "Profile",
+        "notifications" : "Notifications",
+        "projects" : "Projects",
+        "home" : "Home"
     },
     "company_profile" : {
-
+        "code" : "Company code",
+        "address" : "Address",
+        "materials" : "Materials",
+        "permissions" : "Worker permissions",
+        "copy" : "Copied",
+        "name_company" : "Name company",
+        "email_company" : "Email company",
+        "phone_company" : "Phone company",
+        "saved" : "Saved",
+        "profile_company_updated" : "Profile company updated",
+        "edit_company_profile" : "Edit company profile",
+        "save" : "Save",
+        "address_company" : "Address company",
+        "city_company" : "City company",
+        "state_company" : "State company",
+        "country_company" : "Country company",
+        "address_company_updated" : "Address company updated",
+        "edit_company_address" : "Edit company address"
     }
 }

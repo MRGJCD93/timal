@@ -8,11 +8,9 @@ import 'package:timal/pages/profile/functions/utils.dart';
 
 class ProfilePage extends StatefulWidget {
   final void Function(String) changeLang;
-  final void Function(int, {bool desk}) mobileRouter;
   const ProfilePage({
     super.key,
     required this.changeLang,
-    required this.mobileRouter,
   });
 
   @override
@@ -382,43 +380,6 @@ class _ProfilePageState extends State<ProfilePage> {
                                   );
                                 },
                               ),
-                              ListTile(
-                                leading: const Icon(
-                                  Icons.business_outlined,
-                                  size: 28,
-                                ),
-                                title: Text(
-                                  langdata.getValue(route: ['company']),
-                                  style: const TextStyle(
-                                    fontWeight: FontWeight.w600,
-                                  ),
-                                ),
-                                onTap: () {
-                                  goToCompany(
-                                    context,
-                                    langdata.getValue(route: ['company']),
-                                    widget.mobileRouter,
-                                  );
-                                },
-                              ),
-                              ListTile(
-                                leading: const Icon(
-                                  Icons.exit_to_app_outlined,
-                                  size: 28,
-                                ),
-                                title: Text(
-                                  langdata.getValue(route: ['logout']),
-                                  style: const TextStyle(
-                                    fontWeight: FontWeight.w600,
-                                  ),
-                                ),
-                                onTap: () {
-                                  closeSession(
-                                    context,
-                                    widget.changeLang,
-                                  );
-                                },
-                              ),
                             ],
                           ),
                         ),
@@ -762,25 +723,27 @@ class _ProfilePageState extends State<ProfilePage> {
                                   );
                                 },
                               ),
-                              ListTile(
-                                leading: const Icon(
-                                  Icons.business_outlined,
-                                  size: 28,
-                                ),
-                                title: Text(
-                                  langdata.getValue(route: ['company']),
-                                  style: const TextStyle(
-                                    fontWeight: FontWeight.w600,
-                                  ),
-                                ),
-                                onTap: () {
-                                  goToCompany(
-                                    context,
-                                    langdata.getValue(route: ['company']),
-                                    widget.mobileRouter,
-                                  );
-                                },
-                              ),
+                              userData['type'] == 'company'
+                                  ? ListTile(
+                                      leading: const Icon(
+                                        Icons.business_outlined,
+                                        size: 28,
+                                      ),
+                                      title: Text(
+                                        langdata.getValue(route: ['company']),
+                                        style: const TextStyle(
+                                          fontWeight: FontWeight.w600,
+                                        ),
+                                      ),
+                                      onTap: () {
+                                        goToCompany(
+                                          context,
+                                          langdata.getValue(route: ['company']),
+                                          widget.changeLang,
+                                        );
+                                      },
+                                    )
+                                  : Container(),
                               ListTile(
                                 leading: const Icon(
                                   Icons.exit_to_app_outlined,

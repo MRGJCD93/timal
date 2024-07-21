@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:timal/pages/company_profile/company_profile.dart';
 
@@ -12,23 +11,17 @@ String capitalizeFirstLetter(String text) {
 void goToCompany(
   BuildContext context,
   String title,
-  Function(int, {bool desk}) mobileRouter,
+  Function(String) changeLang,
 ) {
   if (context.mounted) {
-    if (kIsWeb) {
-      mobileRouter(
-        4,
-        desk: true,
-      );
-    } else {
-      Navigator.push(
-        context,
-        MaterialPageRoute(
-          builder: (context) => CompanyProfilePage(
-            title: title,
-          ),
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => CompanyProfilePage(
+          title: title,
+          changeLang: changeLang,
         ),
-      );
-    }
+      ),
+    );
   }
 }

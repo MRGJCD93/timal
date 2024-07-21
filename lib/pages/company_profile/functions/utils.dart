@@ -1,0 +1,62 @@
+import 'package:clipboard/clipboard.dart';
+import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:timal/pages/company_profile/functions/alerts.dart';
+import 'package:timal/pages/materials/materials.dart';
+import 'package:timal/pages/permissions/permissions.dart';
+
+String capitalizeFirstLetter(String text) {
+  if (text.isEmpty) {
+    return text;
+  }
+  return text[0].toUpperCase() + text.substring(1).toLowerCase();
+}
+
+void copyFunction(
+  String text,
+  BuildContext context,
+  String title,
+  String subtitle,
+) {
+  FlutterClipboard.copy(text).then(
+    (value) => {
+      successAlert(context, title, subtitle),
+    },
+  );
+}
+
+void goToMaterials(
+  BuildContext context,
+) {
+  if (context.mounted) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => const MaterialsPage(),
+      ),
+    );
+  }
+}
+
+void goToPermissions(
+  BuildContext context,
+) {
+  if (context.mounted) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => const PermissionsPage(),
+      ),
+    );
+  }
+}
+
+Future<dynamic> selectImage() async {
+  final ImagePicker picker = ImagePicker();
+  final XFile? image = await picker.pickImage(source: ImageSource.gallery);
+  if (image == null) {
+    debugPrint('No se seleccionó ningún archivo.');
+    return;
+  }
+  return image;
+}

@@ -184,7 +184,6 @@ Future<void> saveProfilePic(
       confirmBtnColor: const Color.fromARGB(245, 251, 200, 139),
     );
   } catch (e) {
-    print(e.toString());
     QuickAlert.show(
       // ignore: use_build_context_synchronously
       context: context,
