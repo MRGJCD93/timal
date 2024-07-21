@@ -66,6 +66,16 @@
         "languaje" : "Idioma",
         "password" : "Cambiar contraseña",
         "company" : "Perfil empresarial",
-        "logout" : "Cerrar sesion"
+        "logout" : "Cerrar sesion",
+        "email_recovery_title": "Enviado",
+        "email_recovery_subtitle" : "Te enviamos un correo electronico para restaurar tu contraseña",
+        "pic_title" : "Bien hecho",
+        "pic_subtitle" : "Imagen actualizada"
+    },
+    "menu_desktop" : {
+        "company" : "Perfil empresarial"
+    },
+    "company_profile" : {
+
     }
 }

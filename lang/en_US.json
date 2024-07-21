@@ -65,7 +65,17 @@
         "created" : "Created\naccount",
         "languaje" : "App languaje",
         "password" : "Change password",
-        "company" : "Compnay profile",
-        "logout" : "Logout"
+        "company" : "Company profile",
+        "logout" : "Logout",
+        "email_recovery_title": "Sent",
+        "email_recovery_subtitle" : "We send you an email to reset your password",
+        "pic_title" : "well done",
+        "pic_subtitle" : "Updated image"
+    },
+    "menu_desktop" : {
+        "company" : "Company profile"
+    },
+    "company_profile" : {
+
     }
 }
