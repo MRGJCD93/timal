@@ -10,7 +10,9 @@ import 'package:timal/pages/menu/functions/pocketbase.dart';
 import 'package:timal/pages/notifications/notifications.dart';
 import 'package:timal/pages/permissions/permissions.dart';
 import 'package:timal/pages/profile/profile.dart';
+import 'package:timal/pages/project_options/project_options.dart';
 import 'package:timal/pages/projects/projects.dart';
+import 'package:timal/pages/workers/workers.dart';
 import 'package:water_drop_nav_bar/water_drop_nav_bar.dart';
 
 class MenuPage extends StatefulWidget {
@@ -87,11 +89,9 @@ class _MenuPageState extends State<MenuPage> {
                         style: SideMenuStyle(
                           displayMode: SideMenuDisplayMode.auto,
                           showHamburger: true,
-                          hoverColor: const Color.fromARGB(245, 251, 200, 139),
-                          selectedHoverColor:
-                              const Color.fromARGB(245, 251, 200, 139),
-                          selectedColor:
-                              const Color.fromARGB(245, 251, 200, 139),
+                          hoverColor: Colors.blue,
+                          selectedHoverColor: Colors.blue,
+                          selectedColor: Colors.blue,
                           selectedTitleTextStyle:
                               const TextStyle(color: Colors.black),
                           selectedIconColor: Colors.black,
@@ -101,7 +101,10 @@ class _MenuPageState extends State<MenuPage> {
                             ConstrainedBox(
                               constraints: const BoxConstraints(
                                   maxHeight: 150, maxWidth: 150),
-                              child: Image.asset('assets/images/logo.png'),
+                              child: Image.asset('assets/images/LOGO2.png'),
+                            ),
+                            const SizedBox(
+                              height: 20,
                             ),
                             const Divider(indent: 8.0, endIndent: 8.0),
                           ],
@@ -115,7 +118,7 @@ class _MenuPageState extends State<MenuPage> {
                               padding: const EdgeInsets.symmetric(
                                   vertical: 4, horizontal: 10),
                               child: Text(
-                                '© Timal Group',
+                                '© Timal Jobs',
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                     fontSize: 15, color: Colors.grey[800]),
@@ -211,12 +214,40 @@ class _MenuPageState extends State<MenuPage> {
                             },
                           ),
                           SideMenuItem(
+                            onTap: (index, _) {
+                              closeSession(context, widget.changeLang);
+                            },
+                            builder: (context, displayMode) {
+                              return Container(
+                                margin: const EdgeInsets.only(
+                                  left: 6,
+                                ),
+                                child: ListTile(
+                                  title: Text(
+                                    langdata.getValue(route: ['logout']),
+                                    style: const TextStyle(
+                                      color: Colors.black54,
+                                      fontSize: 17,
+                                    ),
+                                  ),
+                                  leading: const Icon(
+                                    Icons.exit_to_app,
+                                    color: Colors.black54,
+                                  ),
+                                  onTap: () {
+                                    closeSession(context, widget.changeLang);
+                                  },
+                                ),
+                              );
+                            },
+                          ),
+                          /* SideMenuItem(
                             title: langdata.getValue(route: ['logout']),
                             onTap: (index, _) {
                               closeSession(context, widget.changeLang);
                             },
                             icon: const Icon(Icons.exit_to_app),
-                          ),
+                          ), */
                         ],
                       ),
                       const VerticalDivider(width: 0),
@@ -227,8 +258,14 @@ class _MenuPageState extends State<MenuPage> {
                             HomePage(
                                 mobileRouter: mobileRouter,
                                 changeLang: widget.changeLang),
-                            const ProjectsPage(),
-                            const NotificationsPage(),
+                            ProjectsPage(
+                              mobileRouter: mobileRouter,
+                              changeLang: widget.changeLang,
+                            ),
+                            NotificationsPage(
+                              changeLang: widget.changeLang,
+                              mobileRouter: mobileRouter,
+                            ),
                             ProfilePage(
                               changeLang: widget.changeLang,
                             ),
@@ -237,9 +274,20 @@ class _MenuPageState extends State<MenuPage> {
                               title: langdata.getValue(route: ['company']),
                               changeLang: widget.changeLang,
                             ),
-                            const MaterialsPage(),
-                            const PermissionsPage(),
+                            MaterialsPage(
+                              changeLang: widget.changeLang,
+                            ),
+                            PermissionsPage(
+                              changeLang: widget.changeLang,
+                            ),
                             const SizedBox.shrink(),
+                            ProjectOptionsPage(
+                              changeLang: widget.changeLang,
+                              mobileRouter: mobileRouter,
+                            ),
+                            WorkersPage(
+                              changeLang: widget.changeLang,
+                            ),
                           ],
                         ),
                       ),
@@ -249,7 +297,7 @@ class _MenuPageState extends State<MenuPage> {
               ),
             );
           } else {
-            return Center(child: Text('No data available'));
+            return const Center(child: Text('No data available'));
           }
         },
       );
@@ -268,8 +316,14 @@ class _MenuPageState extends State<MenuPage> {
                 mobileRouter: mobileRouter,
                 changeLang: widget.changeLang,
               ),
-              const ProjectsPage(),
-              const NotificationsPage(),
+              ProjectsPage(
+                mobileRouter: mobileRouter,
+                changeLang: widget.changeLang,
+              ),
+              NotificationsPage(
+                changeLang: widget.changeLang,
+                mobileRouter: mobileRouter,
+              ),
               ProfilePage(
                 changeLang: widget.changeLang,
               ),
@@ -277,7 +331,7 @@ class _MenuPageState extends State<MenuPage> {
           ),
           bottomNavigationBar: WaterDropNavBar(
             backgroundColor: Colors.white,
-            waterDropColor: const Color.fromARGB(245, 251, 200, 139),
+            waterDropColor: Colors.blue,
             onItemSelected: (int index) {
               mobileRouter(index);
             },

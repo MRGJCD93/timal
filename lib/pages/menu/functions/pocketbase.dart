@@ -1,12 +1,12 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:pocketbase/pocketbase.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:quickalert/models/quickalert_type.dart';
 import 'package:quickalert/widgets/quickalert_dialog.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timal/pages/login/login.dart';
 
-final pb = PocketBase(dotenv.env['URL'].toString());
+final pb = PocketBase("https://api.timaljob.com");
 
 Future<void> closeSession(
   BuildContext context,
@@ -73,6 +73,7 @@ Future<String> getUserData(
     QuickAlert.show(
       // ignore: use_build_context_synchronously
       context: context,
+      width: kIsWeb ? 500 : double.infinity,
       type: QuickAlertType.error,
       title: "Error",
       text: e.toString(),
@@ -80,7 +81,7 @@ Future<String> getUserData(
       confirmBtnTextStyle: const TextStyle(
         color: Colors.black,
       ),
-      confirmBtnColor: const Color.fromARGB(245, 251, 200, 139),
+      confirmBtnColor: Colors.blue,
     );
     return 'error';
   }

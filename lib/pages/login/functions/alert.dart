@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:quickalert/models/quickalert_type.dart';
 import 'package:quickalert/widgets/quickalert_dialog.dart';
@@ -12,13 +13,14 @@ void forgotFunctionAlert(
   String emailRecovery = '';
   QuickAlert.show(
     context: context,
+    width: kIsWeb ? 500 : double.infinity,
     type: QuickAlertType.warning,
     barrierDismissible: true,
     confirmBtnText: langdata.getValue(route: ['save']),
     confirmBtnTextStyle: const TextStyle(
-      color: Colors.black,
+      color: Colors.white,
     ),
-    confirmBtnColor: const Color.fromARGB(245, 251, 200, 139),
+    confirmBtnColor: Colors.blue,
     title: langdata.getValue(route: ['email']),
     text: '',
     widget: TextFormField(
@@ -39,13 +41,14 @@ void forgotFunctionAlert(
       if (emailRecovery.length < 5) {
         await QuickAlert.show(
           context: context,
+          width: kIsWeb ? 500 : double.infinity,
           type: QuickAlertType.error,
           text: langdata.getValue(route: ['error_email']),
           confirmBtnText: 'OK',
           confirmBtnTextStyle: const TextStyle(
-            color: Colors.black,
+            color: Colors.white,
           ),
-          confirmBtnColor: const Color.fromARGB(245, 251, 200, 139),
+          confirmBtnColor: Colors.blue,
         );
         return;
       } else {
@@ -56,13 +59,14 @@ void forgotFunctionAlert(
       await QuickAlert.show(
         // ignore: use_build_context_synchronously
         context: context,
+        width: kIsWeb ? 500 : double.infinity,
         type: QuickAlertType.success,
         text: langdata.getValue(route: ['response_email']),
         confirmBtnText: 'OK',
         confirmBtnTextStyle: const TextStyle(
-          color: Colors.black,
+          color: Colors.white,
         ),
-        confirmBtnColor: const Color.fromARGB(245, 251, 200, 139),
+        confirmBtnColor: Colors.blue,
       );
     },
   );
@@ -85,14 +89,15 @@ Future<void> loginFunctionAlert(
         QuickAlert.show(
           // ignore: use_build_context_synchronously
           context: context,
+          width: kIsWeb ? 500 : double.infinity,
           type: QuickAlertType.error,
           title: "Error",
           text: langdata.getValue(route: ['wrong']),
           confirmBtnText: 'OK',
           confirmBtnTextStyle: const TextStyle(
-            color: Colors.black,
+            color: Colors.white,
           ),
-          confirmBtnColor: const Color.fromARGB(245, 251, 200, 139),
+          confirmBtnColor: Colors.blue,
         );
       } else {
         final SharedPreferences prefs = await SharedPreferences.getInstance();
@@ -114,41 +119,44 @@ Future<void> loginFunctionAlert(
           QuickAlert.show(
             // ignore: use_build_context_synchronously
             context: context,
+            width: kIsWeb ? 500 : double.infinity,
             type: QuickAlertType.error,
             title: "Error",
             text: langdata.getValue(route: ['error']),
             confirmBtnText: 'OK',
             confirmBtnTextStyle: const TextStyle(
-              color: Colors.black,
+              color: Colors.white,
             ),
-            confirmBtnColor: const Color.fromARGB(245, 251, 200, 139),
+            confirmBtnColor: Colors.blue,
           );
         }
       }
     } else {
       QuickAlert.show(
         context: context,
+        width: kIsWeb ? 500 : double.infinity,
         type: QuickAlertType.error,
         title: 'Error',
         text: langdata.getValue(route: ['fill']),
         confirmBtnText: 'OK',
         confirmBtnTextStyle: const TextStyle(
-          color: Colors.black,
+          color: Colors.white,
         ),
-        confirmBtnColor: const Color.fromARGB(245, 251, 200, 139),
+        confirmBtnColor: Colors.blue,
       );
     }
   } else {
     QuickAlert.show(
       context: context,
+      width: kIsWeb ? 500 : double.infinity,
       type: QuickAlertType.error,
       title: 'Error',
       text: langdata.getValue(route: ['error_email']),
       confirmBtnText: 'OK',
       confirmBtnTextStyle: const TextStyle(
-        color: Colors.black,
+        color: Colors.white,
       ),
-      confirmBtnColor: const Color.fromARGB(245, 251, 200, 139),
+      confirmBtnColor: Colors.blue,
     );
   }
 }

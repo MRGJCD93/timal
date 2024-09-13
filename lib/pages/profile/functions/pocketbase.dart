@@ -1,13 +1,10 @@
 // ignore_for_file: depend_on_referenced_packages
-
-import 'dart:typed_data';
-
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:http_parser/http_parser.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:mime/mime.dart';
 import 'package:pocketbase/pocketbase.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:quickalert/models/quickalert_type.dart';
 import 'package:quickalert/widgets/quickalert_dialog.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -15,7 +12,7 @@ import 'package:timal/pages/login/login.dart';
 import 'package:http/http.dart' as http;
 import 'package:timal/pages/profile/functions/utils.dart';
 
-final pb = PocketBase(dotenv.env['URL'].toString());
+final pb = PocketBase("https://api.timaljob.com");
 
 Future<void> closeSession(
   BuildContext context,
@@ -80,7 +77,7 @@ Future<String> getProfilePic(
     if (resultList.totalItems > 0) {
       dynamic picData = resultList.items[0].toJson();
       String pic =
-          '${dotenv.env['URL'].toString()}/api/files/${picData['collectionId']}/${picData['id']}/${picData['img']}';
+          'https://api.timaljob.com/api/files/${picData['collectionId']}/${picData['id']}/${picData['img']}';
 
       return pic;
     } else {
@@ -90,6 +87,7 @@ Future<String> getProfilePic(
     QuickAlert.show(
       // ignore: use_build_context_synchronously
       context: context,
+      width: kIsWeb ? 500 : double.infinity,
       type: QuickAlertType.error,
       title: "Error",
       text: e.toString(),
@@ -97,7 +95,7 @@ Future<String> getProfilePic(
       confirmBtnTextStyle: const TextStyle(
         color: Colors.black,
       ),
-      confirmBtnColor: const Color.fromARGB(245, 251, 200, 139),
+      confirmBtnColor: Colors.blue,
     );
     return 'error';
   }
@@ -174,6 +172,7 @@ Future<void> saveProfilePic(
     QuickAlert.show(
       // ignore: use_build_context_synchronously
       context: context,
+      width: kIsWeb ? 500 : double.infinity,
       type: QuickAlertType.success,
       title: title,
       text: subtitle,
@@ -181,12 +180,13 @@ Future<void> saveProfilePic(
       confirmBtnTextStyle: const TextStyle(
         color: Colors.black,
       ),
-      confirmBtnColor: const Color.fromARGB(245, 251, 200, 139),
+      confirmBtnColor: Colors.blue,
     );
   } catch (e) {
     QuickAlert.show(
       // ignore: use_build_context_synchronously
       context: context,
+      width: kIsWeb ? 500 : double.infinity,
       type: QuickAlertType.error,
       title: "Error",
       text: e.toString(),
@@ -194,7 +194,7 @@ Future<void> saveProfilePic(
       confirmBtnTextStyle: const TextStyle(
         color: Colors.black,
       ),
-      confirmBtnColor: const Color.fromARGB(245, 251, 200, 139),
+      confirmBtnColor: Colors.blue,
     );
   }
 }
@@ -254,6 +254,7 @@ Future<Map<String, dynamic>> getUserData(
     QuickAlert.show(
       // ignore: use_build_context_synchronously
       context: context,
+      width: kIsWeb ? 500 : double.infinity,
       type: QuickAlertType.error,
       title: "Error",
       text: e.toString(),
@@ -261,7 +262,7 @@ Future<Map<String, dynamic>> getUserData(
       confirmBtnTextStyle: const TextStyle(
         color: Colors.black,
       ),
-      confirmBtnColor: const Color.fromARGB(245, 251, 200, 139),
+      confirmBtnColor: Colors.blue,
     );
     return userArray;
   }

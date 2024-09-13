@@ -192,7 +192,7 @@ class _LoginPageState extends State<LoginPage> {
                             langdata.getValue(route: ['forgot']),
                             textAlign: TextAlign.right,
                             style: const TextStyle(
-                              color: Color.fromARGB(245, 251, 200, 139),
+                              color: Colors.blue,
                               fontWeight: FontWeight.bold,
                               fontSize: 15,
                             ),
@@ -225,8 +225,7 @@ class _LoginPageState extends State<LoginPage> {
                             });
                           },
                           style: ElevatedButton.styleFrom(
-                            backgroundColor:
-                                const Color.fromARGB(245, 251, 200, 139),
+                            backgroundColor: Colors.blue,
                             padding: const EdgeInsets.symmetric(
                               vertical: 20,
                             ),
@@ -237,7 +236,7 @@ class _LoginPageState extends State<LoginPage> {
                                   langdata.getValue(route: ['login']),
                                   style: const TextStyle(
                                     fontSize: 18,
-                                    color: Colors.black,
+                                    color: Colors.white,
                                     fontWeight: FontWeight.bold,
                                   ),
                                 ),
@@ -267,7 +266,7 @@ class _LoginPageState extends State<LoginPage> {
                               langdata.getValue(route: ['signup']),
                               textAlign: TextAlign.right,
                               style: const TextStyle(
-                                color: Color.fromARGB(245, 251, 200, 139),
+                                color: Colors.blue,
                                 fontWeight: FontWeight.bold,
                                 fontSize: 16,
                               ),
@@ -316,7 +315,9 @@ class _LoginPageState extends State<LoginPage> {
                         children: [
                           InkWell(
                             onTap: () {
-                              print('object');
+                              if (kDebugMode) {
+                                print('object');
+                              }
                             },
                             child: Container(
                               padding: const EdgeInsets.all(
@@ -340,7 +341,9 @@ class _LoginPageState extends State<LoginPage> {
                           ),
                           InkWell(
                             onTap: () {
-                              print('object');
+                              if (kDebugMode) {
+                                print('object');
+                              }
                             },
                             child: Container(
                               padding: const EdgeInsets.all(
@@ -520,7 +523,7 @@ class _LoginPageState extends State<LoginPage> {
                         langdata.getValue(route: ['forgot']),
                         textAlign: TextAlign.right,
                         style: const TextStyle(
-                          color: Color.fromARGB(245, 251, 200, 139),
+                          color: Colors.blue,
                           fontWeight: FontWeight.bold,
                           fontSize: 15,
                         ),
@@ -553,8 +556,7 @@ class _LoginPageState extends State<LoginPage> {
                         });
                       },
                       style: ElevatedButton.styleFrom(
-                        backgroundColor:
-                            const Color.fromARGB(245, 251, 200, 139),
+                        backgroundColor: Colors.blue,
                         padding: const EdgeInsets.symmetric(
                           vertical: 12,
                         ),
@@ -565,7 +567,7 @@ class _LoginPageState extends State<LoginPage> {
                               langdata.getValue(route: ['login']),
                               style: const TextStyle(
                                 fontSize: 18,
-                                color: Colors.black,
+                                color: Colors.white,
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
@@ -595,7 +597,7 @@ class _LoginPageState extends State<LoginPage> {
                           langdata.getValue(route: ['signup']),
                           textAlign: TextAlign.right,
                           style: const TextStyle(
-                            color: Color.fromARGB(245, 251, 200, 139),
+                            color: Colors.blue,
                             fontWeight: FontWeight.bold,
                             fontSize: 16,
                           ),
@@ -643,7 +645,9 @@ class _LoginPageState extends State<LoginPage> {
                     children: [
                       InkWell(
                         onTap: () {
-                          print('object');
+                          if (kDebugMode) {
+                            print('object');
+                          }
                         },
                         child: Container(
                           padding: const EdgeInsets.all(
@@ -667,7 +671,9 @@ class _LoginPageState extends State<LoginPage> {
                       ),
                       InkWell(
                         onTap: () {
-                          print('object');
+                          if (kDebugMode) {
+                            print('object');
+                          }
                         },
                         child: Container(
                           padding: const EdgeInsets.all(

@@ -1,10 +1,10 @@
 // ignore_for_file: depend_on_referenced_packages
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:http_parser/http_parser.dart';
 import 'package:mime/mime.dart';
 import 'package:pocketbase/pocketbase.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:quickalert/models/quickalert_type.dart';
 import 'package:quickalert/widgets/quickalert_dialog.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -12,7 +12,7 @@ import 'package:timal/pages/company_profile/functions/utils.dart';
 import 'package:timal/pages/login/login.dart';
 import 'package:http/http.dart' as http;
 
-final pb = PocketBase(dotenv.env['URL'].toString());
+final pb = PocketBase("https://api.timaljob.com");
 
 Future<void> closeSession(
   BuildContext context,
@@ -83,7 +83,7 @@ Future<Map<String, String>> getCompanyData(
       companyArray['id'] = companyData['id'];
       if (companyData['img'].length > 0) {
         companyArray['img'] =
-            '${dotenv.env['URL'].toString()}/api/files/${companyData['collectionId']}/${companyData['id']}/${companyData['img']}';
+            'https://api.timaljob.com/api/files/${companyData['collectionId']}/${companyData['id']}/${companyData['img']}';
       }
     }
 
@@ -92,6 +92,7 @@ Future<Map<String, String>> getCompanyData(
     QuickAlert.show(
       // ignore: use_build_context_synchronously
       context: context,
+      width: kIsWeb ? 500 : double.infinity,
       type: QuickAlertType.error,
       title: "Error",
       text: e.toString(),
@@ -99,7 +100,7 @@ Future<Map<String, String>> getCompanyData(
       confirmBtnTextStyle: const TextStyle(
         color: Colors.black,
       ),
-      confirmBtnColor: const Color.fromARGB(245, 251, 200, 139),
+      confirmBtnColor: Colors.blue,
     );
     return companyArray;
   }
@@ -158,6 +159,7 @@ Future<Map<String, String>> getCompanyAddressData(
     QuickAlert.show(
       // ignore: use_build_context_synchronously
       context: context,
+      width: kIsWeb ? 500 : double.infinity,
       type: QuickAlertType.error,
       title: "Error",
       text: e.toString(),
@@ -165,7 +167,7 @@ Future<Map<String, String>> getCompanyAddressData(
       confirmBtnTextStyle: const TextStyle(
         color: Colors.black,
       ),
-      confirmBtnColor: const Color.fromARGB(245, 251, 200, 139),
+      confirmBtnColor: Colors.blue,
     );
     return companyArray;
   }
@@ -272,6 +274,7 @@ Future<void> saveCompanyProfile(
     QuickAlert.show(
       // ignore: use_build_context_synchronously
       context: context,
+      width: kIsWeb ? 500 : double.infinity,
       type: QuickAlertType.success,
       title: title,
       text: subtitle,
@@ -280,12 +283,13 @@ Future<void> saveCompanyProfile(
       confirmBtnTextStyle: const TextStyle(
         color: Colors.black,
       ),
-      confirmBtnColor: const Color.fromARGB(245, 251, 200, 139),
+      confirmBtnColor: Colors.blue,
     );
   } catch (e) {
     QuickAlert.show(
       // ignore: use_build_context_synchronously
       context: context,
+      width: kIsWeb ? 500 : double.infinity,
       type: QuickAlertType.error,
       title: "Error",
       text: e.toString(),
@@ -293,7 +297,7 @@ Future<void> saveCompanyProfile(
       confirmBtnTextStyle: const TextStyle(
         color: Colors.black,
       ),
-      confirmBtnColor: const Color.fromARGB(245, 251, 200, 139),
+      confirmBtnColor: Colors.blue,
     );
   }
 }
@@ -358,6 +362,7 @@ Future<void> saveCompanyAddress(
     QuickAlert.show(
       // ignore: use_build_context_synchronously
       context: context,
+      width: kIsWeb ? 500 : double.infinity,
       type: QuickAlertType.success,
       title: title,
       text: subtitle,
@@ -366,12 +371,13 @@ Future<void> saveCompanyAddress(
       confirmBtnTextStyle: const TextStyle(
         color: Colors.black,
       ),
-      confirmBtnColor: const Color.fromARGB(245, 251, 200, 139),
+      confirmBtnColor: Colors.blue,
     );
   } catch (e) {
     QuickAlert.show(
       // ignore: use_build_context_synchronously
       context: context,
+      width: kIsWeb ? 500 : double.infinity,
       type: QuickAlertType.error,
       title: "Error",
       text: e.toString(),
@@ -379,7 +385,7 @@ Future<void> saveCompanyAddress(
       confirmBtnTextStyle: const TextStyle(
         color: Colors.black,
       ),
-      confirmBtnColor: const Color.fromARGB(245, 251, 200, 139),
+      confirmBtnColor: Colors.blue,
     );
   }
 }

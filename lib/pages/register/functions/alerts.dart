@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:quickalert/models/quickalert_type.dart';
 import 'package:quickalert/widgets/quickalert_dialog.dart';
@@ -35,10 +36,12 @@ Future<dynamic> registerFunctionAlert(
               type,
               companyId,
             );
+            //print(res);
             if (res.toString() == 'error') {
               QuickAlert.show(
                 // ignore: use_build_context_synchronously
                 context: context,
+                width: kIsWeb ? 500 : double.infinity,
                 type: QuickAlertType.error,
                 title: "Error",
                 text: langdata.getValue(route: ['pass_error']),
@@ -46,12 +49,13 @@ Future<dynamic> registerFunctionAlert(
                 confirmBtnTextStyle: const TextStyle(
                   color: Colors.black,
                 ),
-                confirmBtnColor: const Color.fromARGB(245, 251, 200, 139),
+                confirmBtnColor: Colors.blue,
               );
             } else {
               QuickAlert.show(
                 // ignore: use_build_context_synchronously
                 context: context,
+                width: kIsWeb ? 500 : double.infinity,
                 type: QuickAlertType.success,
                 title: langdata.getValue(route: ['succes_title']),
                 text: langdata.getValue(route: ['succes_subtitle']),
@@ -59,12 +63,13 @@ Future<dynamic> registerFunctionAlert(
                 confirmBtnTextStyle: const TextStyle(
                   color: Colors.black,
                 ),
-                confirmBtnColor: const Color.fromARGB(245, 251, 200, 139),
+                confirmBtnColor: Colors.blue,
               );
             }
           } else {
             QuickAlert.show(
               context: context,
+              width: kIsWeb ? 500 : double.infinity,
               type: QuickAlertType.error,
               title: 'Error',
               text: langdata.getValue(route: ['fill']),
@@ -72,7 +77,7 @@ Future<dynamic> registerFunctionAlert(
               confirmBtnTextStyle: const TextStyle(
                 color: Colors.black,
               ),
-              confirmBtnColor: const Color.fromARGB(245, 251, 200, 139),
+              confirmBtnColor: Colors.blue,
             );
           }
         } else {
@@ -88,6 +93,7 @@ Future<dynamic> registerFunctionAlert(
           );
           QuickAlert.show(
             context: context,
+            width: kIsWeb ? 500 : double.infinity,
             type: QuickAlertType.success,
             title: langdata.getValue(route: ['succes_title']),
             text: langdata.getValue(route: ['succes_subtitle']),
@@ -95,13 +101,14 @@ Future<dynamic> registerFunctionAlert(
             confirmBtnTextStyle: const TextStyle(
               color: Colors.black,
             ),
-            confirmBtnColor: const Color.fromARGB(245, 251, 200, 139),
+            confirmBtnColor: Colors.blue,
           );
         }
       } else {
         QuickAlert.show(
           // ignore: use_build_context_synchronously
           context: context,
+          width: kIsWeb ? 500 : double.infinity,
           type: QuickAlertType.error,
           title: "Error",
           text: langdata.getValue(route: ['companyId_error']),
@@ -109,12 +116,13 @@ Future<dynamic> registerFunctionAlert(
           confirmBtnTextStyle: const TextStyle(
             color: Colors.black,
           ),
-          confirmBtnColor: const Color.fromARGB(245, 251, 200, 139),
+          confirmBtnColor: Colors.blue,
         );
       }
     } else {
       QuickAlert.show(
         context: context,
+        width: kIsWeb ? 500 : double.infinity,
         type: QuickAlertType.error,
         title: 'Error',
         text: langdata.getValue(route: ['error_email']),
@@ -122,12 +130,13 @@ Future<dynamic> registerFunctionAlert(
         confirmBtnTextStyle: const TextStyle(
           color: Colors.black,
         ),
-        confirmBtnColor: const Color.fromARGB(245, 251, 200, 139),
+        confirmBtnColor: Colors.blue,
       );
     }
   } else {
     QuickAlert.show(
       context: context,
+      width: kIsWeb ? 500 : double.infinity,
       type: QuickAlertType.error,
       title: 'Error',
       text: langdata.getValue(route: ['fill']),
@@ -135,7 +144,7 @@ Future<dynamic> registerFunctionAlert(
       confirmBtnTextStyle: const TextStyle(
         color: Colors.black,
       ),
-      confirmBtnColor: const Color.fromARGB(245, 251, 200, 139),
+      confirmBtnColor: Colors.blue,
     );
   }
 }

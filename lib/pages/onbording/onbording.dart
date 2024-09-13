@@ -6,20 +6,43 @@ import 'package:timal/pages/login/login.dart';
 import 'package:timal/pages/onbording/functions/set_finish.dart';
 import 'package:timal/pages/register/register.dart';
 
-class OnBordingPage extends StatelessWidget {
+class OnBordingPage extends StatefulWidget {
   final void Function(String) changeLang;
 
   const OnBordingPage({
     required this.changeLang,
     super.key,
   });
+
+  @override
+  OnBordingPageState createState() => OnBordingPageState();
+}
+
+class OnBordingPageState extends State<OnBordingPage> {
   final Color kDarkBlueColor = const Color(0xFF053149);
+  final PageController _pageController = PageController();
+
+  void _changeLanguageAndPage(String lang) {
+    widget.changeLang(lang);
+    // Avanza a la siguiente página
+    _pageController.nextPage(
+      duration: const Duration(milliseconds: 500),
+      curve: Curves.easeInOut,
+    );
+  }
+
+  @override
+  void dispose() {
+    _pageController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     return MultiStreamLanguage(
       screenRoute: const ['onbording'],
       builder: (c, langdata) => OnBoardingSlider(
+        pageController: _pageController, // Añade el controlador aquí
         centerBackground: true,
         finishButtonText: langdata.getValue(route: ['register']),
         onFinish: () {
@@ -28,13 +51,13 @@ class OnBordingPage extends StatelessWidget {
             context,
             CupertinoPageRoute(
               builder: (context) => RegisterPage(
-                changeLang: changeLang,
+                changeLang: widget.changeLang,
               ),
             ),
           );
         },
         finishButtonStyle: const FinishButtonStyle(
-          backgroundColor: Color.fromARGB(245, 251, 200, 139),
+          backgroundColor: Colors.blue,
         ),
         skipTextButton: Text(
           langdata.getValue(route: ['skip']),
@@ -58,7 +81,7 @@ class OnBordingPage extends StatelessWidget {
             context,
             CupertinoPageRoute(
               builder: (context) => LoginPage(
-                changeLang: changeLang,
+                changeLang: widget.changeLang,
               ),
             ),
           );
@@ -127,9 +150,7 @@ class OnBordingPage extends StatelessWidget {
                         width: 30,
                       ),
                       title: const Text('English'),
-                      onTap: () {
-                        changeLang('en_US');
-                      },
+                      onTap: () => _changeLanguageAndPage('en_US'),
                     ),
                     ListTile(
                       leading: Image.asset(
@@ -137,9 +158,7 @@ class OnBordingPage extends StatelessWidget {
                         width: 30,
                       ),
                       title: const Text('Español'),
-                      onTap: () {
-                        changeLang('es_ES');
-                      },
+                      onTap: () => _changeLanguageAndPage('es_ES'),
                     ),
                   ],
                 ),

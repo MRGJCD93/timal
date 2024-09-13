@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:pocketbase/pocketbase.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 
-final pb = PocketBase(dotenv.env['URL'].toString());
+final pb = PocketBase("https://api.timaljob.com");
 
 bool isValidEmail(String email) {
   // Expresión regular para validar el correo electrónico

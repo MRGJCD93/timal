@@ -1,11 +1,13 @@
+// ignore_for_file: use_build_context_synchronously
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:multi_language_json/multi_language_json.dart';
 import 'package:timal/pages/home/components/databox.dart';
 import 'package:timal/pages/home/components/project.dart';
 import 'package:timal/pages/home/functions/pocketbase.dart';
 import 'package:timal/pages/home/functions/utils.dart';
+import 'package:timal/pages/projects/functions/pocketbase.dart';
 
 class HomePage extends StatefulWidget {
   final void Function(int) mobileRouter;
@@ -36,24 +38,47 @@ class _HomePageState extends State<HomePage> {
     loadInt();
   }
 
+  @override
+  void dispose() {
+    super.dispose();
+  }
+
   Future<void> loadInt() async {
     setState(() {
       loading = true;
     });
-    final projects = await getLastProjects(
-      context,
-      widget.changeLang,
-    );
-    setState(() {
-      projectsArray = projects['data'] as List<dynamic>;
-      userType = projects['description'] as String;
-      name = projects['name'] as String;
-      totals = projects['totals'] as String;
-      pending = projects['pending'] as String;
-      completed = projects['completed'] as String;
-      active = projects['active'] as String;
-      loading = false;
-    });
+    Map<String, dynamic> user = await getUserData(context, widget.changeLang);
+    if (user['type'] == 'company') {
+      final projects = await getLastProjects(
+        context,
+        widget.changeLang,
+      );
+      setState(() {
+        projectsArray = projects['data'] as List<dynamic>;
+        userType = projects['description'] as String;
+        name = projects['name'] as String;
+        totals = projects['totals'] as String;
+        pending = projects['pending'] as String;
+        completed = projects['completed'] as String;
+        active = projects['active'] as String;
+        loading = false;
+      });
+    } else {
+      final projects = await getLastProjectsByWorker(
+        context,
+        widget.changeLang,
+      );
+      setState(() {
+        projectsArray = projects['data'] as List<dynamic>;
+        userType = projects['description'] as String;
+        name = projects['name'] as String;
+        totals = projects['totals'] as String;
+        pending = projects['pending'] as String;
+        completed = projects['completed'] as String;
+        active = projects['active'] as String;
+        loading = false;
+      });
+    }
   }
 
   @override
@@ -197,8 +222,8 @@ class _HomePageState extends State<HomePage> {
                                   ),
                                   child: ProjectComponent(
                                     img: userType == 'company'
-                                        ? '${dotenv.env['URL'].toString()}/api/files/${project['collectionId']}/${project['id']}/${project['img']}'
-                                        : '${dotenv.env['URL'].toString()}/api/files/${project['expand']['project']['collectionId']}/${project['expand']['project']['id']}/${project['expand']['project']['img']}',
+                                        ? 'https://api.timaljob.com/api/files/${project['collectionId']}/${project['id']}/${project['img']}'
+                                        : 'https://api.timaljob.com/api/files/${project['expand']['project']['collectionId']}/${project['expand']['project']['id']}/${project['expand']['project']['img']}',
                                     title: userType == 'company'
                                         ? capitalizeFirstLetter(project['name'])
                                         : capitalizeFirstLetter(
@@ -210,6 +235,12 @@ class _HomePageState extends State<HomePage> {
                                     id: userType == 'company'
                                         ? project['id']
                                         : project['expand']['project']['id'],
+                                    changeLang: widget.changeLang,
+                                    mobileRouter: widget.mobileRouter,
+                                    companyId: userType == 'company'
+                                        ? project['company']
+                                        : project['expand']['project']
+                                            ['company'],
                                   ),
                                 );
                               }).toList(),
@@ -354,11 +385,11 @@ class _HomePageState extends State<HomePage> {
                             ),
                             child: Column(
                               children: projectsArray.map((projectElement) {
-                                final project = projectElement.toJson();
+                                dynamic project = projectElement.toJson();
                                 return ProjectComponent(
                                   img: userType == 'company'
-                                      ? '${dotenv.env['URL'].toString()}/api/files/${project['collectionId']}/${project['id']}/${project['img']}'
-                                      : '${dotenv.env['URL'].toString()}/api/files/${project['expand']['project']['collectionId']}/${project['expand']['project']['id']}/${project['expand']['project']['img']}',
+                                      ? 'https://api.timaljob.com/api/files/${project['collectionId']}/${project['id']}/${project['img']}'
+                                      : 'https://api.timaljob.com/api/files/${project['expand']['project']['collectionId']}/${project['expand']['project']['id']}/${project['expand']['project']['img']}',
                                   title: userType == 'company'
                                       ? capitalizeFirstLetter(project['name'])
                                       : capitalizeFirstLetter(
@@ -369,6 +400,11 @@ class _HomePageState extends State<HomePage> {
                                   id: userType == 'company'
                                       ? project['id']
                                       : project['expand']['project']['id'],
+                                  changeLang: widget.changeLang,
+                                  mobileRouter: widget.mobileRouter,
+                                  companyId: userType == 'company'
+                                      ? project['company']
+                                      : project['expand']['project']['company'],
                                 );
                               }).toList(),
                             ),

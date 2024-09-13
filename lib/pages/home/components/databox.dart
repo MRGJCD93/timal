@@ -45,7 +45,7 @@ class DataBoxComponent extends StatelessWidget {
                   title,
                   style: const TextStyle(
                     fontSize: 18,
-                    color: Color.fromARGB(245, 243, 185, 114),
+                    color: Colors.black,
                     fontWeight: FontWeight.bold,
                   ),
                 ),

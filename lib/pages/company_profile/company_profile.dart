@@ -495,7 +495,10 @@ class _CompanyProfilePageState extends State<CompanyProfilePage> {
                               Icons.navigate_next,
                             ),
                             onTap: () {
-                              goToMaterials(context);
+                              goToMaterials(
+                                context,
+                                widget.changeLang,
+                              );
                             },
                           ),
                           ListTile(
@@ -512,7 +515,10 @@ class _CompanyProfilePageState extends State<CompanyProfilePage> {
                               Icons.navigate_next,
                             ),
                             onTap: () {
-                              goToPermissions(context);
+                              goToPermissions(
+                                context,
+                                widget.changeLang,
+                              );
                             },
                           ),
                         ],

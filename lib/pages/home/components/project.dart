@@ -7,19 +7,25 @@ class ProjectComponent extends StatelessWidget {
   final String title;
   final String subtitle;
   final String id;
+  final void Function(String) changeLang;
+  final void Function(int) mobileRouter;
+  final String companyId;
   const ProjectComponent({
     super.key,
     required this.img,
     required this.title,
     required this.subtitle,
     required this.id,
+    required this.changeLang,
+    required this.mobileRouter,
+    required this.companyId,
   });
 
   @override
   Widget build(BuildContext context) {
     return InkWell(
       onTap: () {
-        goToProjectById(context, id);
+        goToProjectById(context, id, changeLang, mobileRouter, companyId);
       },
       child: Container(
         decoration: BoxDecoration(
@@ -41,28 +47,35 @@ class ProjectComponent extends StatelessWidget {
         child: Row(
           children: [
             ClipOval(
-              child: FastCachedImage(
-                url: img,
-                height: 60,
-                width: 60,
-                fit: BoxFit.cover,
-                fadeInDuration: const Duration(seconds: 1),
-                errorBuilder: (context, exception, stacktrace) {
-                  return Text(stacktrace.toString());
-                },
-                loadingBuilder: (context, progress) {
-                  return Center(
-                    child: SizedBox(
-                      width: 40,
-                      height: 40,
-                      child: CircularProgressIndicator(
-                        color: Colors.blue[300],
-                        value: progress.progressPercentage.value,
-                      ),
+              child: img ==
+                      'https://api.timaljob.com/api/files/taqibyd3lpno5tv/m9qx6m7g3up9vzr/'
+                  ? Image.asset(
+                      'assets/images/newproject.png',
+                      height: 60,
+                      width: 60,
+                    )
+                  : FastCachedImage(
+                      url: img,
+                      height: 60,
+                      width: 60,
+                      fit: BoxFit.cover,
+                      fadeInDuration: const Duration(seconds: 1),
+                      errorBuilder: (context, exception, stacktrace) {
+                        return Text(stacktrace.toString());
+                      },
+                      loadingBuilder: (context, progress) {
+                        return Center(
+                          child: SizedBox(
+                            width: 40,
+                            height: 40,
+                            child: CircularProgressIndicator(
+                              color: Colors.blue[300],
+                              value: progress.progressPercentage.value,
+                            ),
+                          ),
+                        );
+                      },
                     ),
-                  );
-                },
-              ),
             ),
             const SizedBox(
               width: 12,

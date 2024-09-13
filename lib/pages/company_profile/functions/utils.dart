@@ -18,21 +18,26 @@ void copyFunction(
   String title,
   String subtitle,
 ) {
-  FlutterClipboard.copy(text).then(
-    (value) => {
-      successAlert(context, title, subtitle),
-    },
-  );
+  if (text.isNotEmpty) {
+    FlutterClipboard.copy(text).then(
+      (value) => {
+        successAlert(context, title, subtitle),
+      },
+    );
+  }
 }
 
 void goToMaterials(
   BuildContext context,
+  void Function(String) changeLang,
 ) {
   if (context.mounted) {
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (context) => const MaterialsPage(),
+        builder: (context) => MaterialsPage(
+          changeLang: changeLang,
+        ),
       ),
     );
   }
@@ -40,12 +45,15 @@ void goToMaterials(
 
 void goToPermissions(
   BuildContext context,
+  void Function(String) changeLang,
 ) {
   if (context.mounted) {
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (context) => const PermissionsPage(),
+        builder: (context) => PermissionsPage(
+          changeLang: changeLang,
+        ),
       ),
     );
   }

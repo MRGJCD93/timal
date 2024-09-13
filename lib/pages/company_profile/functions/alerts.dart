@@ -1,5 +1,3 @@
-import 'dart:typed_data';
-
 import 'package:fast_cached_network_image/fast_cached_network_image.dart';
 import 'package:fluid_dialog/fluid_dialog.dart';
 import 'package:flutter/foundation.dart';
@@ -16,6 +14,7 @@ void successAlert(
 ) {
   QuickAlert.show(
     context: context,
+    width: kIsWeb ? 500 : double.infinity,
     type: QuickAlertType.success,
     title: title,
     text: subtitle,
@@ -23,7 +22,7 @@ void successAlert(
     confirmBtnTextStyle: const TextStyle(
       color: Colors.black,
     ),
-    confirmBtnColor: const Color.fromARGB(245, 251, 200, 139),
+    confirmBtnColor: Colors.blue,
   );
 }
 

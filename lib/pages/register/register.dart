@@ -425,8 +425,7 @@ class _RegisterPageState extends State<RegisterPage> {
                           });
                         },
                         style: ElevatedButton.styleFrom(
-                          backgroundColor:
-                              const Color.fromARGB(245, 251, 200, 139),
+                          backgroundColor: Colors.blue,
                           padding: const EdgeInsets.symmetric(
                             vertical: 20,
                           ),
@@ -437,7 +436,7 @@ class _RegisterPageState extends State<RegisterPage> {
                                 langdata.getValue(route: ['register']),
                                 style: const TextStyle(
                                   fontSize: 18,
-                                  color: Colors.black,
+                                  color: Colors.white,
                                   fontWeight: FontWeight.bold,
                                 ),
                               ),
@@ -467,7 +466,7 @@ class _RegisterPageState extends State<RegisterPage> {
                             langdata.getValue(route: ['signup']),
                             textAlign: TextAlign.right,
                             style: const TextStyle(
-                              color: Color.fromARGB(245, 251, 200, 139),
+                              color: Colors.blue,
                               fontWeight: FontWeight.bold,
                               fontSize: 16,
                             ),
@@ -848,8 +847,7 @@ class _RegisterPageState extends State<RegisterPage> {
                         });
                       },
                       style: ElevatedButton.styleFrom(
-                        backgroundColor:
-                            const Color.fromARGB(245, 251, 200, 139),
+                        backgroundColor: Colors.blue,
                         padding: const EdgeInsets.symmetric(
                           vertical: 12,
                         ),
@@ -860,7 +858,7 @@ class _RegisterPageState extends State<RegisterPage> {
                               langdata.getValue(route: ['register']),
                               style: const TextStyle(
                                 fontSize: 18,
-                                color: Colors.black,
+                                color: Colors.white,
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
@@ -890,7 +888,7 @@ class _RegisterPageState extends State<RegisterPage> {
                           langdata.getValue(route: ['signup']),
                           textAlign: TextAlign.right,
                           style: const TextStyle(
-                            color: Color.fromARGB(245, 251, 200, 139),
+                            color: Colors.blue,
                             fontWeight: FontWeight.bold,
                             fontSize: 16,
                           ),

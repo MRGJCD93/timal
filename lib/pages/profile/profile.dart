@@ -237,11 +237,10 @@ class _ProfilePageState extends State<ProfilePage> {
                                 ),
                                 decoration: BoxDecoration(
                                   border: Border.all(
-                                    color: const Color.fromARGB(
-                                        217, 238, 238, 238),
+                                    color:
+                                        const Color.fromARGB(21, 238, 238, 238),
                                   ),
-                                  color:
-                                      const Color.fromARGB(255, 251, 201, 139),
+                                  color: Colors.blue,
                                   borderRadius: const BorderRadius.all(
                                     Radius.circular(
                                       4,
@@ -268,7 +267,7 @@ class _ProfilePageState extends State<ProfilePage> {
                                             langdata.getValue(route: ['last']),
                                             textAlign: TextAlign.center,
                                             style: const TextStyle(
-                                              color: Colors.grey,
+                                              color: Colors.white70,
                                               fontWeight: FontWeight.bold,
                                             ),
                                           ),
@@ -278,7 +277,7 @@ class _ProfilePageState extends State<ProfilePage> {
                                           Text(
                                             userData['updated'],
                                             style: const TextStyle(
-                                              color: Colors.black,
+                                              color: Colors.white,
                                               fontWeight: FontWeight.bold,
                                               fontSize: 15,
                                             ),
@@ -309,7 +308,7 @@ class _ProfilePageState extends State<ProfilePage> {
                                             langdata
                                                 .getValue(route: ['created']),
                                             style: const TextStyle(
-                                              color: Colors.grey,
+                                              color: Colors.white70,
                                               fontWeight: FontWeight.bold,
                                             ),
                                           ),
@@ -319,7 +318,7 @@ class _ProfilePageState extends State<ProfilePage> {
                                           Text(
                                             userData['created'],
                                             style: const TextStyle(
-                                              color: Colors.black,
+                                              color: Colors.white,
                                               fontWeight: FontWeight.bold,
                                               fontSize: 15,
                                             ),
@@ -580,11 +579,10 @@ class _ProfilePageState extends State<ProfilePage> {
                                 ),
                                 decoration: BoxDecoration(
                                   border: Border.all(
-                                    color: const Color.fromARGB(
-                                        217, 238, 238, 238),
+                                    color:
+                                        const Color.fromARGB(68, 238, 238, 238),
                                   ),
-                                  color:
-                                      const Color.fromARGB(255, 251, 201, 139),
+                                  color: Colors.blue,
                                   borderRadius: const BorderRadius.all(
                                     Radius.circular(
                                       4,
@@ -611,7 +609,7 @@ class _ProfilePageState extends State<ProfilePage> {
                                             langdata.getValue(route: ['last']),
                                             textAlign: TextAlign.center,
                                             style: const TextStyle(
-                                              color: Colors.grey,
+                                              color: Colors.white54,
                                               fontWeight: FontWeight.bold,
                                             ),
                                           ),
@@ -621,7 +619,7 @@ class _ProfilePageState extends State<ProfilePage> {
                                           Text(
                                             userData['updated'],
                                             style: const TextStyle(
-                                              color: Colors.black,
+                                              color: Colors.white,
                                               fontWeight: FontWeight.bold,
                                               fontSize: 15,
                                             ),
@@ -652,7 +650,7 @@ class _ProfilePageState extends State<ProfilePage> {
                                             langdata
                                                 .getValue(route: ['created']),
                                             style: const TextStyle(
-                                              color: Colors.grey,
+                                              color: Colors.white54,
                                               fontWeight: FontWeight.bold,
                                             ),
                                           ),
@@ -662,7 +660,7 @@ class _ProfilePageState extends State<ProfilePage> {
                                           Text(
                                             userData['created'],
                                             style: const TextStyle(
-                                              color: Colors.black,
+                                              color: Colors.white,
                                               fontWeight: FontWeight.bold,
                                               fontSize: 15,
                                             ),

@@ -1,7 +1,6 @@
 import 'package:fast_cached_network_image/fast_cached_network_image.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:multi_language_json/multi_language_json.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timal/pages/login/login.dart';
@@ -24,17 +23,12 @@ class MyApp extends StatefulWidget {
 class _MyAppState extends State<MyApp> {
   bool showLoginPage = false;
 
-  final language = MultiLanguageBloc(
-    initialLanguage: 'en_US',
-    defaultLanguage: 'en_US',
-    commonRoute: 'common',
-    supportedLanguages: ['en_US', 'es_ES'],
-  );
+  late MultiLanguageBloc language;
 
   @override
   void initState() {
     super.initState();
-    loadEnv();
+    setlanguage();
     loadLogintFunction();
   }
 
@@ -43,17 +37,38 @@ class _MyAppState extends State<MyApp> {
     super.dispose();
   }
 
-  Future<void> loadEnv() async {
-    await dotenv.load(fileName: ".env");
+  Future<void> setlanguage() async {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    final lang = prefs.getString('languaje');
+    if (lang != null) {
+      language = MultiLanguageBloc(
+        initialLanguage: lang.toString(),
+        defaultLanguage: lang.toString(),
+        commonRoute: 'common',
+        supportedLanguages: ['en_US', 'es_ES'],
+      );
+      await language.init();
+    } else {
+      language = MultiLanguageBloc(
+        initialLanguage: 'en_US',
+        defaultLanguage: 'en_US',
+        commonRoute: 'common',
+        supportedLanguages: ['en_US', 'es_ES'],
+      );
+      await language.init();
+    }
   }
 
-  void changeLang(String lang) {
+  Future<void> changeLang(String lang) async {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
     language.changeLanguage(lang);
+    await prefs.setString('languaje', lang);
   }
 
   void loadLogintFunction() async {
     final SharedPreferences prefs = await SharedPreferences.getInstance();
     //await prefs.setBool('loginpage', false);
+    //await prefs.setBool('onbordingpage', false);
     final bool? loginPage = prefs.getBool('loginpage');
     setState(() {
       showLoginPage = loginPage.toString() == 'true' ? true : false;
@@ -63,7 +78,7 @@ class _MyAppState extends State<MyApp> {
   @override
   Widget build(BuildContext context) {
     return MultiLanguageStart(
-      future: language.init(),
+      future: setlanguage(),
       builder: (c) => MultiStreamLanguage(
         screenRoute: const ['onbording'],
         builder: (c, langdata) => MaterialApp(
