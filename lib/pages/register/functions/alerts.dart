@@ -49,7 +49,7 @@ Future<dynamic> registerFunctionAlert(
                 confirmBtnTextStyle: const TextStyle(
                   color: Colors.black,
                 ),
-                confirmBtnColor: Colors.blue,
+                confirmBtnColor: const Color(0xFF163564),
               );
             } else {
               QuickAlert.show(
@@ -63,7 +63,7 @@ Future<dynamic> registerFunctionAlert(
                 confirmBtnTextStyle: const TextStyle(
                   color: Colors.black,
                 ),
-                confirmBtnColor: Colors.blue,
+                confirmBtnColor: const Color(0xFF163564),
               );
             }
           } else {
@@ -77,7 +77,7 @@ Future<dynamic> registerFunctionAlert(
               confirmBtnTextStyle: const TextStyle(
                 color: Colors.black,
               ),
-              confirmBtnColor: Colors.blue,
+              confirmBtnColor: const Color(0xFF163564),
             );
           }
         } else {
@@ -101,7 +101,7 @@ Future<dynamic> registerFunctionAlert(
             confirmBtnTextStyle: const TextStyle(
               color: Colors.black,
             ),
-            confirmBtnColor: Colors.blue,
+            confirmBtnColor: const Color(0xFF163564),
           );
         }
       } else {
@@ -116,7 +116,7 @@ Future<dynamic> registerFunctionAlert(
           confirmBtnTextStyle: const TextStyle(
             color: Colors.black,
           ),
-          confirmBtnColor: Colors.blue,
+          confirmBtnColor: const Color(0xFF163564),
         );
       }
     } else {
@@ -130,7 +130,7 @@ Future<dynamic> registerFunctionAlert(
         confirmBtnTextStyle: const TextStyle(
           color: Colors.black,
         ),
-        confirmBtnColor: Colors.blue,
+        confirmBtnColor: const Color(0xFF163564),
       );
     }
   } else {
@@ -144,7 +144,7 @@ Future<dynamic> registerFunctionAlert(
       confirmBtnTextStyle: const TextStyle(
         color: Colors.black,
       ),
-      confirmBtnColor: Colors.blue,
+      confirmBtnColor: const Color(0xFF163564),
     );
   }
 }

@@ -49,7 +49,7 @@ Future<void> addNewProject(
               child: loading
                   ? const Center(
                       child: CircularProgressIndicator(
-                        color: Colors.blue,
+                        color: Color(0xFF163564),
                       ),
                     )
                   : Column(
@@ -124,7 +124,7 @@ Future<void> addNewProject(
                                   ),
                                   child: const Icon(
                                     Icons.edit,
-                                    color: Colors.blue,
+                                    color: Color(0xFF163564),
                                     size: 22,
                                   ),
                                 ),
@@ -315,7 +315,7 @@ Future<void> addNewProject(
                             vertical: kIsWeb ? 30 : 10,
                           ),
                           minWidth: double.infinity,
-                          color: Colors.black,
+                          color: const Color(0xFF163564),
                           onPressed: () async {
                             setState(() {
                               loading = true;

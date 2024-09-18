@@ -20,7 +20,9 @@ Future<void> goToProjectById(
   final SharedPreferences prefs = await SharedPreferences.getInstance();
   await prefs.setString('projectId', projectId);
   await prefs.setString('companyId', companyId);
-  if (kIsWeb) {
+  // ignore: use_build_context_synchronously
+  var screenWidth = MediaQuery.of(context).size.width;
+  if (screenWidth > 600 && kIsWeb) {
     mobileRouter(9);
   } else {
     if (context.mounted) {

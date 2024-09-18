@@ -3,7 +3,11 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:multi_language_json/multi_language_json.dart';
+import 'package:timal/pages/booking_job/booking_job.dart';
+import 'package:timal/pages/budget/budget.dart';
+import 'package:timal/pages/chat/chat.dart';
 import 'package:timal/pages/company_profile/company_profile.dart';
+import 'package:timal/pages/documents/documents.dart';
 import 'package:timal/pages/home/home.dart';
 import 'package:timal/pages/materials/materials.dart';
 import 'package:timal/pages/menu/functions/pocketbase.dart';
@@ -46,7 +50,8 @@ class _MenuPageState extends State<MenuPage> {
   }
 
   void mobileRouter(int index, {bool desk = false}) {
-    if (kIsWeb) {
+    var screenWidth = MediaQuery.of(context).size.width;
+    if (screenWidth > 600 && kIsWeb) {
       sideMenu.changePage(index);
     } else {
       setState(() {
@@ -62,7 +67,8 @@ class _MenuPageState extends State<MenuPage> {
 
   @override
   Widget build(BuildContext context) {
-    if (kIsWeb) {
+    var screenWidth = MediaQuery.of(context).size.width;
+    if (screenWidth > 600 && kIsWeb) {
       return FutureBuilder<String>(
         future: getUserData(
           context,
@@ -89,19 +95,19 @@ class _MenuPageState extends State<MenuPage> {
                         style: SideMenuStyle(
                           displayMode: SideMenuDisplayMode.auto,
                           showHamburger: true,
-                          hoverColor: Colors.blue,
-                          selectedHoverColor: Colors.blue,
-                          selectedColor: Colors.blue,
+                          hoverColor: const Color(0xFF163564),
+                          selectedHoverColor: const Color(0xFF163564),
+                          selectedColor: const Color(0xFF163564),
                           selectedTitleTextStyle:
-                              const TextStyle(color: Colors.black),
-                          selectedIconColor: Colors.black,
+                              const TextStyle(color: Colors.white),
+                          selectedIconColor: Colors.white,
                         ),
                         title: Column(
                           children: [
                             ConstrainedBox(
                               constraints: const BoxConstraints(
                                   maxHeight: 150, maxWidth: 150),
-                              child: Image.asset('assets/images/LOGO2.png'),
+                              child: Image.asset('assets/images/timal.png'),
                             ),
                             const SizedBox(
                               height: 20,
@@ -254,6 +260,7 @@ class _MenuPageState extends State<MenuPage> {
                       Expanded(
                         child: PageView(
                           controller: pageControllerSideMenu,
+                          physics: const NeverScrollableScrollPhysics(),
                           children: [
                             HomePage(
                                 mobileRouter: mobileRouter,
@@ -287,6 +294,23 @@ class _MenuPageState extends State<MenuPage> {
                             ),
                             WorkersPage(
                               changeLang: widget.changeLang,
+                              mobileRouter: mobileRouter,
+                            ),
+                            BookingJobPage(
+                              changeLang: widget.changeLang,
+                              mobileRouter: mobileRouter,
+                            ),
+                            BudgetPage(
+                              changeLang: widget.changeLang,
+                              mobileRouter: mobileRouter,
+                            ),
+                            DocumentsPage(
+                              changeLang: widget.changeLang,
+                              mobileRouter: mobileRouter,
+                            ),
+                            ChatPage(
+                              changeLang: widget.changeLang,
+                              mobileRouter: mobileRouter,
                             ),
                           ],
                         ),
@@ -331,7 +355,7 @@ class _MenuPageState extends State<MenuPage> {
           ),
           bottomNavigationBar: WaterDropNavBar(
             backgroundColor: Colors.white,
-            waterDropColor: Colors.blue,
+            waterDropColor: const Color(0xFF163564),
             onItemSelected: (int index) {
               mobileRouter(index);
             },

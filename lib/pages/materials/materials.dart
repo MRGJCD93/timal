@@ -65,7 +65,8 @@ class _MaterialsPageState extends State<MaterialsPage> {
 
   @override
   Widget build(BuildContext context) {
-    if (kIsWeb) {
+    var screenWidth = MediaQuery.of(context).size.width;
+    if (screenWidth > 600 && kIsWeb) {
       return MultiStreamLanguage(
         screenRoute: const ['materials'],
         builder: (c, langdata) => Scaffold(
@@ -73,7 +74,7 @@ class _MaterialsPageState extends State<MaterialsPage> {
             child: loading
                 ? const Center(
                     child: CircularProgressIndicator(
-                      color: Colors.blue,
+                      color: Color(0xFF163564),
                     ),
                   )
                 : SingleChildScrollView(
@@ -208,7 +209,7 @@ class _MaterialsPageState extends State<MaterialsPage> {
                                               width: 100,
                                               child: const Icon(
                                                 Icons.edit,
-                                                color: Colors.blue,
+                                                color: Color(0xFF163564),
                                               ),
                                             ),
                                           ),
@@ -284,7 +285,7 @@ class _MaterialsPageState extends State<MaterialsPage> {
                 langdata.getValue(route: ['save']),
               );
             },
-            backgroundColor: Colors.blue,
+            backgroundColor: const Color(0xFF163564),
             child: const Icon(
               Icons.add,
               color: Colors.white,
@@ -297,7 +298,8 @@ class _MaterialsPageState extends State<MaterialsPage> {
         screenRoute: const ['materials'],
         builder: (c, langdata) => Scaffold(
           appBar: AppBar(
-            backgroundColor: loading ? Colors.transparent : Colors.black,
+            backgroundColor:
+                loading ? Colors.transparent : const Color(0xFF163564),
             title: Text(
               langdata.getValue(route: ['title']),
               style: const TextStyle(
@@ -324,7 +326,7 @@ class _MaterialsPageState extends State<MaterialsPage> {
             child: loading
                 ? const Center(
                     child: CircularProgressIndicator(
-                      color: Colors.blue,
+                      color: Color(0xFF163564),
                     ),
                   )
                 : SingleChildScrollView(
@@ -456,7 +458,7 @@ class _MaterialsPageState extends State<MaterialsPage> {
                                             width: 100,
                                             child: const Icon(
                                               Icons.edit,
-                                              color: Colors.blue,
+                                              color: Color(0xFF163564),
                                             ),
                                           ),
                                         ),
@@ -524,7 +526,7 @@ class _MaterialsPageState extends State<MaterialsPage> {
                 langdata.getValue(route: ['save']),
               );
             },
-            backgroundColor: Colors.blue,
+            backgroundColor: const Color(0xFF163564),
             child: const Icon(
               Icons.add,
               color: Colors.white,

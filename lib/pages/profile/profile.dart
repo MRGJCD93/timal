@@ -46,7 +46,7 @@ class _ProfilePageState extends State<ProfilePage> {
   @override
   Widget build(BuildContext context) {
     double screenWidth = MediaQuery.of(context).size.width;
-    if (kIsWeb) {
+    if (screenWidth > 600 && kIsWeb) {
       return MultiStreamLanguage(
         screenRoute: const ['profile'],
         builder: (c, langdata) => Scaffold(
@@ -59,7 +59,7 @@ class _ProfilePageState extends State<ProfilePage> {
             child: loading
                 ? const Center(
                     child: CircularProgressIndicator(
-                      color: Colors.blue,
+                      color: Color(0xFF163564),
                     ),
                   )
                 : SingleChildScrollView(
@@ -93,7 +93,7 @@ class _ProfilePageState extends State<ProfilePage> {
                                                     width: 180,
                                                     child:
                                                         CircularProgressIndicator(
-                                                      color: Colors.blue,
+                                                      color: Color(0xFF163564),
                                                     ),
                                                   ),
                                                 )
@@ -187,7 +187,8 @@ class _ProfilePageState extends State<ProfilePage> {
                                                       ),
                                                       child: const Icon(
                                                         Icons.edit,
-                                                        color: Colors.blue,
+                                                        color:
+                                                            Color(0xFF163564),
                                                       ),
                                                     ),
                                                   ),
@@ -240,7 +241,7 @@ class _ProfilePageState extends State<ProfilePage> {
                                     color:
                                         const Color.fromARGB(21, 238, 238, 238),
                                   ),
-                                  color: Colors.blue,
+                                  color: const Color(0xFF163564),
                                   borderRadius: const BorderRadius.all(
                                     Radius.circular(
                                       4,
@@ -401,7 +402,7 @@ class _ProfilePageState extends State<ProfilePage> {
             child: loading
                 ? const Center(
                     child: CircularProgressIndicator(
-                      color: Colors.blue,
+                      color: Color(0xFF163564),
                     ),
                   )
                 : SingleChildScrollView(
@@ -435,7 +436,7 @@ class _ProfilePageState extends State<ProfilePage> {
                                                     width: 180,
                                                     child:
                                                         CircularProgressIndicator(
-                                                      color: Colors.blue,
+                                                      color: Color(0xFF163564),
                                                     ),
                                                   ),
                                                 )
@@ -529,7 +530,8 @@ class _ProfilePageState extends State<ProfilePage> {
                                                       ),
                                                       child: const Icon(
                                                         Icons.edit,
-                                                        color: Colors.blue,
+                                                        color:
+                                                            Color(0xFF163564),
                                                       ),
                                                     ),
                                                   ),
@@ -582,7 +584,7 @@ class _ProfilePageState extends State<ProfilePage> {
                                     color:
                                         const Color.fromARGB(68, 238, 238, 238),
                                   ),
-                                  color: Colors.blue,
+                                  color: const Color(0xFF163564),
                                   borderRadius: const BorderRadius.all(
                                     Radius.circular(
                                       4,

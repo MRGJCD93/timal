@@ -95,7 +95,7 @@ Future<String> getProfilePic(
       confirmBtnTextStyle: const TextStyle(
         color: Colors.black,
       ),
-      confirmBtnColor: Colors.blue,
+      confirmBtnColor: const Color(0xFF163564),
     );
     return 'error';
   }
@@ -180,7 +180,7 @@ Future<void> saveProfilePic(
       confirmBtnTextStyle: const TextStyle(
         color: Colors.black,
       ),
-      confirmBtnColor: Colors.blue,
+      confirmBtnColor: const Color(0xFF163564),
     );
   } catch (e) {
     QuickAlert.show(
@@ -194,7 +194,7 @@ Future<void> saveProfilePic(
       confirmBtnTextStyle: const TextStyle(
         color: Colors.black,
       ),
-      confirmBtnColor: Colors.blue,
+      confirmBtnColor: const Color(0xFF163564),
     );
   }
 }
@@ -262,7 +262,7 @@ Future<Map<String, dynamic>> getUserData(
       confirmBtnTextStyle: const TextStyle(
         color: Colors.black,
       ),
-      confirmBtnColor: Colors.blue,
+      confirmBtnColor: const Color(0xFF163564),
     );
     return userArray;
   }

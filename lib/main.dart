@@ -77,6 +77,22 @@ class _MyAppState extends State<MyApp> {
 
   @override
   Widget build(BuildContext context) {
+    const MaterialColor customSwatch = MaterialColor(
+      0xFF163564, // Color base
+      <int, Color>{
+        50: Color(0xFFe3f2fd), // Light blue
+        100: Color(0xFFbbdefb),
+        200: Color(0xFF90caf9),
+        300: Color(0xFF64b5f6),
+        400: Color(0xFF42a5f5),
+        500: Color(0xFF163564), // Color base
+        600: Color(0xFF1e88e5),
+        700: Color(0xFF1976d2),
+        800: Color(0xFF1565c0),
+        900: Color(0xFF0d47a1),
+      },
+    );
+
     return MultiLanguageStart(
       future: setlanguage(),
       builder: (c) => MultiStreamLanguage(
@@ -86,6 +102,7 @@ class _MyAppState extends State<MyApp> {
           debugShowCheckedModeBanner: false,
           theme: ThemeData(
             useMaterial3: true,
+            primarySwatch: customSwatch,
           ),
           home: kIsWeb
               ? showLoginPage

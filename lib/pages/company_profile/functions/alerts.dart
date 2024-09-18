@@ -20,9 +20,9 @@ void successAlert(
     text: subtitle,
     confirmBtnText: 'OK',
     confirmBtnTextStyle: const TextStyle(
-      color: Colors.black,
+      color: Colors.white,
     ),
-    confirmBtnColor: Colors.blue,
+    confirmBtnColor: const Color(0xFF163564),
   );
 }
 
@@ -64,7 +64,7 @@ Future<void> editCompany(
               child: loading
                   ? const Center(
                       child: CircularProgressIndicator(
-                        color: Colors.blue,
+                        color: Color(0xFF163564),
                       ),
                     )
                   : Column(
@@ -124,7 +124,7 @@ Future<void> editCompany(
                                               width: 180,
                                               height: 180,
                                               child: CircularProgressIndicator(
-                                                color: Colors.blue[300],
+                                                color: const Color(0xFF64b5f6),
                                                 value: progress
                                                     .progressPercentage.value,
                                               ),
@@ -246,7 +246,7 @@ Future<void> editCompany(
                             vertical: kIsWeb ? 30 : 10,
                           ),
                           minWidth: double.infinity,
-                          color: Colors.black,
+                          color: const Color(0xFF163564),
                           onPressed: () async {
                             setState(() {
                               loading = true;
@@ -327,7 +327,7 @@ Future<void> editCompanyAddress(
               child: loading
                   ? const Center(
                       child: CircularProgressIndicator(
-                        color: Colors.blue,
+                        color: Color(0xFF163564),
                       ),
                     )
                   : Column(
@@ -466,7 +466,7 @@ Future<void> editCompanyAddress(
                             vertical: kIsWeb ? 30 : 10,
                           ),
                           minWidth: double.infinity,
-                          color: Colors.black,
+                          color: const Color(0xFF163564),
                           onPressed: () async {
                             setState(() {
                               loading = true;

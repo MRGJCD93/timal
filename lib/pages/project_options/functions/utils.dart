@@ -1,10 +1,15 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:timal/pages/booking_job/booking_job.dart';
+import 'package:timal/pages/budget/budget.dart';
+import 'package:timal/pages/chat/chat.dart';
+import 'package:timal/pages/documents/documents.dart';
 import 'package:timal/pages/workers/workers.dart';
 
 Future<void> goToWorkeres(
     BuildContext context, changeLang, mobileRouter) async {
-  if (kIsWeb) {
+  var screenWidth = MediaQuery.of(context).size.width;
+  if (screenWidth > 600 && kIsWeb) {
     mobileRouter(10);
   } else {
     if (context.mounted) {
@@ -13,6 +18,7 @@ Future<void> goToWorkeres(
         MaterialPageRoute(
           builder: (context) => WorkersPage(
             changeLang: changeLang,
+            mobileRouter: mobileRouter,
           ),
         ),
       );
@@ -22,66 +28,78 @@ Future<void> goToWorkeres(
 
 Future<void> goToBookingJob(
     BuildContext context, changeLang, mobileRouter) async {
-  if (context.mounted) {
-    if (kDebugMode) {
-      print('goto');
-    }
-    /* Navigator.push(
+  var screenWidth = MediaQuery.of(context).size.width;
+  if (screenWidth > 600 && kIsWeb) {
+    mobileRouter(11);
+  } else {
+    if (context.mounted) {
+      Navigator.push(
         context,
         MaterialPageRoute(
-          builder: (context) => ProjectOptionsPage(
+          builder: (context) => BookingJobPage(
             changeLang: changeLang,
+            mobileRouter: mobileRouter,
           ),
         ),
-      ); */
+      );
+    }
   }
 }
 
 Future<void> goToBudget(BuildContext context, changeLang, mobileRouter) async {
-  if (context.mounted) {
-    if (kDebugMode) {
-      print('goto');
-    }
-    /* Navigator.push(
+  var screenWidth = MediaQuery.of(context).size.width;
+  if (screenWidth > 600 && kIsWeb) {
+    mobileRouter(12);
+  } else {
+    if (context.mounted) {
+      Navigator.push(
         context,
         MaterialPageRoute(
-          builder: (context) => ProjectOptionsPage(
+          builder: (context) => BudgetPage(
             changeLang: changeLang,
+            mobileRouter: mobileRouter,
           ),
         ),
-      ); */
+      );
+    }
   }
 }
 
 Future<void> goToDocuments(
     BuildContext context, changeLang, mobileRouter) async {
-  if (context.mounted) {
-    if (kDebugMode) {
-      print('goto');
-    }
-    /* Navigator.push(
+  var screenWidth = MediaQuery.of(context).size.width;
+  if (screenWidth > 600 && kIsWeb) {
+    mobileRouter(13);
+  } else {
+    if (context.mounted) {
+      Navigator.push(
         context,
         MaterialPageRoute(
-          builder: (context) => ProjectOptionsPage(
+          builder: (context) => DocumentsPage(
             changeLang: changeLang,
+            mobileRouter: mobileRouter,
           ),
         ),
-      ); */
+      );
+    }
   }
 }
 
 Future<void> goToChat(BuildContext context, changeLang, mobileRouter) async {
-  if (context.mounted) {
-    if (kDebugMode) {
-      print('goto');
-    }
-    /* Navigator.push(
+  var screenWidth = MediaQuery.of(context).size.width;
+  if (screenWidth > 600 && kIsWeb) {
+    mobileRouter(14);
+  } else {
+    if (context.mounted) {
+      Navigator.push(
         context,
         MaterialPageRoute(
-          builder: (context) => ProjectOptionsPage(
+          builder: (context) => ChatPage(
             changeLang: changeLang,
+            mobileRouter: mobileRouter,
           ),
         ),
-      ); */
+      );
+    }
   }
 }

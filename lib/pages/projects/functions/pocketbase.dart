@@ -47,6 +47,7 @@ Future<Map<String, dynamic>> getUserData(
     'created': '',
     'updated': '',
     'company_id': '',
+    'id': '',
   };
   try {
     final SharedPreferences prefs = await SharedPreferences.getInstance();
@@ -72,7 +73,7 @@ Future<Map<String, dynamic>> getUserData(
     final resultList = await pb.collection('users').getList(
           page: 1,
           perPage: 1,
-          filter: 'id >= "$model"',
+          filter: 'id = "$model"',
         );
 
     if (resultList.totalItems > 0) {
@@ -86,6 +87,7 @@ Future<Map<String, dynamic>> getUserData(
       userArray['created'] = created[0];
       userArray['updated'] = updated[0];
       userArray['company_id'] = userData['company_id'];
+      userArray['id'] = userData['id'];
     }
 
     return userArray;
@@ -101,7 +103,7 @@ Future<Map<String, dynamic>> getUserData(
       confirmBtnTextStyle: const TextStyle(
         color: Colors.black,
       ),
-      confirmBtnColor: Colors.blue,
+      confirmBtnColor: const Color(0xFF163564),
     );
     return userArray;
   }
@@ -142,7 +144,7 @@ Future<Map<String, String>> getCompanyData(
     final resultList = await pb.collection('company').getList(
           page: 1,
           perPage: 1,
-          filter: 'user >= "$model"',
+          filter: 'user = "$model"',
         );
 
     if (resultList.totalItems > 0) {
@@ -170,7 +172,7 @@ Future<Map<String, String>> getCompanyData(
       confirmBtnTextStyle: const TextStyle(
         color: Colors.black,
       ),
-      confirmBtnColor: Colors.blue,
+      confirmBtnColor: const Color(0xFF163564),
     );
     return companyArray;
   }
@@ -245,7 +247,7 @@ Future<void> saveNewProject(
       confirmBtnTextStyle: const TextStyle(
         color: Colors.black,
       ),
-      confirmBtnColor: Colors.blue,
+      confirmBtnColor: const Color(0xFF163564),
     );
   } catch (e) {
     QuickAlert.show(
@@ -259,7 +261,7 @@ Future<void> saveNewProject(
       confirmBtnTextStyle: const TextStyle(
         color: Colors.black,
       ),
-      confirmBtnColor: Colors.blue,
+      confirmBtnColor: const Color(0xFF163564),
     );
   }
 }
@@ -316,7 +318,7 @@ Future<dynamic> getProjectDataByCompany(
       confirmBtnTextStyle: const TextStyle(
         color: Colors.black,
       ),
-      confirmBtnColor: Colors.blue,
+      confirmBtnColor: const Color(0xFF163564),
     );
     return response;
   }
@@ -374,7 +376,67 @@ Future<dynamic> getProjectDataByWorker(
       confirmBtnTextStyle: const TextStyle(
         color: Colors.black,
       ),
-      confirmBtnColor: Colors.blue,
+      confirmBtnColor: const Color(0xFF163564),
+    );
+    return response;
+  }
+}
+
+Future<dynamic> getProjectSearch(
+  BuildContext context,
+  void Function(String) changeLang,
+  String search,
+  String companyId,
+) async {
+  dynamic response = [];
+  try {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    final String? model = prefs.getString('model');
+    final String? token = prefs.getString('token');
+
+    pb.authStore.save(
+      token.toString(),
+      model.toString(),
+    );
+
+    if (!pb.authStore.isValid) {
+      if (!context.mounted) {
+        return response;
+      }
+      closeSession(
+        context,
+        changeLang,
+      );
+      return response;
+    }
+
+    final resultList = await pb.collection('projects').getList(
+          page: 1,
+          perPage: 500,
+          filter:
+              '(name ~ "$search" || description ~ "$search") && company = "$companyId"',
+          sort: '-created',
+        );
+
+    if (resultList.items.isNotEmpty) {
+      response = resultList.items;
+      return response;
+    } else {
+      return response;
+    }
+  } catch (e) {
+    QuickAlert.show(
+      // ignore: use_build_context_synchronously
+      context: context,
+      width: kIsWeb ? 500 : double.infinity,
+      type: QuickAlertType.error,
+      title: "Error",
+      text: e.toString(),
+      confirmBtnText: 'OK',
+      confirmBtnTextStyle: const TextStyle(
+        color: Colors.black,
+      ),
+      confirmBtnColor: const Color(0xFF163564),
     );
     return response;
   }

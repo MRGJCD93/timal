@@ -14,8 +14,11 @@ import 'package:timal/pages/projects/functions/utils.dart';
 class ProjectOptionsPage extends StatefulWidget {
   final void Function(String) changeLang;
   final void Function(int) mobileRouter;
-  const ProjectOptionsPage(
-      {super.key, required this.changeLang, required this.mobileRouter});
+  const ProjectOptionsPage({
+    super.key,
+    required this.changeLang,
+    required this.mobileRouter,
+  });
 
   @override
   State<ProjectOptionsPage> createState() => _ProjectOptionsPageState();
@@ -42,6 +45,7 @@ class _ProjectOptionsPageState extends State<ProjectOptionsPage> {
   bool paymentInformationBool = true;
   bool documentBool = true;
   bool chatBool = true;
+  String userType = '';
 
   @override
   void initState() {
@@ -89,6 +93,7 @@ class _ProjectOptionsPageState extends State<ProjectOptionsPage> {
                             ? 'Cancelled'
                             : 'Delete';
         profiePic = pic;
+        userType = user['type'];
         loading = false;
       });
     } else {
@@ -126,6 +131,7 @@ class _ProjectOptionsPageState extends State<ProjectOptionsPage> {
                               ? 'Cancelled'
                               : 'Delete';
           profiePic = pic;
+          userType = user['type'];
           loading = false;
         });
       } else {
@@ -167,6 +173,7 @@ class _ProjectOptionsPageState extends State<ProjectOptionsPage> {
           paymentInformationBool = permission['payment'];
           documentBool = permission['documents'];
           chatBool = permission['chat'];
+          userType = user['type'];
           loading = false;
         });
       }
@@ -175,7 +182,8 @@ class _ProjectOptionsPageState extends State<ProjectOptionsPage> {
 
   @override
   Widget build(BuildContext context) {
-    if (kIsWeb) {
+    var screenWidth = MediaQuery.of(context).size.width;
+    if (screenWidth > 600 && kIsWeb) {
       return MultiStreamLanguage(
         screenRoute: const ['permissions'],
         builder: (c, langdata) => Scaffold(
@@ -183,7 +191,7 @@ class _ProjectOptionsPageState extends State<ProjectOptionsPage> {
             child: loading
                 ? const Center(
                     child: CircularProgressIndicator(
-                      color: Colors.blue,
+                      color: Color(0xFF163564),
                     ),
                   )
                 : SingleChildScrollView(
@@ -227,7 +235,8 @@ class _ProjectOptionsPageState extends State<ProjectOptionsPage> {
                                                 height: 90,
                                                 child:
                                                     CircularProgressIndicator(
-                                                  color: Colors.blue[300],
+                                                  color:
+                                                      const Color(0xFF64b5f6),
                                                   value: progress
                                                       .progressPercentage.value,
                                                 ),
@@ -411,8 +420,7 @@ class _ProjectOptionsPageState extends State<ProjectOptionsPage> {
                               ? ListTile(
                                   leading: Container(
                                     decoration: const BoxDecoration(
-                                      color: Colors
-                                          .blue, // Color de fondo del círculo
+                                      color: Color(0xFF163564),
                                       shape: BoxShape
                                           .circle, // Forma del contenedor
                                     ),
@@ -458,6 +466,7 @@ class _ProjectOptionsPageState extends State<ProjectOptionsPage> {
                                       langdata.getValue(route: ['save']),
                                       langdata.getValue(
                                           route: ['select_an_option']),
+                                      userType,
                                       indexSelectedValue: statusProject,
                                       selectedValue: selectStatus,
                                       profiePic: profiePic,
@@ -470,8 +479,7 @@ class _ProjectOptionsPageState extends State<ProjectOptionsPage> {
                               ? ListTile(
                                   leading: Container(
                                     decoration: const BoxDecoration(
-                                      color: Colors
-                                          .blue, // Color de fondo del círculo
+                                      color: Color(0xFF163564),
                                       shape: BoxShape
                                           .circle, // Forma del contenedor
                                     ),
@@ -506,8 +514,7 @@ class _ProjectOptionsPageState extends State<ProjectOptionsPage> {
                               ? ListTile(
                                   leading: Container(
                                     decoration: const BoxDecoration(
-                                      color: Colors
-                                          .blue, // Color de fondo del círculo
+                                      color: Color(0xFF163564),
                                       shape: BoxShape
                                           .circle, // Forma del contenedor
                                     ),
@@ -542,8 +549,7 @@ class _ProjectOptionsPageState extends State<ProjectOptionsPage> {
                               ? ListTile(
                                   leading: Container(
                                     decoration: const BoxDecoration(
-                                      color: Colors
-                                          .blue, // Color de fondo del círculo
+                                      color: Color(0xFF163564),
                                       shape: BoxShape
                                           .circle, // Forma del contenedor
                                     ),
@@ -578,8 +584,7 @@ class _ProjectOptionsPageState extends State<ProjectOptionsPage> {
                               ? ListTile(
                                   leading: Container(
                                     decoration: const BoxDecoration(
-                                      color: Colors
-                                          .blue, // Color de fondo del círculo
+                                      color: Color(0xFF163564),
                                       shape: BoxShape
                                           .circle, // Forma del contenedor
                                     ),
@@ -622,6 +627,7 @@ class _ProjectOptionsPageState extends State<ProjectOptionsPage> {
                                           route: ['payment_information']),
                                       projectIdSave,
                                       langdata.getValue(route: ['save']),
+                                      userType,
                                     );
                                   },
                                 )
@@ -633,8 +639,7 @@ class _ProjectOptionsPageState extends State<ProjectOptionsPage> {
                               ? ListTile(
                                   leading: Container(
                                     decoration: const BoxDecoration(
-                                      color: Colors
-                                          .blue, // Color de fondo del círculo
+                                      color: Color(0xFF163564),
                                       shape: BoxShape
                                           .circle, // Forma del contenedor
                                     ),
@@ -669,8 +674,7 @@ class _ProjectOptionsPageState extends State<ProjectOptionsPage> {
                               ? ListTile(
                                   leading: Container(
                                     decoration: const BoxDecoration(
-                                      color: Colors
-                                          .blue, // Color de fondo del círculo
+                                      color: Color(0xFF163564),
                                       shape: BoxShape
                                           .circle, // Forma del contenedor
                                     ),
@@ -713,7 +717,8 @@ class _ProjectOptionsPageState extends State<ProjectOptionsPage> {
         screenRoute: const ['permissions'],
         builder: (c, langdata) => Scaffold(
           appBar: AppBar(
-            backgroundColor: loading ? Colors.transparent : Colors.black,
+            backgroundColor:
+                loading ? Colors.transparent : const Color(0xFF163564),
             title: Text(
               langdata.getValue(route: ['title_project']),
               style: const TextStyle(
@@ -740,7 +745,7 @@ class _ProjectOptionsPageState extends State<ProjectOptionsPage> {
             child: loading
                 ? const Center(
                     child: CircularProgressIndicator(
-                      color: Colors.blue,
+                      color: Color(0xFF163564),
                     ),
                   )
                 : SingleChildScrollView(
@@ -784,7 +789,8 @@ class _ProjectOptionsPageState extends State<ProjectOptionsPage> {
                                                 height: 90,
                                                 child:
                                                     CircularProgressIndicator(
-                                                  color: Colors.blue[300],
+                                                  color:
+                                                      const Color(0xFF64b5f6),
                                                   value: progress
                                                       .progressPercentage.value,
                                                 ),
@@ -968,8 +974,7 @@ class _ProjectOptionsPageState extends State<ProjectOptionsPage> {
                               ? ListTile(
                                   leading: Container(
                                     decoration: const BoxDecoration(
-                                      color: Colors
-                                          .blue, // Color de fondo del círculo
+                                      color: Color(0xFF163564),
                                       shape: BoxShape
                                           .circle, // Forma del contenedor
                                     ),
@@ -1015,6 +1020,7 @@ class _ProjectOptionsPageState extends State<ProjectOptionsPage> {
                                       langdata.getValue(route: ['save']),
                                       langdata.getValue(
                                           route: ['select_an_option']),
+                                      userType,
                                       indexSelectedValue: statusProject,
                                       selectedValue: selectStatus,
                                       profiePic: profiePic,
@@ -1027,8 +1033,7 @@ class _ProjectOptionsPageState extends State<ProjectOptionsPage> {
                               ? ListTile(
                                   leading: Container(
                                     decoration: const BoxDecoration(
-                                      color: Colors
-                                          .blue, // Color de fondo del círculo
+                                      color: Color(0xFF163564),
                                       shape: BoxShape
                                           .circle, // Forma del contenedor
                                     ),
@@ -1063,8 +1068,7 @@ class _ProjectOptionsPageState extends State<ProjectOptionsPage> {
                               ? ListTile(
                                   leading: Container(
                                     decoration: const BoxDecoration(
-                                      color: Colors
-                                          .blue, // Color de fondo del círculo
+                                      color: Color(0xFF163564),
                                       shape: BoxShape
                                           .circle, // Forma del contenedor
                                     ),
@@ -1099,8 +1103,7 @@ class _ProjectOptionsPageState extends State<ProjectOptionsPage> {
                               ? ListTile(
                                   leading: Container(
                                     decoration: const BoxDecoration(
-                                      color: Colors
-                                          .blue, // Color de fondo del círculo
+                                      color: Color(0xFF163564),
                                       shape: BoxShape
                                           .circle, // Forma del contenedor
                                     ),
@@ -1135,8 +1138,7 @@ class _ProjectOptionsPageState extends State<ProjectOptionsPage> {
                               ? ListTile(
                                   leading: Container(
                                     decoration: const BoxDecoration(
-                                      color: Colors
-                                          .blue, // Color de fondo del círculo
+                                      color: Color(0xFF163564),
                                       shape: BoxShape
                                           .circle, // Forma del contenedor
                                     ),
@@ -1179,6 +1181,7 @@ class _ProjectOptionsPageState extends State<ProjectOptionsPage> {
                                           route: ['payment_information']),
                                       projectIdSave,
                                       langdata.getValue(route: ['save']),
+                                      userType,
                                     );
                                   },
                                 )
@@ -1190,8 +1193,7 @@ class _ProjectOptionsPageState extends State<ProjectOptionsPage> {
                               ? ListTile(
                                   leading: Container(
                                     decoration: const BoxDecoration(
-                                      color: Colors
-                                          .blue, // Color de fondo del círculo
+                                      color: Color(0xFF163564),
                                       shape: BoxShape
                                           .circle, // Forma del contenedor
                                     ),
@@ -1226,8 +1228,7 @@ class _ProjectOptionsPageState extends State<ProjectOptionsPage> {
                               ? ListTile(
                                   leading: Container(
                                     decoration: const BoxDecoration(
-                                      color: Colors
-                                          .blue, // Color de fondo del círculo
+                                      color: Color(0xFF163564),
                                       shape: BoxShape
                                           .circle, // Forma del contenedor
                                     ),

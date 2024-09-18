@@ -48,7 +48,7 @@ class _NotificationsPageState extends State<NotificationsPage> {
           child: loading
               ? const Center(
                   child: CircularProgressIndicator(
-                    color: Colors.blue,
+                    color: Color(0xFF163564),
                   ),
                 )
               : SingleChildScrollView(
@@ -83,13 +83,16 @@ class _NotificationsPageState extends State<NotificationsPage> {
                                       Icons.notifications,
                                       color: item['view'] == true
                                           ? Colors.grey
-                                          : Colors.blue,
+                                          : const Color(0xFF163564),
                                     ),
                                     title: Text(
                                       item['type'] == 'project'
                                           ? langdata
                                               .getValue(route: ['new_project'])
-                                          : '',
+                                          : item['type'] == 'job'
+                                              ? langdata
+                                                  .getValue(route: ['new_job'])
+                                              : '',
                                       style: const TextStyle(
                                         fontWeight: FontWeight.bold,
                                       ),
@@ -99,7 +102,11 @@ class _NotificationsPageState extends State<NotificationsPage> {
                                           ? langdata.getValue(route: [
                                               'you_have_been_invited_to_a_project'
                                             ])
-                                          : '',
+                                          : item['type'] == 'job'
+                                              ? langdata.getValue(route: [
+                                                  'you_have_a_new_booking_job'
+                                                ])
+                                              : '',
                                     ),
                                     onTap: () {
                                       goToNotification(

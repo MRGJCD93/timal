@@ -100,7 +100,7 @@ Future<Map<String, String>> getCompanyData(
       confirmBtnTextStyle: const TextStyle(
         color: Colors.black,
       ),
-      confirmBtnColor: Colors.blue,
+      confirmBtnColor: const Color(0xFF163564),
     );
     return companyArray;
   }
@@ -167,7 +167,7 @@ Future<Map<String, String>> getCompanyAddressData(
       confirmBtnTextStyle: const TextStyle(
         color: Colors.black,
       ),
-      confirmBtnColor: Colors.blue,
+      confirmBtnColor: const Color(0xFF163564),
     );
     return companyArray;
   }
@@ -283,7 +283,7 @@ Future<void> saveCompanyProfile(
       confirmBtnTextStyle: const TextStyle(
         color: Colors.black,
       ),
-      confirmBtnColor: Colors.blue,
+      confirmBtnColor: const Color(0xFF163564),
     );
   } catch (e) {
     QuickAlert.show(
@@ -297,7 +297,7 @@ Future<void> saveCompanyProfile(
       confirmBtnTextStyle: const TextStyle(
         color: Colors.black,
       ),
-      confirmBtnColor: Colors.blue,
+      confirmBtnColor: const Color(0xFF163564),
     );
   }
 }
@@ -371,7 +371,7 @@ Future<void> saveCompanyAddress(
       confirmBtnTextStyle: const TextStyle(
         color: Colors.black,
       ),
-      confirmBtnColor: Colors.blue,
+      confirmBtnColor: const Color(0xFF163564),
     );
   } catch (e) {
     QuickAlert.show(
@@ -385,7 +385,7 @@ Future<void> saveCompanyAddress(
       confirmBtnTextStyle: const TextStyle(
         color: Colors.black,
       ),
-      confirmBtnColor: Colors.blue,
+      confirmBtnColor: const Color(0xFF163564),
     );
   }
 }

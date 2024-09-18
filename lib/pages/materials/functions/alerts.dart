@@ -47,7 +47,7 @@ Future<void> addNewMaterial(
               child: loading
                   ? const Center(
                       child: CircularProgressIndicator(
-                        color: Colors.blue,
+                        color: Color(0xFF163564),
                       ),
                     )
                   : Column(
@@ -240,7 +240,7 @@ Future<void> addNewMaterial(
                             vertical: kIsWeb ? 30 : 10,
                           ),
                           minWidth: double.infinity,
-                          color: Colors.black,
+                          color: const Color(0xFF163564),
                           onPressed: () async {
                             setState(() {
                               loading = true;
@@ -327,7 +327,7 @@ Future<void> editMaterial(
               child: loading
                   ? const Center(
                       child: CircularProgressIndicator(
-                        color: Colors.blue,
+                        color: Color(0xFF163564),
                       ),
                     )
                   : Column(
@@ -520,7 +520,7 @@ Future<void> editMaterial(
                             vertical: kIsWeb ? 30 : 10,
                           ),
                           minWidth: double.infinity,
-                          color: Colors.black,
+                          color: const Color(0xFF163564),
                           onPressed: () async {
                             setState(() {
                               loading = true;

@@ -20,7 +20,7 @@ void forgotFunctionAlert(
     confirmBtnTextStyle: const TextStyle(
       color: Colors.white,
     ),
-    confirmBtnColor: Colors.blue,
+    confirmBtnColor: const Color(0xFF163564),
     title: langdata.getValue(route: ['email']),
     text: '',
     widget: TextFormField(
@@ -48,7 +48,7 @@ void forgotFunctionAlert(
           confirmBtnTextStyle: const TextStyle(
             color: Colors.white,
           ),
-          confirmBtnColor: Colors.blue,
+          confirmBtnColor: const Color(0xFF163564),
         );
         return;
       } else {
@@ -66,7 +66,7 @@ void forgotFunctionAlert(
         confirmBtnTextStyle: const TextStyle(
           color: Colors.white,
         ),
-        confirmBtnColor: Colors.blue,
+        confirmBtnColor: const Color(0xFF163564),
       );
     },
   );
@@ -97,7 +97,7 @@ Future<void> loginFunctionAlert(
           confirmBtnTextStyle: const TextStyle(
             color: Colors.white,
           ),
-          confirmBtnColor: Colors.blue,
+          confirmBtnColor: const Color(0xFF163564),
         );
       } else {
         final SharedPreferences prefs = await SharedPreferences.getInstance();
@@ -127,7 +127,7 @@ Future<void> loginFunctionAlert(
             confirmBtnTextStyle: const TextStyle(
               color: Colors.white,
             ),
-            confirmBtnColor: Colors.blue,
+            confirmBtnColor: const Color(0xFF163564),
           );
         }
       }
@@ -142,7 +142,7 @@ Future<void> loginFunctionAlert(
         confirmBtnTextStyle: const TextStyle(
           color: Colors.white,
         ),
-        confirmBtnColor: Colors.blue,
+        confirmBtnColor: const Color(0xFF163564),
       );
     }
   } else {
@@ -156,7 +156,7 @@ Future<void> loginFunctionAlert(
       confirmBtnTextStyle: const TextStyle(
         color: Colors.white,
       ),
-      confirmBtnColor: Colors.blue,
+      confirmBtnColor: const Color(0xFF163564),
     );
   }
 }

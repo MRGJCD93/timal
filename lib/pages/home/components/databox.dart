@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 class DataBoxComponent extends StatelessWidget {
@@ -16,9 +15,9 @@ class DataBoxComponent extends StatelessWidget {
   Widget build(BuildContext context) {
     double screenWidth = MediaQuery.of(context).size.width;
     return Container(
-      width: kIsWeb ? (screenWidth / 3.3) : (screenWidth / 2.5),
+      width: screenWidth > 600 ? (screenWidth / 3.3) : (screenWidth / 2.5),
       padding: const EdgeInsets.symmetric(
-        horizontal: 8,
+        horizontal: 4,
         vertical: 10,
       ),
       decoration: BoxDecoration(
@@ -65,9 +64,9 @@ class DataBoxComponent extends StatelessWidget {
               horizontal: 10,
             ),
             padding: const EdgeInsets.all(2),
-            decoration: BoxDecoration(
-              color: Colors.blue[50],
-              borderRadius: const BorderRadius.all(
+            decoration: const BoxDecoration(
+              color: Color(0xFFe3f2fd),
+              borderRadius: BorderRadius.all(
                 Radius.circular(
                   100,
                 ),
@@ -75,7 +74,7 @@ class DataBoxComponent extends StatelessWidget {
             ),
             child: Icon(
               icondata,
-              color: Colors.blue,
+              color: const Color(0xFF163564),
             ),
           ),
         ],

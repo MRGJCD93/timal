@@ -94,6 +94,6 @@ void emailRecoveryAlert(
     confirmBtnTextStyle: const TextStyle(
       color: Colors.white,
     ),
-    confirmBtnColor: Colors.blue,
+    confirmBtnColor: const Color(0xFF163564),
   );
 }

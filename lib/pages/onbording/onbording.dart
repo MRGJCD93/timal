@@ -57,7 +57,7 @@ class OnBordingPageState extends State<OnBordingPage> {
           );
         },
         finishButtonStyle: const FinishButtonStyle(
-          backgroundColor: Colors.blue,
+          backgroundColor: Color(0xFF163564),
         ),
         skipTextButton: Text(
           langdata.getValue(route: ['skip']),

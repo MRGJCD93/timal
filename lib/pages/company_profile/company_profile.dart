@@ -74,7 +74,8 @@ class _CompanyProfilePageState extends State<CompanyProfilePage> {
 
   @override
   Widget build(BuildContext context) {
-    if (kIsWeb) {
+    var screenWidth = MediaQuery.of(context).size.width;
+    if (screenWidth > 600 && kIsWeb) {
       return MultiStreamLanguage(
         screenRoute: const ['company_profile'],
         builder: (c, langdata) => Scaffold(
@@ -82,7 +83,7 @@ class _CompanyProfilePageState extends State<CompanyProfilePage> {
             child: loading
                 ? const Center(
                     child: CircularProgressIndicator(
-                      color: Colors.blue,
+                      color: Color(0xFF163564),
                     ),
                   )
                 : SingleChildScrollView(
@@ -124,7 +125,8 @@ class _CompanyProfilePageState extends State<CompanyProfilePage> {
                                                 height: 95,
                                                 child:
                                                     CircularProgressIndicator(
-                                                  color: Colors.blue[300],
+                                                  color:
+                                                      const Color(0xFF64b5f6),
                                                   value: progress
                                                       .progressPercentage.value,
                                                 ),
@@ -182,7 +184,7 @@ class _CompanyProfilePageState extends State<CompanyProfilePage> {
                                           6,
                                         ),
                                         decoration: const BoxDecoration(
-                                          color: Colors.black87,
+                                          color: Color(0xFF163564),
                                           borderRadius: BorderRadius.all(
                                             Radius.circular(
                                               10,
@@ -274,7 +276,8 @@ class _CompanyProfilePageState extends State<CompanyProfilePage> {
         screenRoute: const ['company_profile'],
         builder: (c, langdata) => Scaffold(
           appBar: AppBar(
-            backgroundColor: loading ? Colors.transparent : Colors.black,
+            backgroundColor:
+                loading ? Colors.transparent : const Color(0xFF163564),
             title: Text(
               widget.title,
               style: const TextStyle(
@@ -301,7 +304,7 @@ class _CompanyProfilePageState extends State<CompanyProfilePage> {
             child: loading
                 ? const Center(
                     child: CircularProgressIndicator(
-                      color: Colors.blue,
+                      color: Color(0xFF163564),
                     ),
                   )
                 : SingleChildScrollView(
@@ -343,7 +346,8 @@ class _CompanyProfilePageState extends State<CompanyProfilePage> {
                                                 height: 95,
                                                 child:
                                                     CircularProgressIndicator(
-                                                  color: Colors.blue[300],
+                                                  color:
+                                                      const Color(0xFF64b5f6),
                                                   value: progress
                                                       .progressPercentage.value,
                                                 ),
@@ -401,7 +405,7 @@ class _CompanyProfilePageState extends State<CompanyProfilePage> {
                                           6,
                                         ),
                                         decoration: const BoxDecoration(
-                                          color: Colors.black87,
+                                          color: Color(0xFF163564),
                                           borderRadius: BorderRadius.all(
                                             Radius.circular(
                                               10,

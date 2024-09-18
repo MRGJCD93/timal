@@ -47,8 +47,7 @@ class ProjectComponent extends StatelessWidget {
         child: Row(
           children: [
             ClipOval(
-              child: img ==
-                      'https://api.timaljob.com/api/files/taqibyd3lpno5tv/m9qx6m7g3up9vzr/'
+              child: img == ''
                   ? Image.asset(
                       'assets/images/newproject.png',
                       height: 60,
@@ -61,7 +60,11 @@ class ProjectComponent extends StatelessWidget {
                       fit: BoxFit.cover,
                       fadeInDuration: const Duration(seconds: 1),
                       errorBuilder: (context, exception, stacktrace) {
-                        return Text(stacktrace.toString());
+                        return Image.asset(
+                          'assets/images/newproject.png',
+                          height: 60,
+                          width: 60,
+                        );
                       },
                       loadingBuilder: (context, progress) {
                         return Center(
@@ -69,7 +72,7 @@ class ProjectComponent extends StatelessWidget {
                             width: 40,
                             height: 40,
                             child: CircularProgressIndicator(
-                              color: Colors.blue[300],
+                              color: const Color(0xFF64b5f6),
                               value: progress.progressPercentage.value,
                             ),
                           ),

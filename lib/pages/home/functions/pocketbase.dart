@@ -172,7 +172,7 @@ Future<Map<String, dynamic>> getLastProjects(
       confirmBtnTextStyle: const TextStyle(
         color: Colors.black,
       ),
-      confirmBtnColor: Colors.blue,
+      confirmBtnColor: const Color(0xFF163564),
     );
     projectsArray['data'] = [];
     projectsArray['description'] = 'error';
@@ -276,7 +276,7 @@ Future<Map<String, dynamic>> getLastProjectsByWorker(
       confirmBtnTextStyle: const TextStyle(
         color: Colors.black,
       ),
-      confirmBtnColor: Colors.blue,
+      confirmBtnColor: const Color(0xFF163564),
     );
     projectsArray['data'] = [];
     projectsArray['description'] = 'error';

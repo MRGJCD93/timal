@@ -83,7 +83,8 @@ class _HomePageState extends State<HomePage> {
 
   @override
   Widget build(BuildContext context) {
-    if (kIsWeb) {
+    var screenWidth = MediaQuery.of(context).size.width;
+    if (screenWidth > 600 && kIsWeb) {
       return MultiStreamLanguage(
         screenRoute: const ['home'],
         builder: (c, langdata) => Scaffold(
@@ -91,7 +92,7 @@ class _HomePageState extends State<HomePage> {
             child: loading
                 ? const Center(
                     child: CircularProgressIndicator(
-                      color: Colors.blue,
+                      color: Color(0xFF163564),
                     ),
                   )
                 : Container(
@@ -200,7 +201,7 @@ class _HomePageState extends State<HomePage> {
                                   child: Text(
                                     langdata.getValue(route: ['view_all']),
                                     style: const TextStyle(
-                                      color: Colors.blue,
+                                      color: Color(0xFF163564),
                                       fontSize: 16,
                                       fontWeight: FontWeight.bold,
                                     ),
@@ -221,9 +222,11 @@ class _HomePageState extends State<HomePage> {
                                     vertical: 2,
                                   ),
                                   child: ProjectComponent(
-                                    img: userType == 'company'
-                                        ? 'https://api.timaljob.com/api/files/${project['collectionId']}/${project['id']}/${project['img']}'
-                                        : 'https://api.timaljob.com/api/files/${project['expand']['project']['collectionId']}/${project['expand']['project']['id']}/${project['expand']['project']['img']}',
+                                    img: project['img'] == ''
+                                        ? project['img']
+                                        : userType == 'company'
+                                            ? 'https://api.timaljob.com/api/files/${project['collectionId']}/${project['id']}/${project['img']}'
+                                            : 'https://api.timaljob.com/api/files/${project['expand']['project']['collectionId']}/${project['expand']['project']['id']}/${project['expand']['project']['img']}',
                                     title: userType == 'company'
                                         ? capitalizeFirstLetter(project['name'])
                                         : capitalizeFirstLetter(
@@ -261,7 +264,7 @@ class _HomePageState extends State<HomePage> {
             child: loading
                 ? const Center(
                     child: CircularProgressIndicator(
-                      color: Colors.blue,
+                      color: Color(0xFF163564),
                     ),
                   )
                 : Container(
@@ -370,7 +373,7 @@ class _HomePageState extends State<HomePage> {
                                   child: Text(
                                     langdata.getValue(route: ['view_all']),
                                     style: const TextStyle(
-                                      color: Colors.blue,
+                                      color: Color(0xFF163564),
                                       fontSize: 16,
                                       fontWeight: FontWeight.bold,
                                     ),
@@ -387,9 +390,11 @@ class _HomePageState extends State<HomePage> {
                               children: projectsArray.map((projectElement) {
                                 dynamic project = projectElement.toJson();
                                 return ProjectComponent(
-                                  img: userType == 'company'
-                                      ? 'https://api.timaljob.com/api/files/${project['collectionId']}/${project['id']}/${project['img']}'
-                                      : 'https://api.timaljob.com/api/files/${project['expand']['project']['collectionId']}/${project['expand']['project']['id']}/${project['expand']['project']['img']}',
+                                  img: project['img'] == ''
+                                      ? project['img']
+                                      : userType == 'company'
+                                          ? 'https://api.timaljob.com/api/files/${project['collectionId']}/${project['id']}/${project['img']}'
+                                          : 'https://api.timaljob.com/api/files/${project['expand']['project']['collectionId']}/${project['expand']['project']['id']}/${project['expand']['project']['img']}',
                                   title: userType == 'company'
                                       ? capitalizeFirstLetter(project['name'])
                                       : capitalizeFirstLetter(

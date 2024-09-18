@@ -81,7 +81,7 @@ Future<Map<String, dynamic>> getProjectDataById(
       confirmBtnTextStyle: const TextStyle(
         color: Colors.black,
       ),
-      confirmBtnColor: Colors.blue,
+      confirmBtnColor: const Color(0xFF163564),
     );
     return projectRes;
   }
@@ -156,12 +156,9 @@ Future<void> updateProjectDB(
       confirmBtnTextStyle: const TextStyle(
         color: Colors.black,
       ),
-      confirmBtnColor: Colors.blue,
+      confirmBtnColor: const Color(0xFF163564),
     );
   } catch (e) {
-    if (kDebugMode) {
-      print(e);
-    }
     QuickAlert.show(
       // ignore: use_build_context_synchronously
       context: context,
@@ -173,7 +170,7 @@ Future<void> updateProjectDB(
       confirmBtnTextStyle: const TextStyle(
         color: Colors.black,
       ),
-      confirmBtnColor: Colors.blue,
+      confirmBtnColor: const Color(0xFF163564),
     );
   }
 }
@@ -239,7 +236,7 @@ Future<void> savePaymentInformationProject(
       confirmBtnTextStyle: const TextStyle(
         color: Colors.black,
       ),
-      confirmBtnColor: Colors.blue,
+      confirmBtnColor: const Color(0xFF163564),
     );
   } catch (e) {
     QuickAlert.show(
@@ -253,7 +250,7 @@ Future<void> savePaymentInformationProject(
       confirmBtnTextStyle: const TextStyle(
         color: Colors.black,
       ),
-      confirmBtnColor: Colors.blue,
+      confirmBtnColor: const Color(0xFF163564),
     );
   }
 }
@@ -309,7 +306,7 @@ Future<Map<String, dynamic>> getPermission(
       confirmBtnTextStyle: const TextStyle(
         color: Colors.black,
       ),
-      confirmBtnColor: Colors.blue,
+      confirmBtnColor: const Color(0xFF163564),
     );
     return response;
   }

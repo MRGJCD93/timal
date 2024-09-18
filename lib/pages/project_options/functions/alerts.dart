@@ -23,7 +23,8 @@ Future<void> updateProject(
   String title,
   String proyectId,
   String btnSave,
-  String textSelect, {
+  String textSelect,
+  String userType, {
   bool first = false,
   dynamic profiePic = 'empty',
   String? typePic = '',
@@ -46,7 +47,7 @@ Future<void> updateProject(
               child: loading
                   ? const Center(
                       child: CircularProgressIndicator(
-                        color: Colors.blue,
+                        color: Color(0xFF163564),
                       ),
                     )
                   : Column(
@@ -104,7 +105,8 @@ Future<void> updateProject(
                                                   height: 100,
                                                   child:
                                                       CircularProgressIndicator(
-                                                    color: Colors.blue[300],
+                                                    color:
+                                                        const Color(0xFF64b5f6),
                                                     value: progress
                                                         .progressPercentage
                                                         .value,
@@ -125,27 +127,29 @@ Future<void> updateProject(
                               right: 5,
                               child: GestureDetector(
                                 onTap: () async {
-                                  Uint8List imageBytes;
-                                  String? mimeType;
-                                  String? imgName;
-                                  final ImagePicker picker = ImagePicker();
-                                  final XFile? image = await picker.pickImage(
-                                    source: ImageSource.gallery,
-                                  );
-                                  if (image == null) {
-                                    debugPrint(
-                                        'No se seleccionó ningún archivo.');
-                                    return;
-                                  } else {
-                                    mimeType = lookupMimeType(image.name);
-                                    imageBytes = await image.readAsBytes();
-                                    imgName = image.name;
+                                  if (userType == 'company') {
+                                    Uint8List imageBytes;
+                                    String? mimeType;
+                                    String? imgName;
+                                    final ImagePicker picker = ImagePicker();
+                                    final XFile? image = await picker.pickImage(
+                                      source: ImageSource.gallery,
+                                    );
+                                    if (image == null) {
+                                      debugPrint(
+                                          'No se seleccionó ningún archivo.');
+                                      return;
+                                    } else {
+                                      mimeType = lookupMimeType(image.name);
+                                      imageBytes = await image.readAsBytes();
+                                      imgName = image.name;
+                                    }
+                                    setState(() {
+                                      namePic = imgName;
+                                      typePic = mimeType;
+                                      profiePic = imageBytes;
+                                    });
                                   }
-                                  setState(() {
-                                    namePic = imgName;
-                                    typePic = mimeType;
-                                    profiePic = imageBytes;
-                                  });
                                 },
                                 child: Container(
                                   padding: const EdgeInsets.all(6),
@@ -155,7 +159,7 @@ Future<void> updateProject(
                                   ),
                                   child: const Icon(
                                     Icons.edit,
-                                    color: Colors.blue,
+                                    color: Color(0xFF163564),
                                     size: 22,
                                   ),
                                 ),
@@ -165,6 +169,7 @@ Future<void> updateProject(
                         ),
                         const SizedBox(height: 20),
                         TextField(
+                          readOnly: userType == 'company' ? false : true,
                           controller: nameController,
                           decoration: InputDecoration(
                             labelText: labelName,
@@ -192,6 +197,7 @@ Future<void> updateProject(
                         ),
                         const SizedBox(height: 16),
                         TextField(
+                          readOnly: userType == 'company' ? false : true,
                           controller: descriptionController,
                           decoration: InputDecoration(
                             labelText: labelDescription,
@@ -219,6 +225,7 @@ Future<void> updateProject(
                         ),
                         const SizedBox(height: 16),
                         TextField(
+                          readOnly: userType == 'company' ? false : true,
                           controller: addressController,
                           decoration: InputDecoration(
                             labelText: labelAddress,
@@ -246,6 +253,7 @@ Future<void> updateProject(
                         ),
                         const SizedBox(height: 16),
                         TextField(
+                          readOnly: userType == 'company' ? false : true,
                           controller: clientController,
                           decoration: InputDecoration(
                             labelText: labelClient,
@@ -272,119 +280,130 @@ Future<void> updateProject(
                           ),
                         ),
                         const SizedBox(height: 16),
-                        DropdownButtonFormField<String>(
-                          value: selectedValue,
-                          items: [
-                            'Pending',
-                            'Active',
-                            'Complete',
-                            'Cancelled',
-                            'Delete'
-                          ].map((String value) {
-                            return DropdownMenuItem<String>(
-                              value: value,
-                              child: Text(value),
-                            );
-                          }).toList(),
-                          onChanged: (newValue) {
-                            if (newValue == 'Pending') {
-                              setState(() {
-                                selectedValue = newValue;
-                                indexSelectedValue = 2;
-                              });
-                            } else if (newValue == 'Active') {
-                              setState(() {
-                                selectedValue = newValue;
-                                indexSelectedValue = 1;
-                              });
-                            } else if (newValue == 'Complete') {
-                              setState(() {
-                                selectedValue = newValue;
-                                indexSelectedValue = 3;
-                              });
-                            } else if (newValue == 'Cancelled') {
-                              setState(() {
-                                selectedValue = newValue;
-                                indexSelectedValue = 4;
-                              });
-                            } else if (newValue == 'Delete') {
-                              setState(() {
-                                selectedValue = newValue;
-                                indexSelectedValue = 0;
-                              });
-                            }
-                          },
-                          decoration: InputDecoration(
-                            labelText: textSelect,
-                            border: const OutlineInputBorder(
-                              borderRadius:
-                                  BorderRadius.all(Radius.circular(8)),
-                              borderSide: BorderSide.none,
-                            ),
-                            focusedBorder: const OutlineInputBorder(
-                              borderRadius:
-                                  BorderRadius.all(Radius.circular(8)),
-                              borderSide: BorderSide(
-                                color: Color.fromARGB(124, 219, 217, 217),
-                              ),
-                            ),
-                            filled: true,
-                            fillColor: const Color.fromARGB(124, 219, 217, 217),
-                            contentPadding: const EdgeInsets.symmetric(
-                                vertical: 8.0, horizontal: 12.0),
-                            labelStyle: const TextStyle(
-                                color: Colors.black, fontSize: 16.0),
-                          ),
-                          style: const TextStyle(
-                              color: Colors.black, fontSize: 16.0),
-                          dropdownColor: Colors.white,
-                        ),
+                        userType == 'company'
+                            ? DropdownButtonFormField<String>(
+                                value: selectedValue,
+                                items: [
+                                  'Pending',
+                                  'Active',
+                                  'Complete',
+                                  'Cancelled',
+                                  'Delete'
+                                ].map((String value) {
+                                  return DropdownMenuItem<String>(
+                                    value: value,
+                                    child: Text(value),
+                                  );
+                                }).toList(),
+                                onChanged: (newValue) {
+                                  if (userType == 'company') {
+                                    if (newValue == 'Pending') {
+                                      setState(() {
+                                        selectedValue = newValue;
+                                        indexSelectedValue = 2;
+                                      });
+                                    } else if (newValue == 'Active') {
+                                      setState(() {
+                                        selectedValue = newValue;
+                                        indexSelectedValue = 1;
+                                      });
+                                    } else if (newValue == 'Complete') {
+                                      setState(() {
+                                        selectedValue = newValue;
+                                        indexSelectedValue = 3;
+                                      });
+                                    } else if (newValue == 'Cancelled') {
+                                      setState(() {
+                                        selectedValue = newValue;
+                                        indexSelectedValue = 4;
+                                      });
+                                    } else if (newValue == 'Delete') {
+                                      setState(() {
+                                        selectedValue = newValue;
+                                        indexSelectedValue = 0;
+                                      });
+                                    }
+                                  }
+                                },
+                                decoration: InputDecoration(
+                                  labelText: textSelect,
+                                  border: const OutlineInputBorder(
+                                    borderRadius:
+                                        BorderRadius.all(Radius.circular(8)),
+                                    borderSide: BorderSide.none,
+                                  ),
+                                  focusedBorder: const OutlineInputBorder(
+                                    borderRadius:
+                                        BorderRadius.all(Radius.circular(8)),
+                                    borderSide: BorderSide(
+                                      color: Color.fromARGB(124, 219, 217, 217),
+                                    ),
+                                  ),
+                                  filled: true,
+                                  fillColor:
+                                      const Color.fromARGB(124, 219, 217, 217),
+                                  contentPadding: const EdgeInsets.symmetric(
+                                      vertical: 8.0, horizontal: 12.0),
+                                  labelStyle: const TextStyle(
+                                      color: Colors.black, fontSize: 16.0),
+                                ),
+                                style: const TextStyle(
+                                    color: Colors.black, fontSize: 16.0),
+                                dropdownColor: Colors.white,
+                              )
+                            : Container(),
                         const SizedBox(height: 16),
-                        const SizedBox(height: 20),
-                        MaterialButton(
-                          padding: const EdgeInsets.symmetric(
-                            vertical: kIsWeb ? 30 : 10,
-                          ),
-                          minWidth: double.infinity,
-                          color: Colors.black,
-                          onPressed: () async {
-                            setState(() {
-                              loading = true;
-                            });
-                            await updateProjectDB(
-                              context,
-                              changeLang,
-                              saveTitle,
-                              saveSubtitle,
-                              typePic,
-                              namePic,
-                              profiePic,
-                              nameController.value.text,
-                              descriptionController.value.text,
-                              addressController.value.text,
-                              clientController.value.text,
-                              indexSelectedValue!,
-                              proyectId,
-                            );
-                            await initload();
-                            setState(() {
-                              loading = false;
-                            });
-                            // ignore: use_build_context_synchronously
-                            Navigator.of(context).pop();
-                            // ignore: use_build_context_synchronously
-                            Navigator.of(context).pop();
-                          },
-                          child: Text(
-                            btnSave,
-                            style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 18,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                        ),
-                        const SizedBox(height: 16),
+                        userType == 'company'
+                            ? const SizedBox(height: 20)
+                            : Container(),
+                        userType == 'company'
+                            ? MaterialButton(
+                                padding: const EdgeInsets.symmetric(
+                                  vertical: kIsWeb ? 30 : 10,
+                                ),
+                                minWidth: double.infinity,
+                                color: const Color(0xFF163564),
+                                onPressed: () async {
+                                  setState(() {
+                                    loading = true;
+                                  });
+                                  await updateProjectDB(
+                                    context,
+                                    changeLang,
+                                    saveTitle,
+                                    saveSubtitle,
+                                    typePic,
+                                    namePic,
+                                    profiePic,
+                                    nameController.value.text,
+                                    descriptionController.value.text,
+                                    addressController.value.text,
+                                    clientController.value.text,
+                                    indexSelectedValue!,
+                                    proyectId,
+                                  );
+                                  await initload();
+                                  setState(() {
+                                    loading = false;
+                                  });
+                                  // ignore: use_build_context_synchronously
+                                  Navigator.of(context).pop();
+                                  // ignore: use_build_context_synchronously
+                                  Navigator.of(context).pop();
+                                },
+                                child: Text(
+                                  btnSave,
+                                  style: const TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 18,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              )
+                            : Container(),
+                        userType == 'company'
+                            ? const SizedBox(height: 16)
+                            : Container(),
                         const SizedBox(height: 20),
                       ],
                     ),
@@ -410,7 +429,8 @@ Future<void> savePayProject(
   String saveSubtitle,
   String title,
   String proyectId,
-  String btnSave, {
+  String btnSave,
+  String userType, {
   bool first = false,
   dynamic profiePic = 'empty',
 }) async {
@@ -429,7 +449,7 @@ Future<void> savePayProject(
               child: loading
                   ? const Center(
                       child: CircularProgressIndicator(
-                        color: Colors.blue,
+                        color: Color(0xFF163564),
                       ),
                     )
                   : Column(
@@ -535,47 +555,53 @@ Future<void> savePayProject(
                           ),
                         ),
                         const SizedBox(height: 16),
-                        const SizedBox(height: 20),
-                        MaterialButton(
-                          padding: const EdgeInsets.symmetric(
-                            vertical: kIsWeb ? 30 : 10,
-                          ),
-                          minWidth: double.infinity,
-                          color: Colors.black,
-                          onPressed: () async {
-                            setState(() {
-                              loading = true;
-                            });
-                            await savePaymentInformationProject(
-                              context,
-                              changeLang,
-                              initload,
-                              proyectId,
-                              nameController.value.text,
-                              accountController.value.text,
-                              amountController.value.text,
-                              saveTitle,
-                              saveSubtitle,
-                            );
-                            await initload();
-                            setState(() {
-                              loading = false;
-                            });
-                            // ignore: use_build_context_synchronously
-                            Navigator.of(context).pop();
-                            // ignore: use_build_context_synchronously
-                            Navigator.of(context).pop();
-                          },
-                          child: Text(
-                            btnSave,
-                            style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 18,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                        ),
-                        const SizedBox(height: 16),
+                        userType == 'company'
+                            ? const SizedBox(height: 20)
+                            : Container(),
+                        userType == 'company'
+                            ? MaterialButton(
+                                padding: const EdgeInsets.symmetric(
+                                  vertical: kIsWeb ? 30 : 10,
+                                ),
+                                minWidth: double.infinity,
+                                color: const Color(0xFF163564),
+                                onPressed: () async {
+                                  setState(() {
+                                    loading = true;
+                                  });
+                                  await savePaymentInformationProject(
+                                    context,
+                                    changeLang,
+                                    initload,
+                                    proyectId,
+                                    nameController.value.text,
+                                    accountController.value.text,
+                                    amountController.value.text,
+                                    saveTitle,
+                                    saveSubtitle,
+                                  );
+                                  await initload();
+                                  setState(() {
+                                    loading = false;
+                                  });
+                                  // ignore: use_build_context_synchronously
+                                  Navigator.of(context).pop();
+                                  // ignore: use_build_context_synchronously
+                                  Navigator.of(context).pop();
+                                },
+                                child: Text(
+                                  btnSave,
+                                  style: const TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 18,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              )
+                            : Container(),
+                        userType == 'company'
+                            ? const SizedBox(height: 16)
+                            : Container(),
                         const SizedBox(height: 20),
                       ],
                     ),

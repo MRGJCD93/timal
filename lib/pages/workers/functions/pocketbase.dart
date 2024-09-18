@@ -70,13 +70,11 @@ Future<List<dynamic>> getCompanyUsers(
     if (resultList.items.isNotEmpty) {
       for (var i = 0; i < resultList.items.length; i++) {
         dynamic item = resultList.items[i].toJson();
-
         final wList = await pb.collection('workers').getList(
               page: 1,
               perPage: 1,
               filter: 'user = "${item['id']}" && project = "$projectId"',
             );
-
         if (wList.items.isNotEmpty) {
           dynamic witem = wList.items[0].toJson();
           Map<String, dynamic> user = {
@@ -118,7 +116,7 @@ Future<List<dynamic>> getCompanyUsers(
       confirmBtnTextStyle: const TextStyle(
         color: Colors.black,
       ),
-      confirmBtnColor: Colors.blue,
+      confirmBtnColor: const Color(0xFF163564),
     );
     return result;
   }
@@ -178,7 +176,7 @@ Future<void> saveWorkers(
       confirmBtnTextStyle: const TextStyle(
         color: Colors.black,
       ),
-      confirmBtnColor: Colors.blue,
+      confirmBtnColor: const Color(0xFF163564),
     );
   } catch (e) {
     QuickAlert.show(
@@ -192,7 +190,7 @@ Future<void> saveWorkers(
       confirmBtnTextStyle: const TextStyle(
         color: Colors.black,
       ),
-      confirmBtnColor: Colors.blue,
+      confirmBtnColor: const Color(0xFF163564),
     );
   }
 }

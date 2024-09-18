@@ -38,7 +38,8 @@ class _LoginPageState extends State<LoginPage> {
 
   @override
   Widget build(BuildContext context) {
-    if (kIsWeb) {
+    var screenWidth = MediaQuery.of(context).size.width;
+    if (screenWidth > 600 && kIsWeb) {
       return MultiStreamLanguage(
         screenRoute: const ['login'],
         builder: (c, langdata) => Scaffold(
@@ -192,7 +193,7 @@ class _LoginPageState extends State<LoginPage> {
                             langdata.getValue(route: ['forgot']),
                             textAlign: TextAlign.right,
                             style: const TextStyle(
-                              color: Colors.blue,
+                              color: Color(0xFF163564),
                               fontWeight: FontWeight.bold,
                               fontSize: 15,
                             ),
@@ -225,7 +226,7 @@ class _LoginPageState extends State<LoginPage> {
                             });
                           },
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: Colors.blue,
+                            backgroundColor: const Color(0xFF163564),
                             padding: const EdgeInsets.symmetric(
                               vertical: 20,
                             ),
@@ -266,7 +267,7 @@ class _LoginPageState extends State<LoginPage> {
                               langdata.getValue(route: ['signup']),
                               textAlign: TextAlign.right,
                               style: const TextStyle(
-                                color: Colors.blue,
+                                color: Color(0xFF163564),
                                 fontWeight: FontWeight.bold,
                                 fontSize: 16,
                               ),
@@ -523,7 +524,7 @@ class _LoginPageState extends State<LoginPage> {
                         langdata.getValue(route: ['forgot']),
                         textAlign: TextAlign.right,
                         style: const TextStyle(
-                          color: Colors.blue,
+                          color: Color(0xFF163564),
                           fontWeight: FontWeight.bold,
                           fontSize: 15,
                         ),
@@ -556,7 +557,7 @@ class _LoginPageState extends State<LoginPage> {
                         });
                       },
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.blue,
+                        backgroundColor: const Color(0xFF163564),
                         padding: const EdgeInsets.symmetric(
                           vertical: 12,
                         ),
@@ -597,7 +598,7 @@ class _LoginPageState extends State<LoginPage> {
                           langdata.getValue(route: ['signup']),
                           textAlign: TextAlign.right,
                           style: const TextStyle(
-                            color: Colors.blue,
+                            color: Color(0xFF163564),
                             fontWeight: FontWeight.bold,
                             fontSize: 16,
                           ),

@@ -1,9 +1,12 @@
+// ignore_for_file: use_build_context_synchronously
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:pocketbase/pocketbase.dart';
 import 'package:quickalert/models/quickalert_type.dart';
 import 'package:quickalert/widgets/quickalert_dialog.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:timal/pages/booking_job/booking_job.dart';
 import 'package:timal/pages/login/login.dart';
 import 'package:timal/pages/project_options/project_options.dart';
 
@@ -21,7 +24,6 @@ Future<void> closeSession(
   pb.authStore.clear();
 
   Navigator.pushAndRemoveUntil(
-    // ignore: use_build_context_synchronously
     context,
     MaterialPageRoute(
       builder: (context) => LoginPage(
@@ -73,7 +75,6 @@ Future<dynamic> getNotifications(
     }
   } catch (e) {
     QuickAlert.show(
-      // ignore: use_build_context_synchronously
       context: context,
       width: kIsWeb ? 500 : double.infinity,
       type: QuickAlertType.error,
@@ -83,7 +84,7 @@ Future<dynamic> getNotifications(
       confirmBtnTextStyle: const TextStyle(
         color: Colors.black,
       ),
-      confirmBtnColor: Colors.blue,
+      confirmBtnColor: const Color(0xFF163564),
     );
     return response;
   }
@@ -118,27 +119,49 @@ Future<void> goToNotification(
         "view": true,
       });
     }
-    if (kIsWeb) {
-      mobileRouter(9);
-    } else {
-      if (context.mounted) {
-        Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (context) => ProjectOptionsPage(
-              changeLang: changeLang,
-              mobileRouter: mobileRouter,
+    if (type == 'project') {
+      var screenWidth = MediaQuery.of(context).size.width;
+      if (screenWidth > 600 && kIsWeb) {
+        mobileRouter(9);
+      } else {
+        if (context.mounted) {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => ProjectOptionsPage(
+                changeLang: changeLang,
+                mobileRouter: mobileRouter,
+              ),
             ),
-          ),
-        ).then((value) {
-          // Ejecuta la función al regresar
-          loadint();
-        });
+          ).then((value) {
+            // Ejecuta la función al regresar
+            loadint();
+          });
+        }
+      }
+    } else if (type == 'job') {
+      var screenWidth = MediaQuery.of(context).size.width;
+      if (screenWidth > 600 && kIsWeb) {
+        mobileRouter(11);
+      } else {
+        if (context.mounted) {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => BookingJobPage(
+                changeLang: changeLang,
+                mobileRouter: mobileRouter,
+              ),
+            ),
+          ).then((value) {
+            // Ejecuta la función al regresar
+            loadint();
+          });
+        }
       }
     }
   } catch (e) {
     QuickAlert.show(
-      // ignore: use_build_context_synchronously
       context: context,
       width: kIsWeb ? 500 : double.infinity,
       type: QuickAlertType.error,
@@ -148,7 +171,7 @@ Future<void> goToNotification(
       confirmBtnTextStyle: const TextStyle(
         color: Colors.black,
       ),
-      confirmBtnColor: Colors.blue,
+      confirmBtnColor: const Color(0xFF163564),
     );
   }
 }

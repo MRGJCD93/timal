@@ -174,7 +174,9 @@
         "project_saved" : "Proyecto guardado",
         "new_project" : "Nuevo proyecto",
         "save" : "Guardar",
-        "select_an_option" : "Selecciona una opcion"
+        "select_an_option" : "Selecciona una opcion",
+        "search_here" : "Busca aqui",
+        "search" : "Buscar"
     },
     "workers" : {
         "title" : "Empleados",
@@ -184,6 +186,52 @@
     },
     "notifications" : {
         "new_project" : "Nuevo proyecto",
-        "you_have_been_invited_to_a_project" : "Haz sido invitado a un proyecto"
+        "you_have_been_invited_to_a_project" : "Haz sido invitado a un proyecto",
+        "new_job" : "Nuevo trabajo",
+        "you_have_a_new_booking_job" : "Tienes un nuevo trabajo programado"
+    },
+    "booking_job" : {
+        "title" : "Programar trabajo",
+        "worker" : "Empleado",
+        "description" : "Descripcion",
+        "job_name" : "Nombre del trabajo",
+        "job_description" : "Description del trabajo",
+        "job_range_date" : "Rango de fechas del trabajo",
+        "job_range_hour" : "Rango de horas del trabajo",
+        "updated" : "Actualizado",
+        "booking_job_updated" : "Programa de trabajo actualizado",
+        "booking_job" : "Programar trabajo",
+        "save" : "Guardar",
+        "select_a_worker" : "Seleccionar un empleado",
+        "delete_booking" : "Elimar programa de trabajo",
+        "saved" : "Guardado",
+        "booking_job_saved" : "Programa de trabajo guardado"
+    },
+    "budget" : {
+        "title" : "Presupuesto",
+        "product" : "Producto",
+        "price" : "Precio",
+        "are_you_sure" : "¿Estas seguro?",
+        "deleted" : "Eliminado",
+        "material_removed" : "Material removido",
+        "yes" : "Si",
+        "no" : "No",
+        "total" : "Total"
+    },
+    "documents" : {
+        "title" : "Documentos",
+        "file_name" : "Nombre del archivo",
+        "folder_name" : "Nombre de la carpeta",
+        "are_you_sure" : "¿Estas seguro?",
+        "yes" : "Si",
+        "no" : "No",
+        "edit_file_name" : "Editar nombre del archivo",
+        "edit_folder_name" : "Editar nombre de la carpeta",
+        "delete_file" : "Eliminar archivo",
+        "delete_folder" : "Eliminar carpeta",
+        "save" : "Guardar",
+        "new_folder" : "Nueva carpeta",
+        "new_file" : "Nuevo archivo",
+        "select_a_file" : "Selecciona un archivo"
     }
 }

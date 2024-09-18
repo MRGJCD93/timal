@@ -87,7 +87,7 @@ Future<void> saveNewMaterial(
       confirmBtnTextStyle: const TextStyle(
         color: Colors.black,
       ),
-      confirmBtnColor: Colors.blue,
+      confirmBtnColor: const Color(0xFF163564),
     );
   } catch (e) {
     QuickAlert.show(
@@ -101,7 +101,7 @@ Future<void> saveNewMaterial(
       confirmBtnTextStyle: const TextStyle(
         color: Colors.black,
       ),
-      confirmBtnColor: Colors.blue,
+      confirmBtnColor: const Color(0xFF163564),
     );
   }
 }
@@ -157,7 +157,7 @@ Future<dynamic> getMaterials(
       confirmBtnTextStyle: const TextStyle(
         color: Colors.black,
       ),
-      confirmBtnColor: Colors.blue,
+      confirmBtnColor: const Color(0xFF163564),
     );
     return response;
   }
@@ -220,7 +220,7 @@ Future<void> updateMaterialItems(
       confirmBtnTextStyle: const TextStyle(
         color: Colors.black,
       ),
-      confirmBtnColor: Colors.blue,
+      confirmBtnColor: const Color(0xFF163564),
     );
   } catch (e) {
     QuickAlert.show(
@@ -234,7 +234,7 @@ Future<void> updateMaterialItems(
       confirmBtnTextStyle: const TextStyle(
         color: Colors.black,
       ),
-      confirmBtnColor: Colors.blue,
+      confirmBtnColor: const Color(0xFF163564),
     );
   }
 }
@@ -294,7 +294,7 @@ Future<void> deleteMaterial(
           confirmBtnTextStyle: const TextStyle(
             color: Colors.black,
           ),
-          confirmBtnColor: Colors.blue,
+          confirmBtnColor: const Color(0xFF163564),
         );
       },
     );
@@ -310,7 +310,7 @@ Future<void> deleteMaterial(
       confirmBtnTextStyle: const TextStyle(
         color: Colors.black,
       ),
-      confirmBtnColor: Colors.blue,
+      confirmBtnColor: const Color(0xFF163564),
     );
   }
 }

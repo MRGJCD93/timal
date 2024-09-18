@@ -69,7 +69,8 @@ class _PermissionsPageState extends State<PermissionsPage> {
 
   @override
   Widget build(BuildContext context) {
-    if (kIsWeb) {
+    var screenWidth = MediaQuery.of(context).size.width;
+    if (screenWidth > 600 && kIsWeb) {
       return MultiStreamLanguage(
         screenRoute: const ['permissions'],
         builder: (c, langdata) => Scaffold(
@@ -77,7 +78,7 @@ class _PermissionsPageState extends State<PermissionsPage> {
             child: loading
                 ? const Center(
                     child: CircularProgressIndicator(
-                      color: Colors.blue,
+                      color: Color(0xFF163564),
                     ),
                   )
                 : SingleChildScrollView(
@@ -97,7 +98,7 @@ class _PermissionsPageState extends State<PermissionsPage> {
                             ),
                             trailing: Checkbox(
                               value: project,
-                              activeColor: Colors.blue,
+                              activeColor: const Color(0xFF163564),
                               onChanged: (bool? value) {
                                 setState(() {
                                   project = value ?? false;
@@ -115,7 +116,7 @@ class _PermissionsPageState extends State<PermissionsPage> {
                             ),
                             trailing: Checkbox(
                               value: worker,
-                              activeColor: Colors.blue,
+                              activeColor: const Color(0xFF163564),
                               onChanged: (bool? value) {
                                 setState(() {
                                   worker = value ?? false;
@@ -133,7 +134,7 @@ class _PermissionsPageState extends State<PermissionsPage> {
                             ),
                             trailing: Checkbox(
                               value: booking,
-                              activeColor: Colors.blue,
+                              activeColor: const Color(0xFF163564),
                               onChanged: (bool? value) {
                                 setState(() {
                                   booking = value ?? false;
@@ -151,7 +152,7 @@ class _PermissionsPageState extends State<PermissionsPage> {
                             ),
                             trailing: Checkbox(
                               value: budget,
-                              activeColor: Colors.blue,
+                              activeColor: const Color(0xFF163564),
                               onChanged: (bool? value) {
                                 setState(() {
                                   budget = value ?? false;
@@ -169,7 +170,7 @@ class _PermissionsPageState extends State<PermissionsPage> {
                             ),
                             trailing: Checkbox(
                               value: payment,
-                              activeColor: Colors.blue,
+                              activeColor: const Color(0xFF163564),
                               onChanged: (bool? value) {
                                 setState(() {
                                   payment = value ?? false;
@@ -187,7 +188,7 @@ class _PermissionsPageState extends State<PermissionsPage> {
                             ),
                             trailing: Checkbox(
                               value: documents,
-                              activeColor: Colors.blue,
+                              activeColor: const Color(0xFF163564),
                               onChanged: (bool? value) {
                                 setState(() {
                                   documents = value ?? false;
@@ -205,7 +206,7 @@ class _PermissionsPageState extends State<PermissionsPage> {
                             ),
                             trailing: Checkbox(
                               value: chat,
-                              activeColor: Colors.blue,
+                              activeColor: const Color(0xFF163564),
                               onChanged: (bool? value) {
                                 setState(() {
                                   chat = value ?? false;
@@ -229,7 +230,7 @@ class _PermissionsPageState extends State<PermissionsPage> {
               padding: const EdgeInsets.all(
                 30,
               ),
-              color: Colors.black,
+              color: const Color(0xFF163564),
               onPressed: () {
                 savePermission(
                   context,
@@ -264,7 +265,8 @@ class _PermissionsPageState extends State<PermissionsPage> {
         screenRoute: const ['permissions'],
         builder: (c, langdata) => Scaffold(
           appBar: AppBar(
-            backgroundColor: loading ? Colors.transparent : Colors.black,
+            backgroundColor:
+                loading ? Colors.transparent : const Color(0xFF163564),
             title: Text(
               langdata.getValue(route: ['title']),
               style: const TextStyle(
@@ -291,7 +293,7 @@ class _PermissionsPageState extends State<PermissionsPage> {
             child: loading
                 ? const Center(
                     child: CircularProgressIndicator(
-                      color: Colors.blue,
+                      color: Color(0xFF163564),
                     ),
                   )
                 : SingleChildScrollView(
@@ -311,7 +313,7 @@ class _PermissionsPageState extends State<PermissionsPage> {
                             ),
                             trailing: Checkbox(
                               value: project,
-                              activeColor: Colors.blue,
+                              activeColor: const Color(0xFF163564),
                               onChanged: (bool? value) {
                                 setState(() {
                                   project = value ?? false;
@@ -329,7 +331,7 @@ class _PermissionsPageState extends State<PermissionsPage> {
                             ),
                             trailing: Checkbox(
                               value: worker,
-                              activeColor: Colors.blue,
+                              activeColor: const Color(0xFF163564),
                               onChanged: (bool? value) {
                                 setState(() {
                                   worker = value ?? false;
@@ -347,7 +349,7 @@ class _PermissionsPageState extends State<PermissionsPage> {
                             ),
                             trailing: Checkbox(
                               value: booking,
-                              activeColor: Colors.blue,
+                              activeColor: const Color(0xFF163564),
                               onChanged: (bool? value) {
                                 setState(() {
                                   booking = value ?? false;
@@ -365,7 +367,7 @@ class _PermissionsPageState extends State<PermissionsPage> {
                             ),
                             trailing: Checkbox(
                               value: budget,
-                              activeColor: Colors.blue,
+                              activeColor: const Color(0xFF163564),
                               onChanged: (bool? value) {
                                 setState(() {
                                   budget = value ?? false;
@@ -383,7 +385,7 @@ class _PermissionsPageState extends State<PermissionsPage> {
                             ),
                             trailing: Checkbox(
                               value: payment,
-                              activeColor: Colors.blue,
+                              activeColor: const Color(0xFF163564),
                               onChanged: (bool? value) {
                                 setState(() {
                                   payment = value ?? false;
@@ -401,7 +403,7 @@ class _PermissionsPageState extends State<PermissionsPage> {
                             ),
                             trailing: Checkbox(
                               value: documents,
-                              activeColor: Colors.blue,
+                              activeColor: const Color(0xFF163564),
                               onChanged: (bool? value) {
                                 setState(() {
                                   documents = value ?? false;
@@ -419,7 +421,7 @@ class _PermissionsPageState extends State<PermissionsPage> {
                             ),
                             trailing: Checkbox(
                               value: chat,
-                              activeColor: Colors.blue,
+                              activeColor: const Color(0xFF163564),
                               onChanged: (bool? value) {
                                 setState(() {
                                   chat = value ?? false;
@@ -437,7 +439,7 @@ class _PermissionsPageState extends State<PermissionsPage> {
             padding: const EdgeInsets.all(
               30,
             ),
-            color: Colors.black,
+            color: const Color(0xFF163564),
             onPressed: () {
               savePermission(
                 context,

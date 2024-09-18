@@ -67,7 +67,7 @@ class _SplashPageState extends State<SplashPage> {
       childWidget: SizedBox(
         height: 200,
         width: 200,
-        child: Image.asset("assets/images/LOGO2.png"),
+        child: Image.asset("assets/images/timal.png"),
       ),
       nextScreen: nextScreen,
     );
