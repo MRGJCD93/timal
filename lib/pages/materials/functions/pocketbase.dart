@@ -85,7 +85,7 @@ Future<void> saveNewMaterial(
       showConfirmBtn: false,
       confirmBtnText: 'OK',
       confirmBtnTextStyle: const TextStyle(
-        color: Colors.black,
+        color: Colors.white,
       ),
       confirmBtnColor: const Color(0xFF163564),
     );
@@ -99,7 +99,7 @@ Future<void> saveNewMaterial(
       text: e.toString(),
       confirmBtnText: 'OK',
       confirmBtnTextStyle: const TextStyle(
-        color: Colors.black,
+        color: Colors.white,
       ),
       confirmBtnColor: const Color(0xFF163564),
     );
@@ -155,7 +155,7 @@ Future<dynamic> getMaterials(
       text: e.toString(),
       confirmBtnText: 'OK',
       confirmBtnTextStyle: const TextStyle(
-        color: Colors.black,
+        color: Colors.white,
       ),
       confirmBtnColor: const Color(0xFF163564),
     );
@@ -218,7 +218,7 @@ Future<void> updateMaterialItems(
       showConfirmBtn: false,
       confirmBtnText: 'OK',
       confirmBtnTextStyle: const TextStyle(
-        color: Colors.black,
+        color: Colors.white,
       ),
       confirmBtnColor: const Color(0xFF163564),
     );
@@ -232,7 +232,7 @@ Future<void> updateMaterialItems(
       text: e.toString(),
       confirmBtnText: 'OK',
       confirmBtnTextStyle: const TextStyle(
-        color: Colors.black,
+        color: Colors.white,
       ),
       confirmBtnColor: const Color(0xFF163564),
     );
@@ -292,7 +292,7 @@ Future<void> deleteMaterial(
           showConfirmBtn: false,
           confirmBtnText: 'OK',
           confirmBtnTextStyle: const TextStyle(
-            color: Colors.black,
+            color: Colors.white,
           ),
           confirmBtnColor: const Color(0xFF163564),
         );
@@ -308,7 +308,7 @@ Future<void> deleteMaterial(
       text: e.toString(),
       confirmBtnText: 'OK',
       confirmBtnTextStyle: const TextStyle(
-        color: Colors.black,
+        color: Colors.white,
       ),
       confirmBtnColor: const Color(0xFF163564),
     );

@@ -93,7 +93,7 @@ Future<String> getProfilePic(
       text: e.toString(),
       confirmBtnText: 'OK',
       confirmBtnTextStyle: const TextStyle(
-        color: Colors.black,
+        color: Colors.white,
       ),
       confirmBtnColor: const Color(0xFF163564),
     );
@@ -178,7 +178,7 @@ Future<void> saveProfilePic(
       text: subtitle,
       confirmBtnText: 'OK',
       confirmBtnTextStyle: const TextStyle(
-        color: Colors.black,
+        color: Colors.white,
       ),
       confirmBtnColor: const Color(0xFF163564),
     );
@@ -192,7 +192,7 @@ Future<void> saveProfilePic(
       text: e.toString(),
       confirmBtnText: 'OK',
       confirmBtnTextStyle: const TextStyle(
-        color: Colors.black,
+        color: Colors.white,
       ),
       confirmBtnColor: const Color(0xFF163564),
     );
@@ -260,7 +260,7 @@ Future<Map<String, dynamic>> getUserData(
       text: e.toString(),
       confirmBtnText: 'OK',
       confirmBtnTextStyle: const TextStyle(
-        color: Colors.black,
+        color: Colors.white,
       ),
       confirmBtnColor: const Color(0xFF163564),
     );

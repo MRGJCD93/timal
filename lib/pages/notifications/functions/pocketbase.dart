@@ -82,7 +82,7 @@ Future<dynamic> getNotifications(
       text: e.toString(),
       confirmBtnText: 'OK',
       confirmBtnTextStyle: const TextStyle(
-        color: Colors.black,
+        color: Colors.white,
       ),
       confirmBtnColor: const Color(0xFF163564),
     );
@@ -169,7 +169,7 @@ Future<void> goToNotification(
       text: e.toString(),
       confirmBtnText: 'OK',
       confirmBtnTextStyle: const TextStyle(
-        color: Colors.black,
+        color: Colors.white,
       ),
       confirmBtnColor: const Color(0xFF163564),
     );

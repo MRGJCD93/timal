@@ -79,7 +79,7 @@ Future<Map<String, dynamic>> getProjectDataById(
       text: e.toString(),
       confirmBtnText: 'OK',
       confirmBtnTextStyle: const TextStyle(
-        color: Colors.black,
+        color: Colors.white,
       ),
       confirmBtnColor: const Color(0xFF163564),
     );
@@ -154,7 +154,7 @@ Future<void> updateProjectDB(
       text: subtitle,
       confirmBtnText: 'OK',
       confirmBtnTextStyle: const TextStyle(
-        color: Colors.black,
+        color: Colors.white,
       ),
       confirmBtnColor: const Color(0xFF163564),
     );
@@ -168,7 +168,7 @@ Future<void> updateProjectDB(
       text: e.toString(),
       confirmBtnText: 'OK',
       confirmBtnTextStyle: const TextStyle(
-        color: Colors.black,
+        color: Colors.white,
       ),
       confirmBtnColor: const Color(0xFF163564),
     );
@@ -234,7 +234,7 @@ Future<void> savePaymentInformationProject(
       showConfirmBtn: false,
       confirmBtnText: 'OK',
       confirmBtnTextStyle: const TextStyle(
-        color: Colors.black,
+        color: Colors.white,
       ),
       confirmBtnColor: const Color(0xFF163564),
     );
@@ -248,7 +248,7 @@ Future<void> savePaymentInformationProject(
       text: e.toString(),
       confirmBtnText: 'OK',
       confirmBtnTextStyle: const TextStyle(
-        color: Colors.black,
+        color: Colors.white,
       ),
       confirmBtnColor: const Color(0xFF163564),
     );
@@ -304,7 +304,7 @@ Future<Map<String, dynamic>> getPermission(
       text: e.toString(),
       confirmBtnText: 'OK',
       confirmBtnTextStyle: const TextStyle(
-        color: Colors.black,
+        color: Colors.white,
       ),
       confirmBtnColor: const Color(0xFF163564),
     );

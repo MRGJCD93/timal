@@ -87,7 +87,7 @@ class OnBordingPageState extends State<OnBordingPage> {
           );
         },
         controllerColor: kDarkBlueColor,
-        totalPage: 4,
+        totalPage: 2,
         headerBackgroundColor: Colors.white,
         pageBackgroundColor: Colors.white,
         background: [
@@ -95,10 +95,14 @@ class OnBordingPageState extends State<OnBordingPage> {
             'assets/images/translate.png',
             height: 200,
           ),
-          Image.asset(
-            'assets/images/onbording_1.png',
-            height: 400,
-          ),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(140.0),
+            child: Image.asset(
+              'assets/images/timal_jobs.png',
+              height: 500,
+            ),
+          )
+          /* 
           Image.asset(
             'assets/images/onbording_2.png',
             height: 400,
@@ -106,7 +110,7 @@ class OnBordingPageState extends State<OnBordingPage> {
           Image.asset(
             'assets/images/onbording_3.png',
             height: 400,
-          ),
+          ), */
         ],
         speed: 1.8,
         pageBodies: [
@@ -174,7 +178,7 @@ class OnBordingPageState extends State<OnBordingPage> {
               crossAxisAlignment: CrossAxisAlignment.center,
               children: <Widget>[
                 const SizedBox(
-                  height: 430,
+                  height: 520,
                 ),
                 Text(
                   langdata.getValue(route: ['text1']),
@@ -188,7 +192,7 @@ class OnBordingPageState extends State<OnBordingPage> {
               ],
             ),
           ),
-          Container(
+          /* Container(
             alignment: Alignment.center,
             width: MediaQuery.of(context).size.width,
             padding: const EdgeInsets.symmetric(horizontal: 40),
@@ -234,6 +238,7 @@ class OnBordingPageState extends State<OnBordingPage> {
               ],
             ),
           ),
+        */
         ],
       ),
     );

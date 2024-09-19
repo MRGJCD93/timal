@@ -2,6 +2,7 @@ import 'package:clipboard/clipboard.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:timal/pages/company_profile/functions/alerts.dart';
+import 'package:timal/pages/company_workers/company_workers.dart';
 import 'package:timal/pages/materials/materials.dart';
 import 'package:timal/pages/permissions/permissions.dart';
 
@@ -52,6 +53,22 @@ void goToPermissions(
       context,
       MaterialPageRoute(
         builder: (context) => PermissionsPage(
+          changeLang: changeLang,
+        ),
+      ),
+    );
+  }
+}
+
+void goToWorkersCompany(
+  BuildContext context,
+  void Function(String) changeLang,
+) {
+  if (context.mounted) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => CompanyWorkersPage(
           changeLang: changeLang,
         ),
       ),

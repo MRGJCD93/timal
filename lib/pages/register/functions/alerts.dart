@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:quickalert/models/quickalert_type.dart';
 import 'package:quickalert/widgets/quickalert_dialog.dart';
+import 'package:timal/pages/login/login.dart';
 import 'package:timal/pages/register/functions/pocketbase.dart';
 
 Future<dynamic> registerFunctionAlert(
@@ -15,6 +16,7 @@ Future<dynamic> registerFunctionAlert(
   String companyId,
   bool showCompanyId,
   dynamic langdata,
+  void Function(String) changeLang,
 ) async {
   if (isValidLength(user, 1) &&
       isValidLength(name, 1) &&
@@ -47,7 +49,7 @@ Future<dynamic> registerFunctionAlert(
                 text: langdata.getValue(route: ['pass_error']),
                 confirmBtnText: 'OK',
                 confirmBtnTextStyle: const TextStyle(
-                  color: Colors.black,
+                  color: Colors.white,
                 ),
                 confirmBtnColor: const Color(0xFF163564),
               );
@@ -61,9 +63,17 @@ Future<dynamic> registerFunctionAlert(
                 text: langdata.getValue(route: ['succes_subtitle']),
                 confirmBtnText: 'OK',
                 confirmBtnTextStyle: const TextStyle(
-                  color: Colors.black,
+                  color: Colors.white,
                 ),
                 confirmBtnColor: const Color(0xFF163564),
+              );
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => LoginPage(
+                    changeLang: changeLang,
+                  ),
+                ),
               );
             }
           } else {
@@ -75,7 +85,7 @@ Future<dynamic> registerFunctionAlert(
               text: langdata.getValue(route: ['fill']),
               confirmBtnText: 'OK',
               confirmBtnTextStyle: const TextStyle(
-                color: Colors.black,
+                color: Colors.white,
               ),
               confirmBtnColor: const Color(0xFF163564),
             );
@@ -99,9 +109,17 @@ Future<dynamic> registerFunctionAlert(
             text: langdata.getValue(route: ['succes_subtitle']),
             confirmBtnText: 'OK',
             confirmBtnTextStyle: const TextStyle(
-              color: Colors.black,
+              color: Colors.white,
             ),
             confirmBtnColor: const Color(0xFF163564),
+          );
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => LoginPage(
+                changeLang: changeLang,
+              ),
+            ),
           );
         }
       } else {
@@ -114,7 +132,7 @@ Future<dynamic> registerFunctionAlert(
           text: langdata.getValue(route: ['companyId_error']),
           confirmBtnText: 'OK',
           confirmBtnTextStyle: const TextStyle(
-            color: Colors.black,
+            color: Colors.white,
           ),
           confirmBtnColor: const Color(0xFF163564),
         );
@@ -128,7 +146,7 @@ Future<dynamic> registerFunctionAlert(
         text: langdata.getValue(route: ['error_email']),
         confirmBtnText: 'OK',
         confirmBtnTextStyle: const TextStyle(
-          color: Colors.black,
+          color: Colors.white,
         ),
         confirmBtnColor: const Color(0xFF163564),
       );
@@ -142,7 +160,7 @@ Future<dynamic> registerFunctionAlert(
       text: langdata.getValue(route: ['fill']),
       confirmBtnText: 'OK',
       confirmBtnTextStyle: const TextStyle(
-        color: Colors.black,
+        color: Colors.white,
       ),
       confirmBtnColor: const Color(0xFF163564),
     );

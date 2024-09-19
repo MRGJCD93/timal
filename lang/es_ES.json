@@ -8,7 +8,7 @@
         "skip" : "Saltar",
         "register" : "Registrar",
         "login" : "Iniciar sesion",
-        "text1" : "Como socios, trabajamos con un equipo integral, con diversas capacidades y habilidades, quienes a lo largo de los años han aprendido a crear sinergia, para brindar a nuestros clientes los resultados más satisfactorios en sus proyectos de construcción, realizando cada trabajo con amor y dedicación, como si fuera parte de nosotros mismos.",
+        "text1" : "Trabajamos con pasión y excelencia, para hacer de tu casa un gran hogar.",
         "text2" : "Son más de 18 años de trabajo, aprendizaje y crecimiento, no hay límites mientras haya algo nuevo que explorar, estamos listos para construir tu sueño, desde lo más básico hasta lo más complejo, podemos hacerlo realidad. Somos tu mejor aliado en cada proyecto, crecemos juntos, construimos futuro.",
         "text3" : "Una empresa guiada por valores como: compromiso, responsabilidad, excelencia y diligencia, que nos han permitido alcanzar los más altos estándares de trabajo y servicio que se pueden requerir en la industria de la construcción americana."
     },
@@ -80,7 +80,8 @@
         "profile" : "Perfil",
         "notifications" : "Notificaciones",
         "projects" : "Proyectos",
-        "home" : "Inicio"
+        "home" : "Inicio",
+        "workers": "Empleados"
     },
     "company_profile" : {
         "code" : "Codigo empresarial",
@@ -100,7 +101,8 @@
         "state_company" : "Estado o provincia",
         "country_company" : "Pais",
         "address_company_updated" : "Direccion empresarial actualizada",
-        "edit_company_address" : "Editar direccion empresarial"
+        "edit_company_address" : "Editar direccion empresarial",
+        "workers": "Empleados"
     },
     "materials" : {
         "title" : "Materiales",

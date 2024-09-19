@@ -36,6 +36,7 @@ class _SplashPageState extends State<SplashPage> {
     final SharedPreferences prefs = await SharedPreferences.getInstance();
     final bool? onBordingPage = prefs.getBool('onbordingpage');
     final bool? loginPage = prefs.getBool('loginpage');
+    //await prefs.setBool('onbordingpage', false);
     setState(() {
       showOnBordingPage = onBordingPage.toString() == 'true' ? true : false;
       showLoginPage = loginPage.toString() == 'true' ? true : false;

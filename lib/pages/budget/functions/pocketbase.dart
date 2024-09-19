@@ -81,7 +81,7 @@ Future<List<dynamic>> getMaterialsAvailable(
       text: e.toString(),
       confirmBtnText: 'OK',
       confirmBtnTextStyle: const TextStyle(
-        color: Colors.black,
+        color: Colors.white,
       ),
       confirmBtnColor: const Color(0xFF163564),
     );
@@ -135,7 +135,7 @@ Future<void> saveNewBudget(
       showConfirmBtn: false,
       confirmBtnText: 'OK',
       confirmBtnTextStyle: const TextStyle(
-        color: Colors.black,
+        color: Colors.white,
       ),
       confirmBtnColor: const Color(0xFF163564),
     );
@@ -149,7 +149,7 @@ Future<void> saveNewBudget(
       text: e.toString(),
       confirmBtnText: 'OK',
       confirmBtnTextStyle: const TextStyle(
-        color: Colors.black,
+        color: Colors.white,
       ),
       confirmBtnColor: const Color(0xFF163564),
     );
@@ -206,7 +206,7 @@ Future<List<dynamic>> getBudget(
       text: e.toString(),
       confirmBtnText: 'OK',
       confirmBtnTextStyle: const TextStyle(
-        color: Colors.black,
+        color: Colors.white,
       ),
       confirmBtnColor: const Color(0xFF163564),
     );
@@ -267,7 +267,7 @@ Future<void> deleteBudget(
           showConfirmBtn: false,
           confirmBtnText: 'OK',
           confirmBtnTextStyle: const TextStyle(
-            color: Colors.black,
+            color: Colors.white,
           ),
           confirmBtnColor: const Color(0xFF163564),
         );
@@ -283,7 +283,7 @@ Future<void> deleteBudget(
       text: e.toString(),
       confirmBtnText: 'OK',
       confirmBtnTextStyle: const TextStyle(
-        color: Colors.black,
+        color: Colors.white,
       ),
       confirmBtnColor: const Color(0xFF163564),
     );

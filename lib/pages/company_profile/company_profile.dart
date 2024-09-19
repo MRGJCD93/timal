@@ -525,6 +525,26 @@ class _CompanyProfilePageState extends State<CompanyProfilePage> {
                               );
                             },
                           ),
+                          ListTile(
+                            leading: const Icon(
+                              Icons.person_outline,
+                            ),
+                            title: Text(
+                              langdata.getValue(route: ['workers']),
+                              style: const TextStyle(
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            trailing: const Icon(
+                              Icons.navigate_next,
+                            ),
+                            onTap: () {
+                              goToWorkersCompany(
+                                context,
+                                widget.changeLang,
+                              );
+                            },
+                          ),
                         ],
                       ),
                     ),

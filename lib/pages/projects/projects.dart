@@ -153,7 +153,7 @@ class _ProjectsPageState extends State<ProjectsPage> {
     await prefs.setString('companyId', companyId);
     var screenWidth = MediaQuery.of(context).size.width;
     if (screenWidth > 600 && kIsWeb) {
-      widget.mobileRouter(9);
+      widget.mobileRouter(10);
     } else {
       if (context.mounted) {
         Navigator.push(

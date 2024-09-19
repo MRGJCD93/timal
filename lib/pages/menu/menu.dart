@@ -7,6 +7,7 @@ import 'package:timal/pages/booking_job/booking_job.dart';
 import 'package:timal/pages/budget/budget.dart';
 import 'package:timal/pages/chat/chat.dart';
 import 'package:timal/pages/company_profile/company_profile.dart';
+import 'package:timal/pages/company_workers/company_workers.dart';
 import 'package:timal/pages/documents/documents.dart';
 import 'package:timal/pages/home/home.dart';
 import 'package:timal/pages/materials/materials.dart';
@@ -95,11 +96,12 @@ class _MenuPageState extends State<MenuPage> {
                         style: SideMenuStyle(
                           displayMode: SideMenuDisplayMode.auto,
                           showHamburger: true,
-                          hoverColor: const Color(0xFF163564),
+                          hoverColor: const Color.fromARGB(255, 87, 134, 205),
                           selectedHoverColor: const Color(0xFF163564),
                           selectedColor: const Color(0xFF163564),
-                          selectedTitleTextStyle:
-                              const TextStyle(color: Colors.white),
+                          selectedTitleTextStyle: const TextStyle(
+                            color: Colors.white,
+                          ),
                           selectedIconColor: Colors.white,
                         ),
                         title: Column(
@@ -214,6 +216,19 @@ class _MenuPageState extends State<MenuPage> {
                                     return Container();
                                   },
                                 ),
+                          userType == 'company'
+                              ? SideMenuItem(
+                                  title: langdata.getValue(route: ['workers']),
+                                  onTap: (index, _) {
+                                    sideMenu.changePage(index);
+                                  },
+                                  icon: const Icon(Icons.person_outline),
+                                )
+                              : SideMenuItem(
+                                  builder: (context, displayMode) {
+                                    return Container();
+                                  },
+                                ),
                           SideMenuItem(
                             builder: (context, displayMode) {
                               return const Divider(endIndent: 8, indent: 8);
@@ -285,6 +300,9 @@ class _MenuPageState extends State<MenuPage> {
                               changeLang: widget.changeLang,
                             ),
                             PermissionsPage(
+                              changeLang: widget.changeLang,
+                            ),
+                            CompanyWorkersPage(
                               changeLang: widget.changeLang,
                             ),
                             const SizedBox.shrink(),

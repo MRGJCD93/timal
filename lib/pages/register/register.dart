@@ -420,6 +420,7 @@ class _RegisterPageState extends State<RegisterPage> {
                             companyIdController.text,
                             showCompanyId,
                             langdata,
+                            widget.changeLang,
                           );
                           setState(() {
                             loadingbtn = false;
@@ -842,6 +843,7 @@ class _RegisterPageState extends State<RegisterPage> {
                           companyIdController.text,
                           showCompanyId,
                           langdata,
+                          widget.changeLang,
                         );
                         setState(() {
                           loadingbtn = false;

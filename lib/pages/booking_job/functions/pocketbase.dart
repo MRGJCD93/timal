@@ -80,7 +80,7 @@ Future<List<dynamic>> getWorkersAvailable(
       text: e.toString(),
       confirmBtnText: 'OK',
       confirmBtnTextStyle: const TextStyle(
-        color: Colors.black,
+        color: Colors.white,
       ),
       confirmBtnColor: const Color(0xFF163564),
     );
@@ -147,7 +147,7 @@ Future<void> saveNewBookingJob(
       showConfirmBtn: false,
       confirmBtnText: 'OK',
       confirmBtnTextStyle: const TextStyle(
-        color: Colors.black,
+        color: Colors.white,
       ),
       confirmBtnColor: const Color(0xFF163564),
     );
@@ -161,7 +161,7 @@ Future<void> saveNewBookingJob(
       text: e.toString(),
       confirmBtnText: 'OK',
       confirmBtnTextStyle: const TextStyle(
-        color: Colors.black,
+        color: Colors.white,
       ),
       confirmBtnColor: const Color(0xFF163564),
     );
@@ -237,7 +237,7 @@ Future<List<dynamic>> getBookingJob(
       text: e.toString(),
       confirmBtnText: 'OK',
       confirmBtnTextStyle: const TextStyle(
-        color: Colors.black,
+        color: Colors.white,
       ),
       confirmBtnColor: const Color(0xFF163564),
     );
@@ -295,7 +295,7 @@ Future<void> updateBookingJob(
       showConfirmBtn: false,
       confirmBtnText: 'OK',
       confirmBtnTextStyle: const TextStyle(
-        color: Colors.black,
+        color: Colors.white,
       ),
       confirmBtnColor: const Color(0xFF163564),
     );
@@ -309,7 +309,7 @@ Future<void> updateBookingJob(
       text: e.toString(),
       confirmBtnText: 'OK',
       confirmBtnTextStyle: const TextStyle(
-        color: Colors.black,
+        color: Colors.white,
       ),
       confirmBtnColor: const Color(0xFF163564),
     );
@@ -371,7 +371,7 @@ Future<void> deleteBookingJob(
           showConfirmBtn: false,
           confirmBtnText: 'OK',
           confirmBtnTextStyle: const TextStyle(
-            color: Colors.black,
+            color: Colors.white,
           ),
           confirmBtnColor: const Color(0xFF163564),
         );
@@ -387,7 +387,7 @@ Future<void> deleteBookingJob(
       text: e.toString(),
       confirmBtnText: 'OK',
       confirmBtnTextStyle: const TextStyle(
-        color: Colors.black,
+        color: Colors.white,
       ),
       confirmBtnColor: const Color(0xFF163564),
     );
