@@ -38,9 +38,11 @@ class _MaterialsPageState extends State<MaterialsPage> {
   }
 
   Future<void> loadInitMaterials() async {
-    setState(() {
-      loading = true;
-    });
+    if (context.mounted) {
+      setState(() {
+        loading = true;
+      });
+    }
     final company = await getCompanyData(
       context,
       widget.changeLang,
@@ -56,11 +58,13 @@ class _MaterialsPageState extends State<MaterialsPage> {
     newBrandController.clear();
     newDescriptionController.clear();
     newPriceController.clear();
-    setState(() {
-      companyData = company;
-      materials = responseMaterials;
-      loading = false;
-    });
+    if (context.mounted) {
+      setState(() {
+        companyData = company;
+        materials = responseMaterials;
+        loading = false;
+      });
+    }
   }
 
   @override
@@ -201,15 +205,19 @@ class _MaterialsPageState extends State<MaterialsPage> {
                                                 item['id'],
                                               );
                                             },
+                                            icon: const Icon(
+                                              Icons.edit,
+                                              color: Color(0xFF163564),
+                                            ),
                                             label: Container(
                                               margin:
                                                   const EdgeInsets.symmetric(
-                                                horizontal: 5,
-                                              ),
+                                                      horizontal: 5),
                                               width: 100,
-                                              child: const Icon(
-                                                Icons.edit,
-                                                color: Color(0xFF163564),
+                                              child: const Text(
+                                                'Edit', // Puedes cambiar este texto según sea necesario.
+                                                style: TextStyle(
+                                                    color: Color(0xFF163564)),
                                               ),
                                             ),
                                           ),
@@ -236,15 +244,19 @@ class _MaterialsPageState extends State<MaterialsPage> {
                                                 item['id'],
                                               );
                                             },
+                                            icon: const Icon(
+                                              Icons.delete_forever,
+                                              color: Colors.red,
+                                            ),
                                             label: Container(
                                               margin:
                                                   const EdgeInsets.symmetric(
-                                                horizontal: 5,
-                                              ),
+                                                      horizontal: 5),
                                               width: 100,
-                                              child: const Icon(
-                                                Icons.delete_forever,
-                                                color: Colors.red,
+                                              child: const Text(
+                                                'Delete', // Puedes cambiar este texto según sea necesario.
+                                                style: TextStyle(
+                                                    color: Colors.red),
                                               ),
                                             ),
                                           ),
@@ -451,14 +463,19 @@ class _MaterialsPageState extends State<MaterialsPage> {
                                               item['id'],
                                             );
                                           },
+                                          icon: const Icon(
+                                            Icons
+                                                .edit, // Aquí va el ícono que estaba en el label.
+                                            color: Color(0xFF163564),
+                                          ),
                                           label: Container(
                                             margin: const EdgeInsets.symmetric(
-                                              horizontal: 5,
-                                            ),
+                                                horizontal: 5),
                                             width: 100,
-                                            child: const Icon(
-                                              Icons.edit,
-                                              color: Color(0xFF163564),
+                                            child: const Text(
+                                              'Edit', // Puedes personalizar el texto del label según sea necesario.
+                                              style: TextStyle(
+                                                  color: Color(0xFF163564)),
                                             ),
                                           ),
                                         ),
@@ -479,14 +496,18 @@ class _MaterialsPageState extends State<MaterialsPage> {
                                               item['id'],
                                             );
                                           },
+                                          icon: const Icon(
+                                            Icons.delete_forever,
+                                            color: Colors.red,
+                                          ),
                                           label: Container(
                                             margin: const EdgeInsets.symmetric(
-                                              horizontal: 5,
-                                            ),
+                                                horizontal: 5),
                                             width: 100,
-                                            child: const Icon(
-                                              Icons.delete_forever,
-                                              color: Colors.red,
+                                            child: const Text(
+                                              'Delete',
+                                              style:
+                                                  TextStyle(color: Colors.red),
                                             ),
                                           ),
                                         ),

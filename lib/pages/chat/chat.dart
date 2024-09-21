@@ -1,5 +1,7 @@
 // ignore_for_file: use_build_context_synchronously
 
+import 'dart:io';
+
 import 'package:chatview/chatview.dart';
 import 'package:fetch_client/fetch_client.dart';
 import 'package:flutter/foundation.dart';
@@ -40,6 +42,8 @@ class _ChatPageState extends State<ChatPage> {
   String projectIdFinal = '';
   String companyIdFInal = '';
   bool isSending = false;
+  int page = 1;
+  bool lastPage = false;
 
   @override
   void initState() {
@@ -54,198 +58,213 @@ class _ChatPageState extends State<ChatPage> {
   }
 
   Future<void> loadChat() async {
-    setState(() {
-      loading = true;
-    });
-    final SharedPreferences prefs = await SharedPreferences.getInstance();
-    final String? projectId = prefs.getString('projectId');
-    final String? companyId = prefs.getString('companyId');
-    final Map<String, dynamic> projectData = await getProjectDataById(
-      context,
-      widget.changeLang,
-      projectId.toString(),
-    );
-    Map<String, dynamic> userData = await getUserData(
-      context,
-      widget.changeLang,
-    );
-    final String userPicData = await getProfilePic(
-      context,
-      widget.changeLang,
-      userData['id'],
-    );
-    List<ChatUser> entryUser = [
-      ChatUser(
-        id: 'startmsg',
-        name: 'App system',
-        profilePhoto:
-            'https://app.timaljob.com/assets/assets/images/newproject.png',
-      ),
-    ];
-    final List<dynamic> chatUsers = await getChatUserData(
-      context,
-      widget.changeLang,
-      companyId.toString(),
-    );
-    for (var i = 0; i < chatUsers.length; i++) {
-      ChatUser chatEntry = ChatUser(
-        id: chatUsers[i]['id'],
-        name: chatUsers[i]['name'],
-        profilePhoto: chatUsers[i]['pic'],
+    try {
+      if (context.mounted) {
+        setState(() {
+          loading = true;
+        });
+      }
+      final SharedPreferences prefs = await SharedPreferences.getInstance();
+      final String? projectId = prefs.getString('projectId');
+      final String? companyId = prefs.getString('companyId');
+      final Map<String, dynamic> projectData = await getProjectDataById(
+        context,
+        widget.changeLang,
+        projectId.toString(),
       );
-      entryUser.add(chatEntry);
-    }
-    if (userData['type'] != 'company') {
-      final List<dynamic> chatCompany = await getChatCompanyData(
+      Map<String, dynamic> userData = await getUserData(
+        context,
+        widget.changeLang,
+      );
+      final String userPicData = await getProfilePic(
+        context,
+        widget.changeLang,
+        userData['id'],
+      );
+      List<ChatUser> entryUser = [
+        ChatUser(
+          id: 'startmsg',
+          name: 'App system',
+          profilePhoto:
+              'https://app.timaljob.com/assets/assets/images/newproject.png',
+        ),
+      ];
+      final List<dynamic> chatUsers = await getChatUserData(
         context,
         widget.changeLang,
         companyId.toString(),
       );
-      for (var i = 0; i < chatCompany.length; i++) {
+      for (var i = 0; i < chatUsers.length; i++) {
         ChatUser chatEntry = ChatUser(
-          id: chatCompany[i]['id'],
-          name: chatCompany[i]['name'],
-          profilePhoto: chatCompany[i]['pic'],
+          id: chatUsers[i]['id'],
+          name: chatUsers[i]['name'],
+          profilePhoto: chatUsers[i]['pic'],
         );
         entryUser.add(chatEntry);
       }
-    }
-    List<Message> oldMessages = [
-      Message(
-        id: '1',
-        message: "Chat started",
-        createdAt: DateTime.now(),
-        sentBy: 'startmsg',
-        messageType: MessageType.text,
-        status: MessageStatus.read,
-      ),
-    ];
-    final List<dynamic> lastMsg = await getLastChats(
-      context,
-      widget.changeLang,
-      projectId.toString(),
-    );
-    for (var i = 0; i < lastMsg.length; i++) {
-      String voice = '';
-      final item = lastMsg[i].toJson();
-      if (item['messageType'] == 'MessageType.voice') {
-        if (!kIsWeb) {
-          var audio = await DefaultCacheManager().getSingleFile(
-            'https://api.timaljob.com/api/files/${item['collectionId']}/${item['id']}/${item['file']}',
+      if (userData['type'] != 'company') {
+        final List<dynamic> chatCompany = await getChatCompanyData(
+          context,
+          widget.changeLang,
+          companyId.toString(),
+        );
+        for (var i = 0; i < chatCompany.length; i++) {
+          ChatUser chatEntry = ChatUser(
+            id: chatCompany[i]['id'],
+            name: chatCompany[i]['name'],
+            profilePhoto: chatCompany[i]['pic'],
           );
-          voice = audio.path;
-          oldMessages.add(
-            Message(
-              id: item['id'],
-              message: voice,
-              createdAt: DateTime.parse(item['createdAt']),
-              sentBy: item['sentBy'],
-              replyMessage: ReplyMessage(
-                messageId: item['replyMessage_messageId'],
-                message: item['replyMessage_message'],
-                replyTo: item['replyMessage_replyTo'],
-                replyBy: item['replyMessage_replyBy'],
-                messageType: item['replyMessage_messageType'] ==
-                        'MessageType.text'
-                    ? MessageType.text
-                    : item['replyMessage_messageType'] == 'MessageType.image'
-                        ? MessageType.image
-                        : item['replyMessage_messageType'] ==
-                                'MessageType.voice'
-                            ? MessageType.voice
+          entryUser.add(chatEntry);
+        }
+      }
+      List<Message> oldMessages = [];
+      final List<dynamic> lastMsg = await getLastChats(
+        context,
+        widget.changeLang,
+        projectId.toString(),
+      );
+      if (lastMsg.isNotEmpty) {
+        for (var i = 0; i < lastMsg.length; i++) {
+          final item = lastMsg[i].toJson();
+          if (item['messageType'] == 'MessageType.voice') {
+            if (!kIsWeb) {
+              File cachedAudio = await DefaultCacheManager().getSingleFile(
+                'https://api.timaljob.com/api/files/${item['collectionId']}/${item['id']}/${item['file']}',
+                key: item['file'],
+              );
+              oldMessages.add(
+                Message(
+                  id: item['id'],
+                  message: cachedAudio.path,
+                  createdAt: DateTime.parse(item['createdAt']),
+                  sentBy: item['sentBy'],
+                  replyMessage: ReplyMessage(
+                    messageId: item['replyMessage_messageId'],
+                    message: item['replyMessage_message'],
+                    replyTo: item['replyMessage_replyTo'],
+                    replyBy: item['replyMessage_replyBy'],
+                    messageType:
+                        item['replyMessage_messageType'] == 'MessageType.text'
+                            ? MessageType.text
                             : item['replyMessage_messageType'] ==
-                                    'MessageType.file'
-                                ? MessageType.file
-                                : MessageType.custom,
-                voiceMessageDuration: null,
-              ),
-              /* reaction: Reaction(
+                                    'MessageType.image'
+                                ? MessageType.image
+                                : item['replyMessage_messageType'] ==
+                                        'MessageType.voice'
+                                    ? MessageType.voice
+                                    : item['replyMessage_messageType'] ==
+                                            'MessageType.file'
+                                        ? MessageType.file
+                                        : MessageType.custom,
+                    voiceMessageDuration: null,
+                  ),
+                  /* reaction: Reaction(
             reactions: e.record?.data['reaction_reactions'],
             reactedUserIds: e.record?.data['reaction_reactedUserIds'],
           ), */
-              messageType: item['messageType'] == 'MessageType.text'
-                  ? MessageType.text
-                  : item['messageType'] == 'MessageType.image'
-                      ? MessageType.image
-                      : item['messageType'] == 'MessageType.voice'
-                          ? MessageType.voice
-                          : item['messageType'] == 'MessageType.file'
-                              ? MessageType.file
-                              : MessageType.custom,
-              voiceMessageDuration: null,
-              status: item['status'] == 'MessageStatus.read'
-                  ? MessageStatus.read
-                  : MessageStatus.pending,
-            ),
-          );
+                  messageType: item['messageType'] == 'MessageType.text'
+                      ? MessageType.text
+                      : item['messageType'] == 'MessageType.image'
+                          ? MessageType.image
+                          : item['messageType'] == 'MessageType.voice'
+                              ? MessageType.voice
+                              : item['messageType'] == 'MessageType.file'
+                                  ? MessageType.file
+                                  : MessageType.custom,
+                  voiceMessageDuration: null,
+                  status: item['status'] == 'MessageStatus.read'
+                      ? MessageStatus.read
+                      : MessageStatus.pending,
+                ),
+              );
+            }
+          } else {
+            oldMessages.add(
+              Message(
+                id: item['id'],
+                message: item['messageType'] == 'MessageType.text'
+                    ? item['message']
+                    : 'https://api.timaljob.com/api/files/${item['collectionId']}/${item['id']}/${item['file']}',
+                createdAt: DateTime.parse(item['createdAt']),
+                sentBy: item['sentBy'],
+                replyMessage: ReplyMessage(
+                  messageId: item['replyMessage_messageId'],
+                  message: item['replyMessage_message'],
+                  replyTo: item['replyMessage_replyTo'],
+                  replyBy: item['replyMessage_replyBy'],
+                  messageType: item['replyMessage_messageType'] ==
+                          'MessageType.text'
+                      ? MessageType.text
+                      : item['replyMessage_messageType'] == 'MessageType.image'
+                          ? MessageType.image
+                          : item['replyMessage_messageType'] ==
+                                  'MessageType.voice'
+                              ? MessageType.voice
+                              : item['replyMessage_messageType'] ==
+                                      'MessageType.file'
+                                  ? MessageType.file
+                                  : MessageType.custom,
+                  voiceMessageDuration: null,
+                ),
+                /* reaction: Reaction(
+            reactions: e.record?.data['reaction_reactions'],
+            reactedUserIds: e.record?.data['reaction_reactedUserIds'],
+          ), */
+                messageType: item['messageType'] == 'MessageType.text'
+                    ? MessageType.text
+                    : item['messageType'] == 'MessageType.image'
+                        ? MessageType.image
+                        : item['messageType'] == 'MessageType.voice'
+                            ? MessageType.voice
+                            : item['messageType'] == 'MessageType.file'
+                                ? MessageType.file
+                                : MessageType.custom,
+                voiceMessageDuration: null,
+                status: item['status'] == 'MessageStatus.read'
+                    ? MessageStatus.read
+                    : MessageStatus.pending,
+              ),
+            );
+          }
         }
       } else {
         oldMessages.add(
           Message(
-            id: item['id'],
-            message: item['messageType'] == 'MessageType.text'
-                ? item['message']
-                : 'https://api.timaljob.com/api/files/${item['collectionId']}/${item['id']}/${item['file']}',
-            createdAt: DateTime.parse(item['createdAt']),
-            sentBy: item['sentBy'],
-            replyMessage: ReplyMessage(
-              messageId: item['replyMessage_messageId'],
-              message: item['replyMessage_message'],
-              replyTo: item['replyMessage_replyTo'],
-              replyBy: item['replyMessage_replyBy'],
-              messageType: item['replyMessage_messageType'] ==
-                      'MessageType.text'
-                  ? MessageType.text
-                  : item['replyMessage_messageType'] == 'MessageType.image'
-                      ? MessageType.image
-                      : item['replyMessage_messageType'] == 'MessageType.voice'
-                          ? MessageType.voice
-                          : item['replyMessage_messageType'] ==
-                                  'MessageType.file'
-                              ? MessageType.file
-                              : MessageType.custom,
-              voiceMessageDuration: null,
-            ),
-            /* reaction: Reaction(
-            reactions: e.record?.data['reaction_reactions'],
-            reactedUserIds: e.record?.data['reaction_reactedUserIds'],
-          ), */
-            messageType: item['messageType'] == 'MessageType.text'
-                ? MessageType.text
-                : item['messageType'] == 'MessageType.image'
-                    ? MessageType.image
-                    : item['messageType'] == 'MessageType.voice'
-                        ? MessageType.voice
-                        : item['messageType'] == 'MessageType.file'
-                            ? MessageType.file
-                            : MessageType.custom,
-            voiceMessageDuration: null,
-            status: item['status'] == 'MessageStatus.read'
-                ? MessageStatus.read
-                : MessageStatus.pending,
+            id: '1',
+            message: "Chat started",
+            createdAt: DateTime.now(),
+            sentBy: 'startmsg',
+            messageType: MessageType.text,
+            status: MessageStatus.read,
           ),
         );
       }
-    }
-    suscribirCambiosGlobales(
-      projectId.toString(),
-    );
-    setState(() {
-      project = projectData;
-      projectIdFinal = projectId.toString();
-      companyIdFInal = companyId.toString();
-      _chatController = ChatController(
-        initialMessageList: oldMessages,
-        scrollController: ScrollController(),
-        currentUser: ChatUser(
-          id: userData['id'],
-          name: userData['name'],
-          profilePhoto: userPicData,
-        ),
-        otherUsers: entryUser,
+      suscribirCambiosGlobales(
+        projectId.toString(),
       );
-      loading = false;
-    });
+      if (context.mounted) {
+        setState(() {
+          project = projectData;
+          projectIdFinal = projectId.toString();
+          companyIdFInal = companyId.toString();
+          _chatController = ChatController(
+            initialMessageList: oldMessages,
+            scrollController: ScrollController(),
+            currentUser: ChatUser(
+              id: userData['id'],
+              name: userData['name'],
+              profilePhoto: userPicData,
+            ),
+            otherUsers: entryUser,
+          );
+          loading = false;
+        });
+      }
+    } catch (e) {
+      if (kDebugMode) {
+        print(e);
+      }
+    }
   }
 
   Future<void> suscribirCambiosGlobales(String projectId) async {
@@ -259,20 +278,19 @@ class _ChatPageState extends State<ChatPage> {
     );
 
     pb.collection('chats').subscribe('*', (e) async {
-      String voice = '';
+      File cachedAudio;
       // Verifica si el tipo de mensaje es de voz
       if (e.record?.data['messageType'] == 'MessageType.voice') {
         //print('Conectado al WebSocket');
         if (!kIsWeb) {
           try {
-            var audio = await DefaultCacheManager().getSingleFile(
+            cachedAudio = await DefaultCacheManager().getSingleFile(
               'https://api.timaljob.com/api/files/${e.record?.collectionId}/${e.record?.id}/${e.record?.data['file']}',
-            );
-            voice = audio.path; // Guarda la ruta del archivo de audio
+            ); // Guarda la ruta del archivo de audio
             _chatController.addMessage(
               Message(
                 id: e.record!.id,
-                message: voice,
+                message: cachedAudio.path,
                 createdAt: DateTime.parse(e.record?.data['createdAt']),
                 sentBy: e.record?.data['sentBy'],
                 replyMessage: ReplyMessage(
@@ -564,6 +582,132 @@ class _ChatPageState extends State<ChatPage> {
     });
   } */
 
+  Future<void> loadMoreChats() async {
+    if (context.mounted) {
+      setState(() {
+        page += 1;
+      });
+    }
+    List<Message> oldMessages = [];
+    final dynamic msg = await getMoreChats(
+      context,
+      widget.changeLang,
+      projectIdFinal,
+      page,
+    );
+    if (msg.totalPages <= page) {
+      if (context.mounted) {
+        lastPage = true;
+      }
+    }
+    final List<dynamic> lastMsg = msg.items.reversed.toList();
+    if (lastMsg.isNotEmpty) {
+      for (var i = 0; i < lastMsg.length; i++) {
+        final item = lastMsg[i].toJson();
+        if (item['messageType'] == 'MessageType.voice') {
+          if (!kIsWeb) {
+            File cachedAudio = await DefaultCacheManager().getSingleFile(
+              'https://api.timaljob.com/api/files/${item['collectionId']}/${item['id']}/${item['file']}',
+              key: item['file'],
+            );
+            oldMessages.add(
+              Message(
+                id: item['id'],
+                message: cachedAudio.path,
+                createdAt: DateTime.parse(item['createdAt']),
+                sentBy: item['sentBy'],
+                replyMessage: ReplyMessage(
+                  messageId: item['replyMessage_messageId'],
+                  message: item['replyMessage_message'],
+                  replyTo: item['replyMessage_replyTo'],
+                  replyBy: item['replyMessage_replyBy'],
+                  messageType: item['replyMessage_messageType'] ==
+                          'MessageType.text'
+                      ? MessageType.text
+                      : item['replyMessage_messageType'] == 'MessageType.image'
+                          ? MessageType.image
+                          : item['replyMessage_messageType'] ==
+                                  'MessageType.voice'
+                              ? MessageType.voice
+                              : item['replyMessage_messageType'] ==
+                                      'MessageType.file'
+                                  ? MessageType.file
+                                  : MessageType.custom,
+                  voiceMessageDuration: null,
+                ),
+                /* reaction: Reaction(
+            reactions: e.record?.data['reaction_reactions'],
+            reactedUserIds: e.record?.data['reaction_reactedUserIds'],
+          ), */
+                messageType: item['messageType'] == 'MessageType.text'
+                    ? MessageType.text
+                    : item['messageType'] == 'MessageType.image'
+                        ? MessageType.image
+                        : item['messageType'] == 'MessageType.voice'
+                            ? MessageType.voice
+                            : item['messageType'] == 'MessageType.file'
+                                ? MessageType.file
+                                : MessageType.custom,
+                voiceMessageDuration: null,
+                status: item['status'] == 'MessageStatus.read'
+                    ? MessageStatus.read
+                    : MessageStatus.pending,
+              ),
+            );
+          }
+        } else {
+          oldMessages.add(
+            Message(
+              id: item['id'],
+              message: item['messageType'] == 'MessageType.text'
+                  ? item['message']
+                  : 'https://api.timaljob.com/api/files/${item['collectionId']}/${item['id']}/${item['file']}',
+              createdAt: DateTime.parse(item['createdAt']),
+              sentBy: item['sentBy'],
+              replyMessage: ReplyMessage(
+                messageId: item['replyMessage_messageId'],
+                message: item['replyMessage_message'],
+                replyTo: item['replyMessage_replyTo'],
+                replyBy: item['replyMessage_replyBy'],
+                messageType: item['replyMessage_messageType'] ==
+                        'MessageType.text'
+                    ? MessageType.text
+                    : item['replyMessage_messageType'] == 'MessageType.image'
+                        ? MessageType.image
+                        : item['replyMessage_messageType'] ==
+                                'MessageType.voice'
+                            ? MessageType.voice
+                            : item['replyMessage_messageType'] ==
+                                    'MessageType.file'
+                                ? MessageType.file
+                                : MessageType.custom,
+                voiceMessageDuration: null,
+              ),
+              /* reaction: Reaction(
+            reactions: e.record?.data['reaction_reactions'],
+            reactedUserIds: e.record?.data['reaction_reactedUserIds'],
+          ), */
+              messageType: item['messageType'] == 'MessageType.text'
+                  ? MessageType.text
+                  : item['messageType'] == 'MessageType.image'
+                      ? MessageType.image
+                      : item['messageType'] == 'MessageType.voice'
+                          ? MessageType.voice
+                          : item['messageType'] == 'MessageType.file'
+                              ? MessageType.file
+                              : MessageType.custom,
+              voiceMessageDuration: null,
+              status: item['status'] == 'MessageStatus.read'
+                  ? MessageStatus.read
+                  : MessageStatus.pending,
+            ),
+          );
+        }
+      }
+    }
+    _chatController.loadMoreData(oldMessages);
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -582,6 +726,12 @@ class _ChatPageState extends State<ChatPage> {
                 lastSeenAgoBuilderVisibility: true,
                 receiptsBuilderVisibility: true,
                 enableScrollToBottomButton: true,
+                enablePagination: true,
+                enableReactionPopup: false,
+                enableDoubleTapToLike: false,
+                enableReplySnackBar: false,
+                enableSwipeToReply: true,
+                enableSwipeToSeeTime: true,
               ),
               scrollToBottomButtonConfig: ScrollToBottomButtonConfig(
                 backgroundColor: theme.textFieldBackgroundColor,
@@ -862,6 +1012,8 @@ class _ChatPageState extends State<ChatPage> {
                 onTap: (item) => _onSendTap(
                     item.text, const ReplyMessage(), MessageType.text),
               ), */
+              isLastPage: lastPage,
+              loadMoreData: () => loadMoreChats(),
             ),
     );
   }

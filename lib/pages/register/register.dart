@@ -282,9 +282,11 @@ class _RegisterPageState extends State<RegisterPage> {
                                       : Icons.visibility_off,
                                 ),
                                 onPressed: () {
-                                  setState(() {
-                                    obscureText = !obscureText;
-                                  });
+                                  if (context.mounted) {
+                                    setState(() {
+                                      obscureText = !obscureText;
+                                    });
+                                  }
                                 },
                               ),
                             ),
@@ -336,15 +338,19 @@ class _RegisterPageState extends State<RegisterPage> {
                                 }).toList(),
                                 onChanged: (String? newValue) {
                                   if (newValue == 'company') {
-                                    setState(() {
-                                      _selectedValue = newValue.toString();
-                                      showCompanyId = false;
-                                    });
+                                    if (context.mounted) {
+                                      setState(() {
+                                        _selectedValue = newValue.toString();
+                                        showCompanyId = false;
+                                      });
+                                    }
                                   } else {
-                                    setState(() {
-                                      _selectedValue = newValue.toString();
-                                      showCompanyId = true;
-                                    });
+                                    if (context.mounted) {
+                                      setState(() {
+                                        _selectedValue = newValue.toString();
+                                        showCompanyId = true;
+                                      });
+                                    }
                                   }
                                 },
                               ),
@@ -406,9 +412,11 @@ class _RegisterPageState extends State<RegisterPage> {
                       ),
                       child: ElevatedButton(
                         onPressed: () async {
-                          setState(() {
-                            loadingbtn = true;
-                          });
+                          if (context.mounted) {
+                            setState(() {
+                              loadingbtn = true;
+                            });
+                          }
                           registerFunctionAlert(
                             context,
                             userController.text,
@@ -422,9 +430,11 @@ class _RegisterPageState extends State<RegisterPage> {
                             langdata,
                             widget.changeLang,
                           );
-                          setState(() {
-                            loadingbtn = false;
-                          });
+                          if (context.mounted) {
+                            setState(() {
+                              loadingbtn = false;
+                            });
+                          }
                         },
                         style: ElevatedButton.styleFrom(
                           backgroundColor: const Color(0xFF163564),
@@ -707,9 +717,11 @@ class _RegisterPageState extends State<RegisterPage> {
                                     : Icons.visibility_off,
                               ),
                               onPressed: () {
-                                setState(() {
-                                  obscureText = !obscureText;
-                                });
+                                if (context.mounted) {
+                                  setState(() {
+                                    obscureText = !obscureText;
+                                  });
+                                }
                               },
                             ),
                           ),
@@ -759,15 +771,19 @@ class _RegisterPageState extends State<RegisterPage> {
                               }).toList(),
                               onChanged: (String? newValue) {
                                 if (newValue == 'company') {
-                                  setState(() {
-                                    _selectedValue = newValue.toString();
-                                    showCompanyId = false;
-                                  });
+                                  if (context.mounted) {
+                                    setState(() {
+                                      _selectedValue = newValue.toString();
+                                      showCompanyId = false;
+                                    });
+                                  }
                                 } else {
-                                  setState(() {
-                                    _selectedValue = newValue.toString();
-                                    showCompanyId = true;
-                                  });
+                                  if (context.mounted) {
+                                    setState(() {
+                                      _selectedValue = newValue.toString();
+                                      showCompanyId = true;
+                                    });
+                                  }
                                 }
                               },
                             ),
@@ -829,9 +845,11 @@ class _RegisterPageState extends State<RegisterPage> {
                     ),
                     child: ElevatedButton(
                       onPressed: () async {
-                        setState(() {
-                          loadingbtn = true;
-                        });
+                        if (context.mounted) {
+                          setState(() {
+                            loadingbtn = true;
+                          });
+                        }
                         registerFunctionAlert(
                           context,
                           userController.text,
@@ -845,9 +863,11 @@ class _RegisterPageState extends State<RegisterPage> {
                           langdata,
                           widget.changeLang,
                         );
-                        setState(() {
-                          loadingbtn = false;
-                        });
+                        if (context.mounted) {
+                          setState(() {
+                            loadingbtn = false;
+                          });
+                        }
                       },
                       style: ElevatedButton.styleFrom(
                         backgroundColor: const Color(0xFF163564),

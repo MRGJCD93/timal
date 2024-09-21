@@ -38,9 +38,11 @@ class _CompanyProfilePageState extends State<CompanyProfilePage> {
   }
 
   Future<void> loadInitCompanyProfile() async {
-    setState(() {
-      loading = true;
-    });
+    if (context.mounted) {
+      setState(() {
+        loading = true;
+      });
+    }
     nameCompanyController = TextEditingController();
     emailCompanyController = TextEditingController();
     phoneCompanyController = TextEditingController();
@@ -65,11 +67,13 @@ class _CompanyProfilePageState extends State<CompanyProfilePage> {
     cityCompanyController.text = companyAddress['city'].toString();
     stateCompanyController.text = companyAddress['state'].toString();
     countryCompanyController.text = companyAddress['country'].toString();
-    setState(() {
-      companyData = company;
-      companyAddressData = companyAddress;
-      loading = false;
-    });
+    if (context.mounted) {
+      setState(() {
+        companyData = company;
+        companyAddressData = companyAddress;
+        loading = false;
+      });
+    }
   }
 
   @override
@@ -150,9 +154,11 @@ class _CompanyProfilePageState extends State<CompanyProfilePage> {
                                     ),
                                     trailing: GestureDetector(
                                       onTap: () async {
-                                        setState(() {
-                                          loading = true;
-                                        });
+                                        if (context.mounted) {
+                                          setState(() {
+                                            loading = true;
+                                          });
+                                        }
                                         await editCompany(
                                           context,
                                           companyData['img'].toString(),
@@ -175,9 +181,11 @@ class _CompanyProfilePageState extends State<CompanyProfilePage> {
                                               route: ['edit_company_profile']),
                                           langdata.getValue(route: ['save']),
                                         );
-                                        setState(() {
-                                          loading = false;
-                                        });
+                                        if (context.mounted) {
+                                          setState(() {
+                                            loading = false;
+                                          });
+                                        }
                                       },
                                       child: Container(
                                         padding: const EdgeInsets.all(
@@ -371,9 +379,11 @@ class _CompanyProfilePageState extends State<CompanyProfilePage> {
                                     ),
                                     trailing: GestureDetector(
                                       onTap: () async {
-                                        setState(() {
-                                          loading = true;
-                                        });
+                                        if (context.mounted) {
+                                          setState(() {
+                                            loading = true;
+                                          });
+                                        }
                                         await editCompany(
                                           context,
                                           companyData['img'].toString(),
@@ -396,9 +406,11 @@ class _CompanyProfilePageState extends State<CompanyProfilePage> {
                                               route: ['edit_company_profile']),
                                           langdata.getValue(route: ['save']),
                                         );
-                                        setState(() {
-                                          loading = false;
-                                        });
+                                        if (context.mounted) {
+                                          setState(() {
+                                            loading = false;
+                                          });
+                                        }
                                       },
                                       child: Container(
                                         padding: const EdgeInsets.all(

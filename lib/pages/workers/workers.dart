@@ -39,9 +39,11 @@ class _WorkersPageState extends State<WorkersPage> {
   }
 
   Future<void> loadWorkers() async {
-    setState(() {
-      loading = true;
-    });
+    if (context.mounted) {
+      setState(() {
+        loading = true;
+      });
+    }
     //
     final SharedPreferences prefs = await SharedPreferences.getInstance();
     final String? projectId = prefs.getString('projectId');
@@ -54,13 +56,15 @@ class _WorkersPageState extends State<WorkersPage> {
       projectId.toString(),
     );
     //print(users);
-    setState(() {
-      userList = users;
-      userType = user['type'];
-      projectID = projectId.toString();
-      companyID = companyId.toString();
-      loading = false;
-    });
+    if (context.mounted) {
+      setState(() {
+        userList = users;
+        userType = user['type'];
+        projectID = projectId.toString();
+        companyID = companyId.toString();
+        loading = false;
+      });
+    }
   }
 
   @override
@@ -124,9 +128,11 @@ class _WorkersPageState extends State<WorkersPage> {
                                   value: userListState[index],
                                   activeColor: const Color(0xFF163564),
                                   onChanged: (bool? value) {
-                                    setState(() {
-                                      userListState[index] = value ?? false;
-                                    });
+                                    if (context.mounted) {
+                                      setState(() {
+                                        userListState[index] = value ?? false;
+                                      });
+                                    }
                                   },
                                 ),
                                 title: Text(
@@ -238,9 +244,11 @@ class _WorkersPageState extends State<WorkersPage> {
                                     value: userListState[index],
                                     activeColor: const Color(0xFF163564),
                                     onChanged: (bool? value) {
-                                      setState(() {
-                                        userListState[index] = value ?? false;
-                                      });
+                                      if (context.mounted) {
+                                        setState(() {
+                                          userListState[index] = value ?? false;
+                                        });
+                                      }
                                     },
                                   ),
                                   title: Text(

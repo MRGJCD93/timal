@@ -35,9 +35,11 @@ class _PermissionsPageState extends State<PermissionsPage> {
   }
 
   Future<void> loadPermission() async {
-    setState(() {
-      loading = true;
-    });
+    if (context.mounted) {
+      setState(() {
+        loading = true;
+      });
+    }
     final company = await getCompanyData(
       context,
       widget.changeLang,
@@ -48,22 +50,26 @@ class _PermissionsPageState extends State<PermissionsPage> {
       company['id'].toString(),
     );
     if (permission.isEmpty) {
-      setState(() {
-        companyData = company;
-        loading = false;
-      });
+      if (context.mounted) {
+        setState(() {
+          companyData = company;
+          loading = false;
+        });
+      }
     } else {
-      setState(() {
-        companyData = company;
-        project = permission['project'];
-        worker = permission['worker'];
-        booking = permission['booking'];
-        budget = permission['budget'];
-        payment = permission['payment'];
-        documents = permission['documents'];
-        chat = permission['chat'];
-        loading = false;
-      });
+      if (context.mounted) {
+        setState(() {
+          companyData = company;
+          project = permission['project'];
+          worker = permission['worker'];
+          booking = permission['booking'];
+          budget = permission['budget'];
+          payment = permission['payment'];
+          documents = permission['documents'];
+          chat = permission['chat'];
+          loading = false;
+        });
+      }
     }
   }
 
@@ -100,9 +106,11 @@ class _PermissionsPageState extends State<PermissionsPage> {
                               value: project,
                               activeColor: const Color(0xFF163564),
                               onChanged: (bool? value) {
-                                setState(() {
-                                  project = value ?? false;
-                                });
+                                if (context.mounted) {
+                                  setState(() {
+                                    project = value ?? false;
+                                  });
+                                }
                               },
                             ),
                           ),
@@ -118,9 +126,11 @@ class _PermissionsPageState extends State<PermissionsPage> {
                               value: worker,
                               activeColor: const Color(0xFF163564),
                               onChanged: (bool? value) {
-                                setState(() {
-                                  worker = value ?? false;
-                                });
+                                if (context.mounted) {
+                                  setState(() {
+                                    worker = value ?? false;
+                                  });
+                                }
                               },
                             ),
                           ),
@@ -136,9 +146,11 @@ class _PermissionsPageState extends State<PermissionsPage> {
                               value: booking,
                               activeColor: const Color(0xFF163564),
                               onChanged: (bool? value) {
-                                setState(() {
-                                  booking = value ?? false;
-                                });
+                                if (context.mounted) {
+                                  setState(() {
+                                    booking = value ?? false;
+                                  });
+                                }
                               },
                             ),
                           ),
@@ -154,9 +166,11 @@ class _PermissionsPageState extends State<PermissionsPage> {
                               value: budget,
                               activeColor: const Color(0xFF163564),
                               onChanged: (bool? value) {
-                                setState(() {
-                                  budget = value ?? false;
-                                });
+                                if (context.mounted) {
+                                  setState(() {
+                                    budget = value ?? false;
+                                  });
+                                }
                               },
                             ),
                           ),
@@ -172,9 +186,11 @@ class _PermissionsPageState extends State<PermissionsPage> {
                               value: payment,
                               activeColor: const Color(0xFF163564),
                               onChanged: (bool? value) {
-                                setState(() {
-                                  payment = value ?? false;
-                                });
+                                if (context.mounted) {
+                                  setState(() {
+                                    payment = value ?? false;
+                                  });
+                                }
                               },
                             ),
                           ),
@@ -190,9 +206,11 @@ class _PermissionsPageState extends State<PermissionsPage> {
                               value: documents,
                               activeColor: const Color(0xFF163564),
                               onChanged: (bool? value) {
-                                setState(() {
-                                  documents = value ?? false;
-                                });
+                                if (context.mounted) {
+                                  setState(() {
+                                    documents = value ?? false;
+                                  });
+                                }
                               },
                             ),
                           ),
@@ -208,9 +226,11 @@ class _PermissionsPageState extends State<PermissionsPage> {
                               value: chat,
                               activeColor: const Color(0xFF163564),
                               onChanged: (bool? value) {
-                                setState(() {
-                                  chat = value ?? false;
-                                });
+                                if (context.mounted) {
+                                  setState(() {
+                                    chat = value ?? false;
+                                  });
+                                }
                               },
                             ),
                           ),
@@ -315,9 +335,11 @@ class _PermissionsPageState extends State<PermissionsPage> {
                               value: project,
                               activeColor: const Color(0xFF163564),
                               onChanged: (bool? value) {
-                                setState(() {
-                                  project = value ?? false;
-                                });
+                                if (context.mounted) {
+                                  setState(() {
+                                    project = value ?? false;
+                                  });
+                                }
                               },
                             ),
                           ),
@@ -333,9 +355,11 @@ class _PermissionsPageState extends State<PermissionsPage> {
                               value: worker,
                               activeColor: const Color(0xFF163564),
                               onChanged: (bool? value) {
-                                setState(() {
-                                  worker = value ?? false;
-                                });
+                                if (context.mounted) {
+                                  setState(() {
+                                    worker = value ?? false;
+                                  });
+                                }
                               },
                             ),
                           ),
@@ -351,9 +375,11 @@ class _PermissionsPageState extends State<PermissionsPage> {
                               value: booking,
                               activeColor: const Color(0xFF163564),
                               onChanged: (bool? value) {
-                                setState(() {
-                                  booking = value ?? false;
-                                });
+                                if (context.mounted) {
+                                  setState(() {
+                                    booking = value ?? false;
+                                  });
+                                }
                               },
                             ),
                           ),
@@ -369,9 +395,11 @@ class _PermissionsPageState extends State<PermissionsPage> {
                               value: budget,
                               activeColor: const Color(0xFF163564),
                               onChanged: (bool? value) {
-                                setState(() {
-                                  budget = value ?? false;
-                                });
+                                if (context.mounted) {
+                                  setState(() {
+                                    budget = value ?? false;
+                                  });
+                                }
                               },
                             ),
                           ),
@@ -387,9 +415,11 @@ class _PermissionsPageState extends State<PermissionsPage> {
                               value: payment,
                               activeColor: const Color(0xFF163564),
                               onChanged: (bool? value) {
-                                setState(() {
-                                  payment = value ?? false;
-                                });
+                                if (context.mounted) {
+                                  setState(() {
+                                    payment = value ?? false;
+                                  });
+                                }
                               },
                             ),
                           ),
@@ -405,9 +435,11 @@ class _PermissionsPageState extends State<PermissionsPage> {
                               value: documents,
                               activeColor: const Color(0xFF163564),
                               onChanged: (bool? value) {
-                                setState(() {
-                                  documents = value ?? false;
-                                });
+                                if (context.mounted) {
+                                  setState(() {
+                                    documents = value ?? false;
+                                  });
+                                }
                               },
                             ),
                           ),
@@ -423,9 +455,11 @@ class _PermissionsPageState extends State<PermissionsPage> {
                               value: chat,
                               activeColor: const Color(0xFF163564),
                               onChanged: (bool? value) {
-                                setState(() {
-                                  chat = value ?? false;
-                                });
+                                if (context.mounted) {
+                                  setState(() {
+                                    chat = value ?? false;
+                                  });
+                                }
                               },
                             ),
                           ),

@@ -26,17 +26,21 @@ class _NotificationsPageState extends State<NotificationsPage> {
   }
 
   Future<void> loadNotifications() async {
-    setState(() {
-      loading = true;
-    });
+    if (context.mounted) {
+      setState(() {
+        loading = true;
+      });
+    }
     final List<dynamic> response = await getNotifications(
       context,
       widget.changeLang,
     );
-    setState(() {
-      notification = response;
-      loading = false;
-    });
+    if (context.mounted) {
+      setState(() {
+        notification = response;
+        loading = false;
+      });
+    }
   }
 
   @override

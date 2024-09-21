@@ -52,9 +52,11 @@ class _ProjectsPageState extends State<ProjectsPage> {
   }
 
   Future<void> loadInitProject() async {
-    setState(() {
-      loading = true;
-    });
+    if (context.mounted) {
+      setState(() {
+        loading = true;
+      });
+    }
     Map<String, dynamic> user = await getUserData(context, widget.changeLang);
     if (user['type'] == 'company') {
       Map<String, dynamic> company =
@@ -64,12 +66,14 @@ class _ProjectsPageState extends State<ProjectsPage> {
         widget.changeLang,
         1,
       );
-      setState(() {
-        userType = user['type'];
-        companyId = company['id'];
-        projects = projectData;
-        loading = false;
-      });
+      if (context.mounted) {
+        setState(() {
+          userType = user['type'];
+          companyId = company['id'];
+          projects = projectData;
+          loading = false;
+        });
+      }
     } else {
       Map<String, dynamic> company =
           await getUserData(context, widget.changeLang);
@@ -78,19 +82,23 @@ class _ProjectsPageState extends State<ProjectsPage> {
         widget.changeLang,
         1,
       );
-      setState(() {
-        userType = user['type'];
-        companyId = company['company_id'];
-        projects = projectData;
-        loading = false;
-      });
+      if (context.mounted) {
+        setState(() {
+          userType = user['type'];
+          companyId = company['company_id'];
+          projects = projectData;
+          loading = false;
+        });
+      }
     }
   }
 
   Future<void> getProjectsData(index) async {
-    setState(() {
-      loading = true;
-    });
+    if (context.mounted) {
+      setState(() {
+        loading = true;
+      });
+    }
     Map<String, dynamic> user = await getUserData(context, widget.changeLang);
     if (user['type'] == 'company') {
       dynamic projectData = await getProjectDataByCompany(
@@ -98,20 +106,24 @@ class _ProjectsPageState extends State<ProjectsPage> {
         widget.changeLang,
         index,
       );
-      setState(() {
-        projects = projectData;
-        loading = false;
-      });
+      if (context.mounted) {
+        setState(() {
+          projects = projectData;
+          loading = false;
+        });
+      }
     } else {
       dynamic projectData = await getProjectDataByWorker(
         context,
         widget.changeLang,
         index,
       );
-      setState(() {
-        projects = projectData;
-        loading = false;
-      });
+      if (context.mounted) {
+        setState(() {
+          projects = projectData;
+          loading = false;
+        });
+      }
     }
   }
 
@@ -123,13 +135,17 @@ class _ProjectsPageState extends State<ProjectsPage> {
     _debounce = Timer(const Duration(milliseconds: 500), () async {
       // Realiza la búsqueda solo después de que el usuario haya dejado de escribir por 500ms
       if (_searchQuery != query) {
-        setState(() {
-          _searchQuery = query;
-        });
-        if (query.isEmpty) {
+        if (context.mounted) {
           setState(() {
-            isSearch = false;
+            _searchQuery = query;
           });
+        }
+        if (query.isEmpty) {
+          if (context.mounted) {
+            setState(() {
+              isSearch = false;
+            });
+          }
           getProjectsData(1);
         } else {
           List<dynamic> response = await getProjectSearch(
@@ -138,10 +154,12 @@ class _ProjectsPageState extends State<ProjectsPage> {
             query,
             companyId,
           );
-          setState(() {
-            isSearch = true;
-            projects = response;
-          });
+          if (context.mounted) {
+            setState(() {
+              isSearch = true;
+              projects = response;
+            });
+          }
         }
       }
     });
@@ -197,9 +215,11 @@ class _ProjectsPageState extends State<ProjectsPage> {
                               labelText: langdata.getValue(route: ['search']),
                             ),
                             onChanged: (value) {
-                              setState(() {
-                                _onSearchChanged(value);
-                              });
+                              if (context.mounted) {
+                                setState(() {
+                                  _onSearchChanged(value);
+                                });
+                              }
                             },
                           ),
                           Padding(
@@ -861,9 +881,11 @@ class _ProjectsPageState extends State<ProjectsPage> {
                               labelText: langdata.getValue(route: ['search']),
                             ),
                             onChanged: (value) {
-                              setState(() {
-                                _onSearchChanged(value);
-                              });
+                              if (context.mounted) {
+                                setState(() {
+                                  _onSearchChanged(value);
+                                });
+                              }
                             },
                           ),
                           Padding(

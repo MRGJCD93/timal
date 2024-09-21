@@ -163,9 +163,11 @@ class _LoginPageState extends State<LoginPage> {
                                         : Icons.visibility_off,
                                   ),
                                   onPressed: () {
-                                    setState(() {
-                                      obscureText = !obscureText;
-                                    });
+                                    if (context.mounted) {
+                                      setState(() {
+                                        obscureText = !obscureText;
+                                      });
+                                    }
                                   },
                                 ),
                               ),
@@ -211,9 +213,11 @@ class _LoginPageState extends State<LoginPage> {
                         ),
                         child: ElevatedButton(
                           onPressed: () async {
-                            setState(() {
-                              loadingbtn = true;
-                            });
+                            if (context.mounted) {
+                              setState(() {
+                                loadingbtn = true;
+                              });
+                            }
                             loginFunctionAlert(
                               userController.text,
                               passController.text,
@@ -221,9 +225,11 @@ class _LoginPageState extends State<LoginPage> {
                               langdata,
                               widget.changeLang,
                             );
-                            setState(() {
-                              loadingbtn = false;
-                            });
+                            if (context.mounted) {
+                              setState(() {
+                                loadingbtn = false;
+                              });
+                            }
                           },
                           style: ElevatedButton.styleFrom(
                             backgroundColor: const Color(0xFF163564),
@@ -494,9 +500,11 @@ class _LoginPageState extends State<LoginPage> {
                                     : Icons.visibility_off,
                               ),
                               onPressed: () {
-                                setState(() {
-                                  obscureText = !obscureText;
-                                });
+                                if (context.mounted) {
+                                  setState(() {
+                                    obscureText = !obscureText;
+                                  });
+                                }
                               },
                             ),
                           ),
@@ -542,9 +550,11 @@ class _LoginPageState extends State<LoginPage> {
                     ),
                     child: ElevatedButton(
                       onPressed: () async {
-                        setState(() {
-                          loadingbtn = true;
-                        });
+                        if (context.mounted) {
+                          setState(() {
+                            loadingbtn = true;
+                          });
+                        }
                         loginFunctionAlert(
                           userController.text,
                           passController.text,
@@ -552,9 +562,11 @@ class _LoginPageState extends State<LoginPage> {
                           langdata,
                           widget.changeLang,
                         );
-                        setState(() {
-                          loadingbtn = false;
-                        });
+                        if (context.mounted) {
+                          setState(() {
+                            loadingbtn = false;
+                          });
+                        }
                       },
                       style: ElevatedButton.styleFrom(
                         backgroundColor: const Color(0xFF163564),

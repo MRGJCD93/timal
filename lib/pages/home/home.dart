@@ -44,40 +44,46 @@ class _HomePageState extends State<HomePage> {
   }
 
   Future<void> loadInt() async {
-    setState(() {
-      loading = true;
-    });
+    if (context.mounted) {
+      setState(() {
+        loading = true;
+      });
+    }
     Map<String, dynamic> user = await getUserData(context, widget.changeLang);
     if (user['type'] == 'company') {
       final projects = await getLastProjects(
         context,
         widget.changeLang,
       );
-      setState(() {
-        projectsArray = projects['data'] as List<dynamic>;
-        userType = projects['description'] as String;
-        name = projects['name'] as String;
-        totals = projects['totals'] as String;
-        pending = projects['pending'] as String;
-        completed = projects['completed'] as String;
-        active = projects['active'] as String;
-        loading = false;
-      });
+      if (context.mounted) {
+        setState(() {
+          projectsArray = projects['data'] as List<dynamic>;
+          userType = projects['description'] as String;
+          name = projects['name'] as String;
+          totals = projects['totals'] as String;
+          pending = projects['pending'] as String;
+          completed = projects['completed'] as String;
+          active = projects['active'] as String;
+          loading = false;
+        });
+      }
     } else {
       final projects = await getLastProjectsByWorker(
         context,
         widget.changeLang,
       );
-      setState(() {
-        projectsArray = projects['data'] as List<dynamic>;
-        userType = projects['description'] as String;
-        name = projects['name'] as String;
-        totals = projects['totals'] as String;
-        pending = projects['pending'] as String;
-        completed = projects['completed'] as String;
-        active = projects['active'] as String;
-        loading = false;
-      });
+      if (context.mounted) {
+        setState(() {
+          projectsArray = projects['data'] as List<dynamic>;
+          userType = projects['description'] as String;
+          name = projects['name'] as String;
+          totals = projects['totals'] as String;
+          pending = projects['pending'] as String;
+          completed = projects['completed'] as String;
+          active = projects['active'] as String;
+          loading = false;
+        });
+      }
     }
   }
 

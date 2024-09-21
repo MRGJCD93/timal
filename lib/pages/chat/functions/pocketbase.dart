@@ -493,3 +493,61 @@ Future<List<dynamic>> getLastChats(
     return response;
   }
 }
+
+Future<dynamic> getMoreChats(
+  BuildContext context,
+  void Function(String) changeLang,
+  String projectId,
+  int pageGlobal,
+) async {
+  dynamic response = [];
+  try {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    final String? model = prefs.getString('model');
+    final String? token = prefs.getString('token');
+
+    pb.authStore.save(
+      token.toString(),
+      model.toString(),
+    );
+
+    if (!pb.authStore.isValid) {
+      if (!context.mounted) {
+        return response;
+      }
+      closeSession(
+        context,
+        changeLang,
+      );
+      return response;
+    }
+
+    final resultList = await pb.collection('chats').getList(
+          page: pageGlobal,
+          perPage: 50,
+          filter: 'project = "$projectId"',
+          sort: '-created',
+        );
+
+    if (resultList.totalItems > 0) {
+      response = resultList;
+    }
+
+    return response;
+  } catch (e) {
+    QuickAlert.show(
+      // ignore: use_build_context_synchronously
+      context: context,
+      width: kIsWeb ? 500 : double.infinity,
+      type: QuickAlertType.error,
+      title: "Error",
+      text: e.toString(),
+      confirmBtnText: 'OK',
+      confirmBtnTextStyle: const TextStyle(
+        color: Colors.white,
+      ),
+      confirmBtnColor: const Color(0xFF163564),
+    );
+    return response;
+  }
+}

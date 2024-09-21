@@ -67,14 +67,16 @@ class _BudgetPageState extends State<BudgetPage> {
       dynamic price = item['expand']['material']['price'] * item['amount'];
       restotal += price;
     }
-    setState(() {
-      total = restotal;
-      budget = resBudget;
-      userType = user['type'];
-      project = projectId.toString();
-      companyId = companyIdget.toString();
-      loading = false;
-    });
+    if (context.mounted) {
+      setState(() {
+        total = restotal;
+        budget = resBudget;
+        userType = user['type'];
+        project = projectId.toString();
+        companyId = companyIdget.toString();
+        loading = false;
+      });
+    }
   }
 
   @override
@@ -255,6 +257,7 @@ class _BudgetPageState extends State<BudgetPage> {
                       context,
                       widget.changeLang,
                       loadBudget,
+                      widget.mobileRouter,
                       'Saved',
                       'Material added',
                       'Add material',
@@ -452,6 +455,7 @@ class _BudgetPageState extends State<BudgetPage> {
                       context,
                       widget.changeLang,
                       loadBudget,
+                      widget.mobileRouter,
                       'Saved',
                       'Material added',
                       'Add material',

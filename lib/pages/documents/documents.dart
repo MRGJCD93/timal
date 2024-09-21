@@ -46,9 +46,11 @@ class _DocumentsPageState extends State<DocumentsPage> {
   }
 
   Future<void> loadDocuments() async {
-    setState(() {
-      loading = true;
-    });
+    if (context.mounted) {
+      setState(() {
+        loading = true;
+      });
+    }
     final SharedPreferences prefs = await SharedPreferences.getInstance();
     final String? projectId = prefs.getString('projectId');
     final String? companyIdget = prefs.getString('companyId');
@@ -59,13 +61,15 @@ class _DocumentsPageState extends State<DocumentsPage> {
       projectId.toString(),
       rootDocument,
     );
-    setState(() {
-      userType = user['type'];
-      project = projectId.toString();
-      companyId = companyIdget.toString();
-      documents = listDocument;
-      loading = false;
-    });
+    if (context.mounted) {
+      setState(() {
+        userType = user['type'];
+        project = projectId.toString();
+        companyId = companyIdget.toString();
+        documents = listDocument;
+        loading = false;
+      });
+    }
   }
 
   Future<void> navigatorInFolder(
@@ -74,9 +78,11 @@ class _DocumentsPageState extends State<DocumentsPage> {
     String projectId,
     String name,
   ) async {
-    setState(() {
-      loading = true;
-    });
+    if (context.mounted) {
+      setState(() {
+        loading = true;
+      });
+    }
     List<dynamic> listDocument = await getDocuments(
       context,
       widget.changeLang,
@@ -88,23 +94,27 @@ class _DocumentsPageState extends State<DocumentsPage> {
       dynamic item = listDocument[i].toJson();
       backbutton = item['root'] == 'root' ? false : true;
     }
-    setState(() {
-      beforeDocument = newBefore;
-      rootDocument = newRoot;
-      documents = listDocument;
-      isBack = backbutton;
-      loading = false;
-      titleHeader = name;
-    });
+    if (context.mounted) {
+      setState(() {
+        beforeDocument = newBefore;
+        rootDocument = newRoot;
+        documents = listDocument;
+        isBack = backbutton;
+        loading = false;
+        titleHeader = name;
+      });
+    }
   }
 
   Future<void> navigatorToBack(
     String newRoot,
     String projectId,
   ) async {
-    setState(() {
-      loading = true;
-    });
+    if (context.mounted) {
+      setState(() {
+        loading = true;
+      });
+    }
     List<dynamic> listDocument = await getDocuments(
       context,
       widget.changeLang,
@@ -120,22 +130,26 @@ class _DocumentsPageState extends State<DocumentsPage> {
       newBefore = item['before'];
       name = item['root'] == 'root' ? '' : item['name'];
     }
-    setState(() {
-      beforeDocument = newBefore;
-      rootDocument = newRoot;
-      documents = listDocument;
-      isBack = backbutton;
-      loading = false;
-      titleHeader = name;
-    });
+    if (context.mounted) {
+      setState(() {
+        beforeDocument = newBefore;
+        rootDocument = newRoot;
+        documents = listDocument;
+        isBack = backbutton;
+        loading = false;
+        titleHeader = name;
+      });
+    }
   }
 
   Future<void> openFile(String url) async {
     try {
-      // Show loading state
-      setState(() {
-        loading = true;
-      });
+      if (context.mounted) {
+        // Show loading state
+        setState(() {
+          loading = true;
+        });
+      }
 
       var screenWidth = MediaQuery.of(context).size.width;
       if (screenWidth > 600 && kIsWeb) {
@@ -169,10 +183,12 @@ class _DocumentsPageState extends State<DocumentsPage> {
         print("Error opening file: $e");
       }
     } finally {
-      // Hide loading state
-      setState(() {
-        loading = false;
-      });
+      if (context.mounted) {
+        // Hide loading state
+        setState(() {
+          loading = false;
+        });
+      }
     }
   }
 

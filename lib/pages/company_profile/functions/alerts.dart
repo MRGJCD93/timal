@@ -142,12 +142,14 @@ Future<void> editCompany(
                                   final imagenLoad = await selectImage();
                                   Uint8List imageBytes =
                                       await imagenLoad.readAsBytes();
-                                  setState(() {
-                                    currentProfilePic = '';
-                                    loadnewimg = true;
-                                    newImage = imagenLoad;
-                                    byteImg = imageBytes;
-                                  });
+                                  if (context.mounted) {
+                                    setState(() {
+                                      currentProfilePic = '';
+                                      loadnewimg = true;
+                                      newImage = imagenLoad;
+                                      byteImg = imageBytes;
+                                    });
+                                  }
                                 },
                                 child: Container(
                                   padding: const EdgeInsets.all(8),
@@ -248,9 +250,11 @@ Future<void> editCompany(
                           minWidth: double.infinity,
                           color: const Color(0xFF163564),
                           onPressed: () async {
-                            setState(() {
-                              loading = true;
-                            });
+                            if (context.mounted) {
+                              setState(() {
+                                loading = true;
+                              });
+                            }
                             await saveCompanyProfile(
                               context,
                               changeLang,
@@ -263,9 +267,11 @@ Future<void> editCompany(
                               phoneCompanyController.value.text,
                             );
                             await initload();
-                            setState(() {
-                              loading = false;
-                            });
+                            if (context.mounted) {
+                              setState(() {
+                                loading = false;
+                              });
+                            }
                             // ignore: use_build_context_synchronously
                             Navigator.of(context).pop();
                             // ignore: use_build_context_synchronously
@@ -468,9 +474,11 @@ Future<void> editCompanyAddress(
                           minWidth: double.infinity,
                           color: const Color(0xFF163564),
                           onPressed: () async {
-                            setState(() {
-                              loading = true;
-                            });
+                            if (context.mounted) {
+                              setState(() {
+                                loading = true;
+                              });
+                            }
                             await saveCompanyAddress(
                               context,
                               changeLang,
@@ -483,9 +491,11 @@ Future<void> editCompanyAddress(
                               companyId,
                             );
                             await initload();
-                            setState(() {
-                              loading = false;
-                            });
+                            if (context.mounted) {
+                              setState(() {
+                                loading = false;
+                              });
+                            }
                             // ignore: use_build_context_synchronously
                             Navigator.of(context).pop();
                             // ignore: use_build_context_synchronously

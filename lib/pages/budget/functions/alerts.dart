@@ -3,11 +3,13 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:number_selector/number_selector.dart';
 import 'package:timal/pages/budget/functions/pocketbase.dart';
+import 'package:timal/pages/materials/materials.dart';
 
 Future<void> addNewBudget(
   BuildContext context,
   void Function(String) changeLang,
   Future<void> Function() initload,
+  void Function(int) mobileRouter,
   String saveTitle,
   String saveSubtitle,
   String title,
@@ -74,10 +76,12 @@ Future<void> addNewBudget(
                           onChanged: (newValue) {
                             int index =
                                 selectedOption.indexOf(newValue.toString());
-                            setState(() {
-                              selectedValue = newValue;
-                              selectedValueId = selectedOptionId[index];
-                            });
+                            if (context.mounted) {
+                              setState(() {
+                                selectedValue = newValue;
+                                selectedValueId = selectedOptionId[index];
+                              });
+                            }
                           },
                           decoration: InputDecoration(
                             labelText: textSelect,
@@ -113,9 +117,11 @@ Future<void> addNewBudget(
                             NumberSelector.plain(
                               current: 1,
                               onUpdate: (number) {
-                                setState(() {
-                                  cantidad = number;
-                                });
+                                if (context.mounted) {
+                                  setState(() {
+                                    cantidad = number;
+                                  });
+                                }
                               },
                             ),
                           ],
@@ -129,9 +135,11 @@ Future<void> addNewBudget(
                           minWidth: double.infinity,
                           color: const Color(0xFF163564),
                           onPressed: () async {
-                            setState(() {
-                              loading = true;
-                            });
+                            if (context.mounted) {
+                              setState(() {
+                                loading = true;
+                              });
+                            }
                             await saveNewBudget(
                               context,
                               changeLang,
@@ -142,9 +150,11 @@ Future<void> addNewBudget(
                               saveSubtitle,
                             );
                             await initload();
-                            setState(() {
-                              loading = false;
-                            });
+                            if (context.mounted) {
+                              setState(() {
+                                loading = false;
+                              });
+                            }
                             // ignore: use_build_context_synchronously
                             Navigator.of(context).pop();
                             // ignore: use_build_context_synchronously
@@ -167,7 +177,21 @@ Future<void> addNewBudget(
                           minWidth: double.infinity,
                           color: const Color(0xFF163564),
                           onPressed: () async {
-                            //
+                            var screenWidth = MediaQuery.of(context).size.width;
+                            if (screenWidth > 600 && kIsWeb) {
+                              mobileRouter(15);
+                            } else {
+                              if (context.mounted) {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (context) => MaterialsPage(
+                                      changeLang: changeLang,
+                                    ),
+                                  ),
+                                );
+                              }
+                            }
                           },
                           child: Text(
                             btnNewMaterial,

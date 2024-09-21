@@ -242,9 +242,11 @@ Future<void> addNewMaterial(
                           minWidth: double.infinity,
                           color: const Color(0xFF163564),
                           onPressed: () async {
-                            setState(() {
-                              loading = true;
-                            });
+                            if (context.mounted) {
+                              setState(() {
+                                loading = true;
+                              });
+                            }
                             await saveNewMaterial(
                               context,
                               changeLang,
@@ -259,9 +261,11 @@ Future<void> addNewMaterial(
                               companyId,
                             );
                             await initload();
-                            setState(() {
-                              loading = false;
-                            });
+                            if (context.mounted) {
+                              setState(() {
+                                loading = false;
+                              });
+                            }
                             // ignore: use_build_context_synchronously
                             Navigator.of(context).pop();
                             // ignore: use_build_context_synchronously
@@ -522,9 +526,11 @@ Future<void> editMaterial(
                           minWidth: double.infinity,
                           color: const Color(0xFF163564),
                           onPressed: () async {
-                            setState(() {
-                              loading = true;
-                            });
+                            if (context.mounted) {
+                              setState(() {
+                                loading = true;
+                              });
+                            }
                             await updateMaterialItems(
                               context,
                               changeLang,
@@ -540,9 +546,11 @@ Future<void> editMaterial(
                               materialId,
                             );
                             await initload();
-                            setState(() {
-                              loading = false;
-                            });
+                            if (context.mounted) {
+                              setState(() {
+                                loading = false;
+                              });
+                            }
                             // ignore: use_build_context_synchronously
                             Navigator.of(context).pop();
                             // ignore: use_build_context_synchronously

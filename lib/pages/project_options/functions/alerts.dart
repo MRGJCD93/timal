@@ -144,11 +144,13 @@ Future<void> updateProject(
                                       imageBytes = await image.readAsBytes();
                                       imgName = image.name;
                                     }
-                                    setState(() {
-                                      namePic = imgName;
-                                      typePic = mimeType;
-                                      profiePic = imageBytes;
-                                    });
+                                    if (context.mounted) {
+                                      setState(() {
+                                        namePic = imgName;
+                                        typePic = mimeType;
+                                        profiePic = imageBytes;
+                                      });
+                                    }
                                   }
                                 },
                                 child: Container(
@@ -298,30 +300,40 @@ Future<void> updateProject(
                                 onChanged: (newValue) {
                                   if (userType == 'company') {
                                     if (newValue == 'Pending') {
-                                      setState(() {
-                                        selectedValue = newValue;
-                                        indexSelectedValue = 2;
-                                      });
+                                      if (context.mounted) {
+                                        setState(() {
+                                          selectedValue = newValue;
+                                          indexSelectedValue = 2;
+                                        });
+                                      }
                                     } else if (newValue == 'Active') {
-                                      setState(() {
-                                        selectedValue = newValue;
-                                        indexSelectedValue = 1;
-                                      });
+                                      if (context.mounted) {
+                                        setState(() {
+                                          selectedValue = newValue;
+                                          indexSelectedValue = 1;
+                                        });
+                                      }
                                     } else if (newValue == 'Complete') {
-                                      setState(() {
-                                        selectedValue = newValue;
-                                        indexSelectedValue = 3;
-                                      });
+                                      if (context.mounted) {
+                                        setState(() {
+                                          selectedValue = newValue;
+                                          indexSelectedValue = 3;
+                                        });
+                                      }
                                     } else if (newValue == 'Cancelled') {
-                                      setState(() {
-                                        selectedValue = newValue;
-                                        indexSelectedValue = 4;
-                                      });
+                                      if (context.mounted) {
+                                        setState(() {
+                                          selectedValue = newValue;
+                                          indexSelectedValue = 4;
+                                        });
+                                      }
                                     } else if (newValue == 'Delete') {
-                                      setState(() {
-                                        selectedValue = newValue;
-                                        indexSelectedValue = 0;
-                                      });
+                                      if (context.mounted) {
+                                        setState(() {
+                                          selectedValue = newValue;
+                                          indexSelectedValue = 0;
+                                        });
+                                      }
                                     }
                                   }
                                 },
@@ -364,9 +376,11 @@ Future<void> updateProject(
                                 minWidth: double.infinity,
                                 color: const Color(0xFF163564),
                                 onPressed: () async {
-                                  setState(() {
-                                    loading = true;
-                                  });
+                                  if (context.mounted) {
+                                    setState(() {
+                                      loading = true;
+                                    });
+                                  }
                                   await updateProjectDB(
                                     context,
                                     changeLang,
@@ -383,9 +397,11 @@ Future<void> updateProject(
                                     proyectId,
                                   );
                                   await initload();
-                                  setState(() {
-                                    loading = false;
-                                  });
+                                  if (context.mounted) {
+                                    setState(() {
+                                      loading = false;
+                                    });
+                                  }
                                   // ignore: use_build_context_synchronously
                                   Navigator.of(context).pop();
                                   // ignore: use_build_context_synchronously
@@ -566,9 +582,11 @@ Future<void> savePayProject(
                                 minWidth: double.infinity,
                                 color: const Color(0xFF163564),
                                 onPressed: () async {
-                                  setState(() {
-                                    loading = true;
-                                  });
+                                  if (context.mounted) {
+                                    setState(() {
+                                      loading = true;
+                                    });
+                                  }
                                   await savePaymentInformationProject(
                                     context,
                                     changeLang,
@@ -581,9 +599,11 @@ Future<void> savePayProject(
                                     saveSubtitle,
                                   );
                                   await initload();
-                                  setState(() {
-                                    loading = false;
-                                  });
+                                  if (context.mounted) {
+                                    setState(() {
+                                      loading = false;
+                                    });
+                                  }
                                   // ignore: use_build_context_synchronously
                                   Navigator.of(context).pop();
                                   // ignore: use_build_context_synchronously

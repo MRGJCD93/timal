@@ -55,9 +55,11 @@ class _MenuPageState extends State<MenuPage> {
     if (screenWidth > 600 && kIsWeb) {
       sideMenu.changePage(index);
     } else {
-      setState(() {
-        selectedIndex = index;
-      });
+      if (context.mounted) {
+        setState(() {
+          selectedIndex = index;
+        });
+      }
       pageController.animateToPage(
         selectedIndex,
         duration: const Duration(milliseconds: 400),

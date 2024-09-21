@@ -182,10 +182,12 @@ Future<void> addNewBookingJob(
                                 });
                               },
                               onCancelClick: () {
-                                setState(() {
-                                  endDate = null;
-                                  startDate = null;
-                                });
+                                if (context.mounted) {
+                                  setState(() {
+                                    endDate = null;
+                                    startDate = null;
+                                  });
+                                }
                               },
                             );
                           },
@@ -282,10 +284,12 @@ Future<void> addNewBookingJob(
                           onChanged: (newValue) {
                             int index =
                                 selectedOption.indexOf(newValue.toString());
-                            setState(() {
-                              selectedValue = newValue;
-                              selectedValueId = selectedOptionId[index];
-                            });
+                            if (context.mounted) {
+                              setState(() {
+                                selectedValue = newValue;
+                                selectedValueId = selectedOptionId[index];
+                              });
+                            }
                           },
                           decoration: InputDecoration(
                             labelText: textSelect,
@@ -321,9 +325,11 @@ Future<void> addNewBookingJob(
                           minWidth: double.infinity,
                           color: const Color(0xFF163564),
                           onPressed: () async {
-                            setState(() {
-                              loading = true;
-                            });
+                            if (context.mounted) {
+                              setState(() {
+                                loading = true;
+                              });
+                            }
                             await saveNewBookingJob(
                               context,
                               changeLang,
@@ -338,9 +344,11 @@ Future<void> addNewBookingJob(
                               companyId,
                             );
                             await initload();
-                            setState(() {
-                              loading = false;
-                            });
+                            if (context.mounted) {
+                              setState(() {
+                                loading = false;
+                              });
+                            }
                             // ignore: use_build_context_synchronously
                             Navigator.of(context).pop();
                             // ignore: use_build_context_synchronously
@@ -534,18 +542,22 @@ Future<void> editBookingJob(
                                 String dateOnly1 =
                                     start.toString().split(' ')[0];
                                 String dateOnly2 = end.toString().split(' ')[0];
-                                setState(() {
-                                  endDate = end;
-                                  startDate = start;
-                                  dateController.text =
-                                      "$dateOnly1 - $dateOnly2";
-                                });
+                                if (context.mounted) {
+                                  setState(() {
+                                    endDate = end;
+                                    startDate = start;
+                                    dateController.text =
+                                        "$dateOnly1 - $dateOnly2";
+                                  });
+                                }
                               },
                               onCancelClick: () {
-                                setState(() {
-                                  endDate = null;
-                                  startDate = null;
-                                });
+                                if (context.mounted) {
+                                  setState(() {
+                                    endDate = null;
+                                    startDate = null;
+                                  });
+                                }
                               },
                             );
                           },
@@ -642,10 +654,12 @@ Future<void> editBookingJob(
                           onChanged: (newValue) {
                             int index =
                                 selectedOption.indexOf(newValue.toString());
-                            setState(() {
-                              selectedValue = newValue;
-                              selectedValueId = selectedOptionId[index];
-                            });
+                            if (context.mounted) {
+                              setState(() {
+                                selectedValue = newValue;
+                                selectedValueId = selectedOptionId[index];
+                              });
+                            }
                           },
                           decoration: InputDecoration(
                             labelText: textSelect,
@@ -684,9 +698,11 @@ Future<void> editBookingJob(
                                 minWidth: double.infinity,
                                 color: const Color(0xFF163564),
                                 onPressed: () async {
-                                  setState(() {
-                                    loading = true;
-                                  });
+                                  if (context.mounted) {
+                                    setState(() {
+                                      loading = true;
+                                    });
+                                  }
                                   await updateBookingJob(
                                     context,
                                     changeLang,
@@ -701,9 +717,11 @@ Future<void> editBookingJob(
                                     bookingId,
                                   );
                                   await initload();
-                                  setState(() {
-                                    loading = false;
-                                  });
+                                  if (context.mounted) {
+                                    setState(() {
+                                      loading = false;
+                                    });
+                                  }
                                   // ignore: use_build_context_synchronously
                                   Navigator.of(context).pop();
                                   // ignore: use_build_context_synchronously
@@ -730,9 +748,11 @@ Future<void> editBookingJob(
                                 minWidth: double.infinity,
                                 color: Colors.red,
                                 onPressed: () async {
-                                  setState(() {
-                                    loading = true;
-                                  });
+                                  if (context.mounted) {
+                                    setState(() {
+                                      loading = true;
+                                    });
+                                  }
                                   await deleteBookingJob(
                                     context,
                                     changeLang,
@@ -745,9 +765,11 @@ Future<void> editBookingJob(
                                     bookingId,
                                   );
                                   //await initload();
-                                  setState(() {
-                                    loading = false;
-                                  });
+                                  if (context.mounted) {
+                                    setState(() {
+                                      loading = false;
+                                    });
+                                  }
                                   // ignore: use_build_context_synchronously
                                   //Navigator.of(context).pop();
                                   // ignore: use_build_context_synchronously

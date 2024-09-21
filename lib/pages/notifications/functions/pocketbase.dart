@@ -122,7 +122,7 @@ Future<void> goToNotification(
     if (type == 'project') {
       var screenWidth = MediaQuery.of(context).size.width;
       if (screenWidth > 600 && kIsWeb) {
-        mobileRouter(9);
+        mobileRouter(10);
       } else {
         if (context.mounted) {
           Navigator.push(
@@ -142,7 +142,7 @@ Future<void> goToNotification(
     } else if (type == 'job') {
       var screenWidth = MediaQuery.of(context).size.width;
       if (screenWidth > 600 && kIsWeb) {
-        mobileRouter(11);
+        mobileRouter(12);
       } else {
         if (context.mounted) {
           Navigator.push(

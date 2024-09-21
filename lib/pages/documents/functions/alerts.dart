@@ -94,9 +94,11 @@ Future<void> addNewFolder(
                           minWidth: double.infinity,
                           color: const Color(0xFF163564),
                           onPressed: () async {
-                            setState(() {
-                              loading = true;
-                            });
+                            if (context.mounted) {
+                              setState(() {
+                                loading = true;
+                              });
+                            }
                             await saveNewFolder(
                               context,
                               changeLang,
@@ -106,9 +108,11 @@ Future<void> addNewFolder(
                               nameController.value.text,
                             );
                             await initload();
-                            setState(() {
-                              loading = false;
-                            });
+                            if (context.mounted) {
+                              setState(() {
+                                loading = false;
+                              });
+                            }
                             // ignore: use_build_context_synchronously
                             Navigator.of(context).pop();
                           },
@@ -233,13 +237,14 @@ Future<void> addNewFile(
                                   String? mimeTypeRes =
                                       lookupMimeType(fileName) ??
                                           'application/octet-stream';
-
-                                  setState(() {
-                                    fileBytes = fileBytesRes;
-                                    mimeType = mimeTypeRes;
-                                    fileController.text = fileName;
-                                    nameController.text = fileName;
-                                  });
+                                  if (context.mounted) {
+                                    setState(() {
+                                      fileBytes = fileBytesRes;
+                                      mimeType = mimeTypeRes;
+                                      fileController.text = fileName;
+                                      nameController.text = fileName;
+                                    });
+                                  }
                                 }
                               } else {
                                 FilePickerResult? result =
@@ -255,13 +260,14 @@ Future<void> addNewFile(
                                   String? mimeTypeRes =
                                       lookupMimeType(filePath) ??
                                           'application/octet-stream';
-
-                                  setState(() {
-                                    fileBytes = fileBytesRes;
-                                    mimeType = mimeTypeRes;
-                                    fileController.text = fileName;
-                                    nameController.text = fileName;
-                                  });
+                                  if (context.mounted) {
+                                    setState(() {
+                                      fileBytes = fileBytesRes;
+                                      mimeType = mimeTypeRes;
+                                      fileController.text = fileName;
+                                      nameController.text = fileName;
+                                    });
+                                  }
                                 }
                               }
                             } catch (e) {
@@ -306,9 +312,11 @@ Future<void> addNewFile(
                           minWidth: double.infinity,
                           color: const Color(0xFF163564),
                           onPressed: () async {
-                            setState(() {
-                              loading = true;
-                            });
+                            if (context.mounted) {
+                              setState(() {
+                                loading = true;
+                              });
+                            }
                             await saveNewFile(
                               context,
                               changeLang,
@@ -321,9 +329,11 @@ Future<void> addNewFile(
                               nameController.value.text,
                             );
                             await initload();
-                            setState(() {
-                              loading = false;
-                            });
+                            if (context.mounted) {
+                              setState(() {
+                                loading = false;
+                              });
+                            }
                             // ignore: use_build_context_synchronously
                             Navigator.of(context).pop();
                           },
@@ -437,9 +447,11 @@ Future<void> editFolderOrFileName(
                           minWidth: double.infinity,
                           color: const Color(0xFF163564),
                           onPressed: () async {
-                            setState(() {
-                              loading = true;
-                            });
+                            if (context.mounted) {
+                              setState(() {
+                                loading = true;
+                              });
+                            }
                             await editNameDocuments(
                               context,
                               changeLang,
@@ -447,9 +459,11 @@ Future<void> editFolderOrFileName(
                               idDocument,
                             );
                             await initload();
-                            setState(() {
-                              loading = false;
-                            });
+                            if (context.mounted) {
+                              setState(() {
+                                loading = false;
+                              });
+                            }
                             // ignore: use_build_context_synchronously
                             Navigator.of(context).pop();
                           },
@@ -470,9 +484,11 @@ Future<void> editFolderOrFileName(
                           minWidth: double.infinity,
                           color: Colors.red,
                           onPressed: () async {
-                            setState(() {
-                              loading = true;
-                            });
+                            if (context.mounted) {
+                              setState(() {
+                                loading = true;
+                              });
+                            }
                             await deleteDocuments(
                               context,
                               changeLang,
@@ -482,9 +498,11 @@ Future<void> editFolderOrFileName(
                               no,
                               idDocument,
                             );
-                            setState(() {
-                              loading = false;
-                            });
+                            if (context.mounted) {
+                              setState(() {
+                                loading = false;
+                              });
+                            }
                           },
                           child: Text(
                             btnSaveDelete,

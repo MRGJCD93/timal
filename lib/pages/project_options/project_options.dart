@@ -54,9 +54,11 @@ class _ProjectOptionsPageState extends State<ProjectOptionsPage> {
   }
 
   Future<void> loadProject() async {
-    setState(() {
-      loading = true;
-    });
+    if (context.mounted) {
+      setState(() {
+        loading = true;
+      });
+    }
     final SharedPreferences prefs = await SharedPreferences.getInstance();
     final String? projectId = prefs.getString('projectId');
     final String? companyId = prefs.getString('companyId');
@@ -73,29 +75,31 @@ class _ProjectOptionsPageState extends State<ProjectOptionsPage> {
       if (projectData['img'] == '') {
         pic = 'empty';
       }
-      setState(() {
-        projectIdSave = projectId.toString();
-        project = projectData;
-        nameController.text = projectData['name'];
-        descriptionController.text = projectData['description'];
-        addressController.text = projectData['address'];
-        clientController.text = projectData['client'];
-        statusProject = projectData['status'];
-        selectStatus = projectData['status'] == 0
-            ? 'Delete'
-            : projectData['status'] == 1
-                ? 'Active'
-                : projectData['status'] == 2
-                    ? 'Pending'
-                    : projectData['status'] == 3
-                        ? 'Complete'
-                        : projectData['status'] == 4
-                            ? 'Cancelled'
-                            : 'Delete';
-        profiePic = pic;
-        userType = user['type'];
-        loading = false;
-      });
+      if (context.mounted) {
+        setState(() {
+          projectIdSave = projectId.toString();
+          project = projectData;
+          nameController.text = projectData['name'];
+          descriptionController.text = projectData['description'];
+          addressController.text = projectData['address'];
+          clientController.text = projectData['client'];
+          statusProject = projectData['status'];
+          selectStatus = projectData['status'] == 0
+              ? 'Delete'
+              : projectData['status'] == 1
+                  ? 'Active'
+                  : projectData['status'] == 2
+                      ? 'Pending'
+                      : projectData['status'] == 3
+                          ? 'Complete'
+                          : projectData['status'] == 4
+                              ? 'Cancelled'
+                              : 'Delete';
+          profiePic = pic;
+          userType = user['type'];
+          loading = false;
+        });
+      }
     } else {
       final Map<String, dynamic> permission =
           await getPermission(context, widget.changeLang, companyId.toString());
@@ -111,29 +115,31 @@ class _ProjectOptionsPageState extends State<ProjectOptionsPage> {
         if (projectData['img'] == '') {
           pic = 'empty';
         }
-        setState(() {
-          projectIdSave = projectId.toString();
-          project = projectData;
-          nameController.text = projectData['name'];
-          descriptionController.text = projectData['description'];
-          addressController.text = projectData['address'];
-          clientController.text = projectData['client'];
-          statusProject = projectData['status'];
-          selectStatus = projectData['status'] == 0
-              ? 'Delete'
-              : projectData['status'] == 1
-                  ? 'Active'
-                  : projectData['status'] == 2
-                      ? 'Pending'
-                      : projectData['status'] == 3
-                          ? 'Complete'
-                          : projectData['status'] == 4
-                              ? 'Cancelled'
-                              : 'Delete';
-          profiePic = pic;
-          userType = user['type'];
-          loading = false;
-        });
+        if (context.mounted) {
+          setState(() {
+            projectIdSave = projectId.toString();
+            project = projectData;
+            nameController.text = projectData['name'];
+            descriptionController.text = projectData['description'];
+            addressController.text = projectData['address'];
+            clientController.text = projectData['client'];
+            statusProject = projectData['status'];
+            selectStatus = projectData['status'] == 0
+                ? 'Delete'
+                : projectData['status'] == 1
+                    ? 'Active'
+                    : projectData['status'] == 2
+                        ? 'Pending'
+                        : projectData['status'] == 3
+                            ? 'Complete'
+                            : projectData['status'] == 4
+                                ? 'Cancelled'
+                                : 'Delete';
+            profiePic = pic;
+            userType = user['type'];
+            loading = false;
+          });
+        }
       } else {
         final Map<String, dynamic> projectData = await getProjectDataById(
           context,
@@ -146,36 +152,38 @@ class _ProjectOptionsPageState extends State<ProjectOptionsPage> {
         if (projectData['img'] == '') {
           pic = 'empty';
         }
-        setState(() {
-          projectIdSave = projectId.toString();
-          project = projectData;
-          nameController.text = projectData['name'];
-          descriptionController.text = projectData['description'];
-          addressController.text = projectData['address'];
-          clientController.text = projectData['client'];
-          statusProject = projectData['status'];
-          selectStatus = projectData['status'] == 0
-              ? 'Delete'
-              : projectData['status'] == 1
-                  ? 'Active'
-                  : projectData['status'] == 2
-                      ? 'Pending'
-                      : projectData['status'] == 3
-                          ? 'Complete'
-                          : projectData['status'] == 4
-                              ? 'Cancelled'
-                              : 'Delete';
-          profiePic = pic;
-          projectBool = permission['project'];
-          workersBool = permission['worker'];
-          bookingJobBool = permission['booking'];
-          budgetBool = permission['budget'];
-          paymentInformationBool = permission['payment'];
-          documentBool = permission['documents'];
-          chatBool = permission['chat'];
-          userType = user['type'];
-          loading = false;
-        });
+        if (context.mounted) {
+          setState(() {
+            projectIdSave = projectId.toString();
+            project = projectData;
+            nameController.text = projectData['name'];
+            descriptionController.text = projectData['description'];
+            addressController.text = projectData['address'];
+            clientController.text = projectData['client'];
+            statusProject = projectData['status'];
+            selectStatus = projectData['status'] == 0
+                ? 'Delete'
+                : projectData['status'] == 1
+                    ? 'Active'
+                    : projectData['status'] == 2
+                        ? 'Pending'
+                        : projectData['status'] == 3
+                            ? 'Complete'
+                            : projectData['status'] == 4
+                                ? 'Cancelled'
+                                : 'Delete';
+            profiePic = pic;
+            projectBool = permission['project'];
+            workersBool = permission['worker'];
+            bookingJobBool = permission['booking'];
+            budgetBool = permission['budget'];
+            paymentInformationBool = permission['payment'];
+            documentBool = permission['documents'];
+            chatBool = permission['chat'];
+            userType = user['type'];
+            loading = false;
+          });
+        }
       }
     }
   }

@@ -67,13 +67,15 @@ class _BookingJobPageState extends State<BookingJobPage> {
       projectId.toString(),
       user['type'],
     );
-    setState(() {
-      userType = user['type'];
-      project = projectId.toString();
-      booking = bookingJobs;
-      companyId = companyIdget.toString();
-      loading = false;
-    });
+    if (context.mounted) {
+      setState(() {
+        userType = user['type'];
+        project = projectId.toString();
+        booking = bookingJobs;
+        companyId = companyIdget.toString();
+        loading = false;
+      });
+    }
   }
 
   @override

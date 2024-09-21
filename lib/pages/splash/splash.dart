@@ -37,10 +37,12 @@ class _SplashPageState extends State<SplashPage> {
     final bool? onBordingPage = prefs.getBool('onbordingpage');
     final bool? loginPage = prefs.getBool('loginpage');
     //await prefs.setBool('onbordingpage', false);
-    setState(() {
-      showOnBordingPage = onBordingPage.toString() == 'true' ? true : false;
-      showLoginPage = loginPage.toString() == 'true' ? true : false;
-    });
+    if (context.mounted) {
+      setState(() {
+        showOnBordingPage = onBordingPage.toString() == 'true' ? true : false;
+        showLoginPage = loginPage.toString() == 'true' ? true : false;
+      });
+    }
   }
 
   @override

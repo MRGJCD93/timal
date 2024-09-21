@@ -29,9 +29,11 @@ class _CompanyWorkersPageState extends State<CompanyWorkersPage> {
   }
 
   Future<void> loadInitMaterials() async {
-    setState(() {
-      loading = true;
-    });
+    if (context.mounted) {
+      setState(() {
+        loading = true;
+      });
+    }
     final company = await getCompanyData(
       context,
       widget.changeLang,
@@ -41,10 +43,12 @@ class _CompanyWorkersPageState extends State<CompanyWorkersPage> {
       widget.changeLang,
       company['id'].toString(),
     );
-    setState(() {
-      workers = responseWorkers;
-      loading = false;
-    });
+    if (context.mounted) {
+      setState(() {
+        workers = responseWorkers;
+        loading = false;
+      });
+    }
   }
 
   @override

@@ -30,17 +30,21 @@ class _ProfilePageState extends State<ProfilePage> {
   }
 
   Future<void> loadInit() async {
-    setState(() {
-      loading = true;
-    });
+    if (context.mounted) {
+      setState(() {
+        loading = true;
+      });
+    }
     String pic = await getProfilePic(context, widget.changeLang);
     // ignore: use_build_context_synchronously
     Map<String, dynamic> user = await getUserData(context, widget.changeLang);
-    setState(() {
-      profiePic = pic;
-      userData = user;
-      loading = false;
-    });
+    if (context.mounted) {
+      setState(() {
+        profiePic = pic;
+        userData = user;
+        loading = false;
+      });
+    }
   }
 
   @override
@@ -156,9 +160,11 @@ class _ProfilePageState extends State<ProfilePage> {
                                                 ? Container()
                                                 : GestureDetector(
                                                     onTap: () async {
-                                                      setState(() {
-                                                        loadingPic = true;
-                                                      });
+                                                      if (context.mounted) {
+                                                        setState(() {
+                                                          loadingPic = true;
+                                                        });
+                                                      }
                                                       await saveProfilePic(
                                                         context,
                                                         widget.changeLang,
@@ -172,9 +178,11 @@ class _ProfilePageState extends State<ProfilePage> {
                                                             ]),
                                                       );
                                                       loadInit();
-                                                      setState(() {
-                                                        loadingPic = false;
-                                                      });
+                                                      if (context.mounted) {
+                                                        setState(() {
+                                                          loadingPic = false;
+                                                        });
+                                                      }
                                                     },
                                                     child: Container(
                                                       padding:
@@ -499,9 +507,11 @@ class _ProfilePageState extends State<ProfilePage> {
                                                 ? Container()
                                                 : GestureDetector(
                                                     onTap: () async {
-                                                      setState(() {
-                                                        loadingPic = true;
-                                                      });
+                                                      if (context.mounted) {
+                                                        setState(() {
+                                                          loadingPic = true;
+                                                        });
+                                                      }
                                                       await saveProfilePic(
                                                         context,
                                                         widget.changeLang,
@@ -515,9 +525,11 @@ class _ProfilePageState extends State<ProfilePage> {
                                                             ]),
                                                       );
                                                       loadInit();
-                                                      setState(() {
-                                                        loadingPic = false;
-                                                      });
+                                                      if (context.mounted) {
+                                                        setState(() {
+                                                          loadingPic = false;
+                                                        });
+                                                      }
                                                     },
                                                     child: Container(
                                                       padding:
