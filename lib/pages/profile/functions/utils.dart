@@ -12,6 +12,7 @@ void goToCompany(
   BuildContext context,
   String title,
   Function(String) changeLang,
+  Function(int) mobileRouter,
 ) {
   if (context.mounted) {
     Navigator.push(
@@ -20,6 +21,7 @@ void goToCompany(
         builder: (context) => CompanyProfilePage(
           title: title,
           changeLang: changeLang,
+          mobileRouter: mobileRouter,
         ),
       ),
     );

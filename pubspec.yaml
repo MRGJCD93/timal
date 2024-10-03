@@ -61,6 +61,8 @@ dependencies:
   flutter_cache_manager: ^3.4.1
   animated_search_bar: ^2.7.2
   fetch_client: ^1.1.2
+  floating_action_bubble_custom: ^1.0.0+2
+  flutter_neat_and_clean_calendar: ^0.4.14
 
 
 dev_dependencies:

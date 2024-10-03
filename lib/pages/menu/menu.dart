@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:multi_language_json/multi_language_json.dart';
 import 'package:timal/pages/booking_job/booking_job.dart';
 import 'package:timal/pages/budget/budget.dart';
+import 'package:timal/pages/calendar/calendar.dart';
 import 'package:timal/pages/chat/chat.dart';
 import 'package:timal/pages/company_profile/company_profile.dart';
 import 'package:timal/pages/company_workers/company_workers.dart';
@@ -17,6 +18,8 @@ import 'package:timal/pages/permissions/permissions.dart';
 import 'package:timal/pages/profile/profile.dart';
 import 'package:timal/pages/project_options/project_options.dart';
 import 'package:timal/pages/projects/projects.dart';
+import 'package:timal/pages/services/services.dart';
+import 'package:timal/pages/worker_permissions/worket_permissions.dart';
 import 'package:timal/pages/workers/workers.dart';
 import 'package:water_drop_nav_bar/water_drop_nav_bar.dart';
 
@@ -206,6 +209,20 @@ class _MenuPageState extends State<MenuPage> {
                                 ),
                           userType == 'company'
                               ? SideMenuItem(
+                                  title: langdata.getValue(route: ['services']),
+                                  onTap: (index, _) {
+                                    sideMenu.changePage(index);
+                                  },
+                                  icon: const Icon(
+                                      Icons.design_services_outlined),
+                                )
+                              : SideMenuItem(
+                                  builder: (context, displayMode) {
+                                    return Container();
+                                  },
+                                ),
+                          userType == 'company'
+                              ? SideMenuItem(
                                   title:
                                       langdata.getValue(route: ['permissions']),
                                   onTap: (index, _) {
@@ -292,13 +309,18 @@ class _MenuPageState extends State<MenuPage> {
                             ),
                             ProfilePage(
                               changeLang: widget.changeLang,
+                              mobileRouter: mobileRouter,
                             ),
                             const SizedBox.shrink(),
                             CompanyProfilePage(
                               title: langdata.getValue(route: ['company']),
                               changeLang: widget.changeLang,
+                              mobileRouter: mobileRouter,
                             ),
                             MaterialsPage(
+                              changeLang: widget.changeLang,
+                            ),
+                            ServicesPage(
                               changeLang: widget.changeLang,
                             ),
                             PermissionsPage(
@@ -306,6 +328,7 @@ class _MenuPageState extends State<MenuPage> {
                             ),
                             CompanyWorkersPage(
                               changeLang: widget.changeLang,
+                              mobileRouter: mobileRouter,
                             ),
                             const SizedBox.shrink(),
                             ProjectOptionsPage(
@@ -329,6 +352,14 @@ class _MenuPageState extends State<MenuPage> {
                               mobileRouter: mobileRouter,
                             ),
                             ChatPage(
+                              changeLang: widget.changeLang,
+                              mobileRouter: mobileRouter,
+                            ),
+                            WorkerPermissionsPage(
+                              changeLang: widget.changeLang,
+                              mobileRouter: mobileRouter,
+                            ),
+                            CalendarPage(
                               changeLang: widget.changeLang,
                               mobileRouter: mobileRouter,
                             ),
@@ -370,6 +401,7 @@ class _MenuPageState extends State<MenuPage> {
               ),
               ProfilePage(
                 changeLang: widget.changeLang,
+                mobileRouter: mobileRouter,
               ),
             ],
           ),

@@ -789,7 +789,7 @@ class _ChatPageState extends State<ChatPage> {
                     onTap: () {
                       var screenWidth = MediaQuery.of(context).size.width;
                       if (screenWidth > 600 && kIsWeb) {
-                        widget.mobileRouter(10);
+                        widget.mobileRouter(11);
                       } else {
                         Navigator.pop(context);
                       }
@@ -807,7 +807,7 @@ class _ChatPageState extends State<ChatPage> {
                 onBackPress: () {
                   var screenWidth = MediaQuery.of(context).size.width;
                   if (screenWidth > 600 && kIsWeb) {
-                    widget.mobileRouter(10);
+                    widget.mobileRouter(11);
                   } else {
                     Navigator.pop(context);
                   }

@@ -41,6 +41,7 @@ class _ProjectOptionsPageState extends State<ProjectOptionsPage> {
   bool projectBool = true;
   bool workersBool = true;
   bool bookingJobBool = true;
+  bool calendar = true;
   bool budgetBool = true;
   bool paymentInformationBool = true;
   bool documentBool = true;
@@ -180,6 +181,7 @@ class _ProjectOptionsPageState extends State<ProjectOptionsPage> {
             paymentInformationBool = permission['payment'];
             documentBool = permission['documents'];
             chatBool = permission['chat'];
+            calendar = permission['calendar'];
             userType = user['type'];
             loading = false;
           });
@@ -713,6 +715,42 @@ class _ProjectOptionsPageState extends State<ProjectOptionsPage> {
                                 )
                               : Container(),
                           chatBool ? const Divider() : Container(),
+                          calendar
+                              ? ListTile(
+                                  leading: Container(
+                                    decoration: const BoxDecoration(
+                                      color: Color(0xFF163564),
+                                      shape: BoxShape
+                                          .circle, // Forma del contenedor
+                                    ),
+                                    padding: const EdgeInsets.all(
+                                      8.0,
+                                    ), // Espacio alrededor del icono
+                                    child: const Icon(
+                                      Icons.calendar_today,
+                                      color: Colors.white, // Color del icono
+                                      size: 24.0,
+                                    ),
+                                  ),
+                                  title: Text(
+                                    langdata.getValue(route: ['calendar']),
+                                    style: const TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                  trailing: const Icon(
+                                    Icons.chevron_right_sharp,
+                                  ),
+                                  onTap: () {
+                                    goToCalendar(
+                                      context,
+                                      widget.changeLang,
+                                      widget.mobileRouter,
+                                    );
+                                  },
+                                )
+                              : Container(),
+                          calendar ? const Divider() : Container(),
                         ],
                       ),
                     ),
@@ -1267,6 +1305,42 @@ class _ProjectOptionsPageState extends State<ProjectOptionsPage> {
                                 )
                               : Container(),
                           chatBool ? const Divider() : Container(),
+                          calendar
+                              ? ListTile(
+                                  leading: Container(
+                                    decoration: const BoxDecoration(
+                                      color: Color(0xFF163564),
+                                      shape: BoxShape
+                                          .circle, // Forma del contenedor
+                                    ),
+                                    padding: const EdgeInsets.all(
+                                      8.0,
+                                    ), // Espacio alrededor del icono
+                                    child: const Icon(
+                                      Icons.calendar_today,
+                                      color: Colors.white, // Color del icono
+                                      size: 24.0,
+                                    ),
+                                  ),
+                                  title: Text(
+                                    langdata.getValue(route: ['calendar']),
+                                    style: const TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                  trailing: const Icon(
+                                    Icons.chevron_right_sharp,
+                                  ),
+                                  onTap: () {
+                                    goToCalendar(
+                                      context,
+                                      widget.changeLang,
+                                      widget.mobileRouter,
+                                    );
+                                  },
+                                )
+                              : Container(),
+                          calendar ? const Divider() : Container(),
                         ],
                       ),
                     ),

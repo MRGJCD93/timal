@@ -26,6 +26,7 @@ class _PermissionsPageState extends State<PermissionsPage> {
   bool payment = true;
   bool documents = true;
   bool chat = true;
+  bool calendar = true;
   Map<String, String> companyData = {};
 
   @override
@@ -67,6 +68,7 @@ class _PermissionsPageState extends State<PermissionsPage> {
           payment = permission['payment'];
           documents = permission['documents'];
           chat = permission['chat'];
+          calendar = permission['calendar'];
           loading = false;
         });
       }
@@ -235,6 +237,26 @@ class _PermissionsPageState extends State<PermissionsPage> {
                             ),
                           ),
                           const Divider(),
+                          ListTile(
+                            leading: const Icon(
+                              Icons.calendar_today,
+                            ),
+                            title: Text(
+                              langdata.getValue(route: ['calendar']),
+                            ),
+                            trailing: Checkbox(
+                              value: calendar,
+                              activeColor: const Color(0xFF163564),
+                              onChanged: (bool? value) {
+                                if (context.mounted) {
+                                  setState(() {
+                                    calendar = value ?? false;
+                                  });
+                                }
+                              },
+                            ),
+                          ),
+                          const Divider(),
                         ],
                       ),
                     ),
@@ -264,6 +286,7 @@ class _PermissionsPageState extends State<PermissionsPage> {
                   payment,
                   documents,
                   chat,
+                  calendar,
                   langdata.getValue(route: ['saved']),
                   langdata.getValue(route: ['permissions_saved']),
                 );
@@ -464,6 +487,26 @@ class _PermissionsPageState extends State<PermissionsPage> {
                             ),
                           ),
                           const Divider(),
+                          ListTile(
+                            leading: const Icon(
+                              Icons.calendar_today,
+                            ),
+                            title: Text(
+                              langdata.getValue(route: ['calendar']),
+                            ),
+                            trailing: Checkbox(
+                              value: calendar,
+                              activeColor: const Color(0xFF163564),
+                              onChanged: (bool? value) {
+                                if (context.mounted) {
+                                  setState(() {
+                                    calendar = value ?? false;
+                                  });
+                                }
+                              },
+                            ),
+                          ),
+                          const Divider(),
                         ],
                       ),
                     ),
@@ -487,6 +530,7 @@ class _PermissionsPageState extends State<PermissionsPage> {
                 payment,
                 documents,
                 chat,
+                calendar,
                 langdata.getValue(route: ['saved']),
                 langdata.getValue(route: ['permissions_saved']),
               );

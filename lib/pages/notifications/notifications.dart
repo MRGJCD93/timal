@@ -26,20 +26,33 @@ class _NotificationsPageState extends State<NotificationsPage> {
   }
 
   Future<void> loadNotifications() async {
-    if (context.mounted) {
-      setState(() {
-        loading = true;
-      });
+    if (!mounted) {
+      return; // Verifica si el widget está montado antes de hacer cualquier operación
     }
-    final List<dynamic> response = await getNotifications(
-      context,
-      widget.changeLang,
-    );
-    if (context.mounted) {
+    setState(() {
+      loading = true;
+    });
+
+    try {
+      final List<dynamic> response = await getNotifications(
+        context,
+        widget.changeLang,
+      );
+
+      if (!mounted) {
+        return; // Verifica nuevamente si el widget sigue montado después de la llamada async
+      }
       setState(() {
         notification = response;
         loading = false;
       });
+    } catch (e) {
+      // Manejo de errores en caso de que ocurra alguna excepción
+      if (mounted) {
+        setState(() {
+          loading = false;
+        });
+      }
     }
   }
 

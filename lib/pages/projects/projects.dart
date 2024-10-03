@@ -52,41 +52,62 @@ class _ProjectsPageState extends State<ProjectsPage> {
   }
 
   Future<void> loadInitProject() async {
-    if (context.mounted) {
-      setState(() {
-        loading = true;
-      });
-    }
-    Map<String, dynamic> user = await getUserData(context, widget.changeLang);
-    if (user['type'] == 'company') {
-      Map<String, dynamic> company =
-          await getCompanyData(context, widget.changeLang);
-      dynamic projectData = await getProjectDataByCompany(
-        context,
-        widget.changeLang,
-        1,
-      );
-      if (context.mounted) {
+    if (!mounted) return; // Ensure the widget is still mounted before starting
+
+    setState(() {
+      loading = true;
+    });
+
+    try {
+      Map<String, dynamic> user = await getUserData(context, widget.changeLang);
+
+      if (!mounted) return; // Check if still mounted after async call
+
+      if (user['type'] == 'company') {
+        Map<String, dynamic> company =
+            await getCompanyData(context, widget.changeLang);
+
+        if (!mounted) return; // Check again after async call
+
+        dynamic projectData = await getProjectDataByCompany(
+          context,
+          widget.changeLang,
+          1,
+        );
+
+        if (!mounted) return; // Final check before updating the state
+
         setState(() {
           userType = user['type'];
           companyId = company['id'];
           projects = projectData;
           loading = false;
         });
-      }
-    } else {
-      Map<String, dynamic> company =
-          await getUserData(context, widget.changeLang);
-      dynamic projectData = await getProjectDataByWorker(
-        context,
-        widget.changeLang,
-        1,
-      );
-      if (context.mounted) {
+      } else {
+        Map<String, dynamic> company =
+            await getUserData(context, widget.changeLang);
+
+        if (!mounted) return;
+
+        dynamic projectData = await getProjectDataByWorker(
+          context,
+          widget.changeLang,
+          1,
+        );
+
+        if (!mounted) return;
+
         setState(() {
           userType = user['type'];
           companyId = company['company_id'];
           projects = projectData;
+          loading = false;
+        });
+      }
+    } catch (e) {
+      // Handle any potential error
+      if (mounted) {
+        setState(() {
           loading = false;
         });
       }
@@ -171,7 +192,7 @@ class _ProjectsPageState extends State<ProjectsPage> {
     await prefs.setString('companyId', companyId);
     var screenWidth = MediaQuery.of(context).size.width;
     if (screenWidth > 600 && kIsWeb) {
-      widget.mobileRouter(10);
+      widget.mobileRouter(11);
     } else {
       if (context.mounted) {
         Navigator.push(

@@ -8,9 +8,11 @@ import 'package:timal/pages/profile/functions/utils.dart';
 
 class ProfilePage extends StatefulWidget {
   final void Function(String) changeLang;
+  final void Function(int) mobileRouter;
   const ProfilePage({
     super.key,
     required this.changeLang,
+    required this.mobileRouter,
   });
 
   @override
@@ -752,6 +754,7 @@ class _ProfilePageState extends State<ProfilePage> {
                                           context,
                                           langdata.getValue(route: ['company']),
                                           widget.changeLang,
+                                          widget.mobileRouter,
                                         );
                                       },
                                     )

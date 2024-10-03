@@ -5,6 +5,7 @@ import 'package:timal/pages/company_profile/functions/alerts.dart';
 import 'package:timal/pages/company_workers/company_workers.dart';
 import 'package:timal/pages/materials/materials.dart';
 import 'package:timal/pages/permissions/permissions.dart';
+import 'package:timal/pages/services/services.dart';
 
 String capitalizeFirstLetter(String text) {
   if (text.isEmpty) {
@@ -22,6 +23,7 @@ void copyFunction(
   if (text.isNotEmpty) {
     FlutterClipboard.copy(text).then(
       (value) => {
+        // ignore: use_build_context_synchronously
         successAlert(context, title, subtitle),
       },
     );
@@ -37,6 +39,22 @@ void goToMaterials(
       context,
       MaterialPageRoute(
         builder: (context) => MaterialsPage(
+          changeLang: changeLang,
+        ),
+      ),
+    );
+  }
+}
+
+void goToServices(
+  BuildContext context,
+  void Function(String) changeLang,
+) {
+  if (context.mounted) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => ServicesPage(
           changeLang: changeLang,
         ),
       ),
@@ -63,6 +81,7 @@ void goToPermissions(
 void goToWorkersCompany(
   BuildContext context,
   void Function(String) changeLang,
+  void Function(int) mobileRouter,
 ) {
   if (context.mounted) {
     Navigator.push(
@@ -70,6 +89,7 @@ void goToWorkersCompany(
       MaterialPageRoute(
         builder: (context) => CompanyWorkersPage(
           changeLang: changeLang,
+          mobileRouter: mobileRouter,
         ),
       ),
     );

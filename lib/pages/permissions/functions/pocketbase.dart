@@ -43,6 +43,7 @@ Future<void> savePermission(
   bool payment,
   bool documents,
   bool chat,
+  bool calendar,
   String title,
   String subtitle,
 ) async {
@@ -78,7 +79,8 @@ Future<void> savePermission(
         "budget": budget,
         "payment": payment,
         "documents": documents,
-        "chat": chat
+        "chat": chat,
+        "calendar": calendar,
       });
     } else {
       dynamic datares = resultList.items[0].toJson();
@@ -90,7 +92,8 @@ Future<void> savePermission(
         "budget": budget,
         "payment": payment,
         "documents": documents,
-        "chat": chat
+        "chat": chat,
+        "calendar": calendar,
       });
     }
     QuickAlert.show(

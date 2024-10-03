@@ -5,12 +5,13 @@ import 'package:timal/pages/budget/budget.dart';
 import 'package:timal/pages/chat/chat.dart';
 import 'package:timal/pages/documents/documents.dart';
 import 'package:timal/pages/workers/workers.dart';
+import 'package:timal/pages/calendar/calendar.dart';
 
 Future<void> goToWorkeres(
     BuildContext context, changeLang, mobileRouter) async {
   var screenWidth = MediaQuery.of(context).size.width;
   if (screenWidth > 600 && kIsWeb) {
-    mobileRouter(11);
+    mobileRouter(12);
   } else {
     if (context.mounted) {
       Navigator.push(
@@ -30,7 +31,7 @@ Future<void> goToBookingJob(
     BuildContext context, changeLang, mobileRouter) async {
   var screenWidth = MediaQuery.of(context).size.width;
   if (screenWidth > 600 && kIsWeb) {
-    mobileRouter(12);
+    mobileRouter(13);
   } else {
     if (context.mounted) {
       Navigator.push(
@@ -49,7 +50,7 @@ Future<void> goToBookingJob(
 Future<void> goToBudget(BuildContext context, changeLang, mobileRouter) async {
   var screenWidth = MediaQuery.of(context).size.width;
   if (screenWidth > 600 && kIsWeb) {
-    mobileRouter(13);
+    mobileRouter(14);
   } else {
     if (context.mounted) {
       Navigator.push(
@@ -69,7 +70,7 @@ Future<void> goToDocuments(
     BuildContext context, changeLang, mobileRouter) async {
   var screenWidth = MediaQuery.of(context).size.width;
   if (screenWidth > 600 && kIsWeb) {
-    mobileRouter(14);
+    mobileRouter(15);
   } else {
     if (context.mounted) {
       Navigator.push(
@@ -88,13 +89,33 @@ Future<void> goToDocuments(
 Future<void> goToChat(BuildContext context, changeLang, mobileRouter) async {
   var screenWidth = MediaQuery.of(context).size.width;
   if (screenWidth > 600 && kIsWeb) {
-    mobileRouter(15);
+    mobileRouter(16);
   } else {
     if (context.mounted) {
       Navigator.push(
         context,
         MaterialPageRoute(
           builder: (context) => ChatPage(
+            changeLang: changeLang,
+            mobileRouter: mobileRouter,
+          ),
+        ),
+      );
+    }
+  }
+}
+
+Future<void> goToCalendar(
+    BuildContext context, changeLang, mobileRouter) async {
+  var screenWidth = MediaQuery.of(context).size.width;
+  if (screenWidth > 600 && kIsWeb) {
+    mobileRouter(18);
+  } else {
+    if (context.mounted) {
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (context) => CalendarPage(
             changeLang: changeLang,
             mobileRouter: mobileRouter,
           ),

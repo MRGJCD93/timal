@@ -121,45 +121,49 @@ Future<Map<String, String>> getCompanyData(
     'id': '',
   };
   try {
-    final SharedPreferences prefs = await SharedPreferences.getInstance();
-    final String? model = prefs.getString('model');
-    final String? token = prefs.getString('token');
+    if (context.mounted) {
+      final SharedPreferences prefs = await SharedPreferences.getInstance();
+      final String? model = prefs.getString('model');
+      final String? token = prefs.getString('token');
 
-    pb.authStore.save(
-      token.toString(),
-      model.toString(),
-    );
+      pb.authStore.save(
+        token.toString(),
+        model.toString(),
+      );
 
-    if (!pb.authStore.isValid) {
-      if (!context.mounted) {
+      if (!pb.authStore.isValid) {
+        if (!context.mounted) {
+          return companyArray;
+        }
+        closeSession(
+          context,
+          changeLang,
+        );
         return companyArray;
       }
-      closeSession(
-        context,
-        changeLang,
-      );
+
+      final resultList = await pb.collection('company').getList(
+            page: 1,
+            perPage: 1,
+            filter: 'user = "$model"',
+          );
+
+      if (resultList.totalItems > 0) {
+        dynamic companyData = resultList.items[0].toJson();
+        companyArray['name'] = capitalizeFirstLetter(companyData['name']);
+        companyArray['email'] = companyData['email'];
+        companyArray['phone'] = companyData['phone'];
+        companyArray['id'] = companyData['id'];
+        if (companyData['img'].length > 0) {
+          companyArray['img'] =
+              'https://api.timaljob.com/api/files/${companyData['collectionId']}/${companyData['id']}/${companyData['img']}';
+        }
+      }
+
+      return companyArray;
+    } else {
       return companyArray;
     }
-
-    final resultList = await pb.collection('company').getList(
-          page: 1,
-          perPage: 1,
-          filter: 'user = "$model"',
-        );
-
-    if (resultList.totalItems > 0) {
-      dynamic companyData = resultList.items[0].toJson();
-      companyArray['name'] = capitalizeFirstLetter(companyData['name']);
-      companyArray['email'] = companyData['email'];
-      companyArray['phone'] = companyData['phone'];
-      companyArray['id'] = companyData['id'];
-      if (companyData['img'].length > 0) {
-        companyArray['img'] =
-            'https://api.timaljob.com/api/files/${companyData['collectionId']}/${companyData['id']}/${companyData['img']}';
-      }
-    }
-
-    return companyArray;
   } catch (e) {
     QuickAlert.show(
       // ignore: use_build_context_synchronously

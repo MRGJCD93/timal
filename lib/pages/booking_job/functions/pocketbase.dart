@@ -59,10 +59,11 @@ Future<List<dynamic>> getWorkersAvailable(
     }
 
     final resultList = await pb.collection('workers').getList(
-        page: 1,
-        perPage: 500,
-        filter: 'project = "$projectId" && selected = true',
-        expand: 'user');
+          page: 1,
+          perPage: 500,
+          filter: 'project = "$projectId" && selected = true && user != ""',
+          expand: 'user',
+        );
 
     if (resultList.items.isNotEmpty) {
       response = resultList.items;
@@ -200,7 +201,7 @@ Future<List<dynamic>> getBookingJob(
       final resultList = await pb.collection('booking_job_img').getList(
             page: 1,
             perPage: 500,
-            filter: 'project = "$projectId"',
+            filter: 'project = "$projectId" && user != ""',
             sort: '-created',
             expand: 'user',
           );

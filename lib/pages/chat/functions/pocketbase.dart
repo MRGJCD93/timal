@@ -467,7 +467,7 @@ Future<List<dynamic>> getLastChats(
     final resultList = await pb.collection('chats').getList(
           page: 1,
           perPage: 50,
-          filter: 'project = "$projectId"',
+          filter: 'project = "$projectId" && sentBy != ""',
           sort: '-created',
         );
 
@@ -525,7 +525,7 @@ Future<dynamic> getMoreChats(
     final resultList = await pb.collection('chats').getList(
           page: pageGlobal,
           perPage: 50,
-          filter: 'project = "$projectId"',
+          filter: 'project = "$projectId" && sentBy != ""',
           sort: '-created',
         );
 

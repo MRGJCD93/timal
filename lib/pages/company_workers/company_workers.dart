@@ -4,14 +4,18 @@ import 'package:fast_cached_network_image/fast_cached_network_image.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:multi_language_json/multi_language_json.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timal/pages/company_profile/functions/pocketbase.dart';
 import 'package:timal/pages/company_workers/functions/pocketbase.dart';
+import 'package:timal/pages/worker_permissions/worket_permissions.dart';
 
 class CompanyWorkersPage extends StatefulWidget {
   final void Function(String) changeLang;
+  final void Function(int) mobileRouter;
   const CompanyWorkersPage({
     super.key,
     required this.changeLang,
+    required this.mobileRouter,
   });
 
   @override
@@ -48,6 +52,31 @@ class _CompanyWorkersPageState extends State<CompanyWorkersPage> {
         workers = responseWorkers;
         loading = false;
       });
+    }
+  }
+
+  Future<void> gotoWorkerPermission(
+    String name,
+    String userId,
+  ) async {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    await prefs.setString('workerpermissionname', name);
+    await prefs.setString('workerpermissionuserid', userId);
+    var screenWidth = MediaQuery.of(context).size.width;
+    if (screenWidth > 600 && kIsWeb) {
+      widget.mobileRouter(17);
+    } else {
+      if (context.mounted) {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => WorkerPermissionsPage(
+              changeLang: widget.changeLang,
+              mobileRouter: widget.mobileRouter,
+            ),
+          ),
+        );
+      }
     }
   }
 
@@ -109,72 +138,115 @@ class _CompanyWorkersPageState extends State<CompanyWorkersPage> {
                                   ),
                                   child: Row(
                                     children: [
-                                      ClipOval(
-                                        child: item['pic'].toString() == 'none'
-                                            ? Image.asset(
-                                                'assets/images/profile_pic.png',
-                                                height: 60,
-                                                width: 60,
-                                              )
-                                            : FastCachedImage(
-                                                url: item['pic'].toString(),
-                                                height: 60,
-                                                width: 60,
-                                                fit: BoxFit.cover,
-                                                fadeInDuration:
-                                                    const Duration(seconds: 1),
-                                                errorBuilder: (context,
-                                                    exception, stacktrace) {
-                                                  return Image.asset(
-                                                    'assets/images/profile_pic.png',
-                                                    height: 60,
-                                                    width: 60,
-                                                  );
-                                                },
-                                                loadingBuilder:
-                                                    (context, progress) {
-                                                  return Center(
-                                                    child: SizedBox(
-                                                      width: 40,
-                                                      height: 40,
-                                                      child:
-                                                          CircularProgressIndicator(
-                                                        color: const Color(
-                                                            0xFF64b5f6),
-                                                        value: progress
-                                                            .progressPercentage
-                                                            .value,
+                                      InkWell(
+                                        onTap: () {
+                                          gotoWorkerPermission(
+                                            item['name'],
+                                            item['id'],
+                                          );
+                                        },
+                                        child: ClipOval(
+                                          child: item['pic'].toString() ==
+                                                  'none'
+                                              ? Image.asset(
+                                                  'assets/images/profile_pic.png',
+                                                  height: 60,
+                                                  width: 60,
+                                                )
+                                              : FastCachedImage(
+                                                  url: item['pic'].toString(),
+                                                  height: 60,
+                                                  width: 60,
+                                                  fit: BoxFit.cover,
+                                                  fadeInDuration:
+                                                      const Duration(
+                                                          seconds: 1),
+                                                  errorBuilder: (context,
+                                                      exception, stacktrace) {
+                                                    return Image.asset(
+                                                      'assets/images/profile_pic.png',
+                                                      height: 60,
+                                                      width: 60,
+                                                    );
+                                                  },
+                                                  loadingBuilder:
+                                                      (context, progress) {
+                                                    return Center(
+                                                      child: SizedBox(
+                                                        width: 40,
+                                                        height: 40,
+                                                        child:
+                                                            CircularProgressIndicator(
+                                                          color: const Color(
+                                                              0xFF64b5f6),
+                                                          value: progress
+                                                              .progressPercentage
+                                                              .value,
+                                                        ),
                                                       ),
-                                                    ),
-                                                  );
-                                                },
-                                              ),
+                                                    );
+                                                  },
+                                                ),
+                                        ),
                                       ),
                                       const SizedBox(
                                         width: 12,
                                       ),
-                                      Container(
-                                        margin: const EdgeInsets.symmetric(
-                                          horizontal: 10,
+                                      Expanded(
+                                        child: InkWell(
+                                          onTap: () {
+                                            gotoWorkerPermission(
+                                              item['name'],
+                                              item['id'],
+                                            );
+                                          },
+                                          child: Container(
+                                            margin: const EdgeInsets.symmetric(
+                                              horizontal: 10,
+                                            ),
+                                            child: Column(
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.start,
+                                              children: [
+                                                Text(
+                                                  item['name'].toString(),
+                                                  style: const TextStyle(
+                                                    fontWeight: FontWeight.w600,
+                                                    fontSize: 16,
+                                                  ),
+                                                ),
+                                                Text(
+                                                  item['phone'].toString(),
+                                                  style: const TextStyle(
+                                                    color: Colors.grey,
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
+                                          ),
                                         ),
-                                        child: Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          children: [
-                                            Text(
-                                              item['name'].toString(),
-                                              style: const TextStyle(
-                                                fontWeight: FontWeight.w600,
-                                                fontSize: 16,
-                                              ),
-                                            ),
-                                            Text(
-                                              item['phone'].toString(),
-                                              style: const TextStyle(
-                                                color: Colors.grey,
-                                              ),
-                                            ),
-                                          ],
+                                      ),
+                                      InkWell(
+                                        onTap: () {
+                                          deleteUser(
+                                            context,
+                                            widget.changeLang,
+                                            loadInitMaterials,
+                                            langdata.getValue(
+                                                route: ['are_you_sure']),
+                                            langdata
+                                                .getValue(route: ['delete']),
+                                            langdata.getValue(
+                                                route: ['user_deleted']),
+                                            langdata.getValue(route: ['yes']),
+                                            langdata.getValue(route: ['no']),
+                                            item['id'],
+                                          );
+                                        },
+                                        child: const Icon(
+                                          Icons.delete,
+                                          color: Colors.red,
+                                          size: 30,
                                         ),
                                       ),
                                     ],
@@ -267,72 +339,115 @@ class _CompanyWorkersPageState extends State<CompanyWorkersPage> {
                                   ),
                                   child: Row(
                                     children: [
-                                      ClipOval(
-                                        child: item['pic'].toString() == 'none'
-                                            ? Image.asset(
-                                                'assets/images/profile_pic.png',
-                                                height: 60,
-                                                width: 60,
-                                              )
-                                            : FastCachedImage(
-                                                url: item['pic'].toString(),
-                                                height: 60,
-                                                width: 60,
-                                                fit: BoxFit.cover,
-                                                fadeInDuration:
-                                                    const Duration(seconds: 1),
-                                                errorBuilder: (context,
-                                                    exception, stacktrace) {
-                                                  return Image.asset(
-                                                    'assets/images/profile_pic.png',
-                                                    height: 60,
-                                                    width: 60,
-                                                  );
-                                                },
-                                                loadingBuilder:
-                                                    (context, progress) {
-                                                  return Center(
-                                                    child: SizedBox(
-                                                      width: 40,
-                                                      height: 40,
-                                                      child:
-                                                          CircularProgressIndicator(
-                                                        color: const Color(
-                                                            0xFF64b5f6),
-                                                        value: progress
-                                                            .progressPercentage
-                                                            .value,
+                                      InkWell(
+                                        onTap: () {
+                                          gotoWorkerPermission(
+                                            item['name'],
+                                            item['id'],
+                                          );
+                                        },
+                                        child: ClipOval(
+                                          child: item['pic'].toString() ==
+                                                  'none'
+                                              ? Image.asset(
+                                                  'assets/images/profile_pic.png',
+                                                  height: 60,
+                                                  width: 60,
+                                                )
+                                              : FastCachedImage(
+                                                  url: item['pic'].toString(),
+                                                  height: 60,
+                                                  width: 60,
+                                                  fit: BoxFit.cover,
+                                                  fadeInDuration:
+                                                      const Duration(
+                                                          seconds: 1),
+                                                  errorBuilder: (context,
+                                                      exception, stacktrace) {
+                                                    return Image.asset(
+                                                      'assets/images/profile_pic.png',
+                                                      height: 60,
+                                                      width: 60,
+                                                    );
+                                                  },
+                                                  loadingBuilder:
+                                                      (context, progress) {
+                                                    return Center(
+                                                      child: SizedBox(
+                                                        width: 40,
+                                                        height: 40,
+                                                        child:
+                                                            CircularProgressIndicator(
+                                                          color: const Color(
+                                                              0xFF64b5f6),
+                                                          value: progress
+                                                              .progressPercentage
+                                                              .value,
+                                                        ),
                                                       ),
-                                                    ),
-                                                  );
-                                                },
-                                              ),
+                                                    );
+                                                  },
+                                                ),
+                                        ),
                                       ),
                                       const SizedBox(
                                         width: 12,
                                       ),
-                                      Container(
-                                        margin: const EdgeInsets.symmetric(
-                                          horizontal: 10,
+                                      Expanded(
+                                        child: InkWell(
+                                          onTap: () {
+                                            gotoWorkerPermission(
+                                              item['name'],
+                                              item['id'],
+                                            );
+                                          },
+                                          child: Container(
+                                            margin: const EdgeInsets.symmetric(
+                                              horizontal: 10,
+                                            ),
+                                            child: Column(
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.start,
+                                              children: [
+                                                Text(
+                                                  item['name'].toString(),
+                                                  style: const TextStyle(
+                                                    fontWeight: FontWeight.w600,
+                                                    fontSize: 16,
+                                                  ),
+                                                ),
+                                                Text(
+                                                  item['phone'].toString(),
+                                                  style: const TextStyle(
+                                                    color: Colors.grey,
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
+                                          ),
                                         ),
-                                        child: Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          children: [
-                                            Text(
-                                              item['name'].toString(),
-                                              style: const TextStyle(
-                                                fontWeight: FontWeight.w600,
-                                                fontSize: 16,
-                                              ),
-                                            ),
-                                            Text(
-                                              item['phone'].toString(),
-                                              style: const TextStyle(
-                                                color: Colors.grey,
-                                              ),
-                                            ),
-                                          ],
+                                      ),
+                                      InkWell(
+                                        onTap: () {
+                                          deleteUser(
+                                            context,
+                                            widget.changeLang,
+                                            loadInitMaterials,
+                                            langdata.getValue(
+                                                route: ['are_you_sure']),
+                                            langdata
+                                                .getValue(route: ['delete']),
+                                            langdata.getValue(
+                                                route: ['user_deleted']),
+                                            langdata.getValue(route: ['yes']),
+                                            langdata.getValue(route: ['no']),
+                                            item['id'],
+                                          );
+                                        },
+                                        child: const Icon(
+                                          Icons.delete,
+                                          color: Colors.red,
+                                          size: 30,
                                         ),
                                       ),
                                     ],

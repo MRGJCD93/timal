@@ -72,6 +72,7 @@ Future<void> saveNewMaterial(
         "description": description,
         "price": price,
         "company": companyId,
+        "type": "material",
       },
     );
 
@@ -136,7 +137,7 @@ Future<dynamic> getMaterials(
     final resultList = await pb.collection('materials').getList(
           page: 1,
           perPage: 500,
-          filter: 'company = "$companyId"',
+          filter: 'company = "$companyId" && type = "material"',
         );
 
     if (resultList.items.isNotEmpty) {

@@ -1,5 +1,6 @@
 // ignore_for_file: use_build_context_synchronously
 
+import 'package:floating_action_bubble_custom/floating_action_bubble_custom.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:multi_language_json/multi_language_json.dart';
@@ -22,7 +23,8 @@ class BudgetPage extends StatefulWidget {
   State<BudgetPage> createState() => _BudgetPageState();
 }
 
-class _BudgetPageState extends State<BudgetPage> {
+class _BudgetPageState extends State<BudgetPage>
+    with SingleTickerProviderStateMixin {
   bool loading = true;
   List<dynamic> budget = [];
   String project = '';
@@ -30,12 +32,31 @@ class _BudgetPageState extends State<BudgetPage> {
   String companyId = '';
   List<String> materials = [''];
   List<String> materialsId = [''];
+  List<String> services = [''];
+  List<String> servicesId = [''];
   dynamic total = 0;
+  late Animation<double> _animation;
+  late AnimationController _animationController;
 
   @override
   void initState() {
     super.initState();
     loadBudget();
+    _animationController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 260),
+    );
+    final curvedAnimation = CurvedAnimation(
+      curve: Curves.easeInOut,
+      parent: _animationController,
+    );
+    _animation = Tween<double>(begin: 0, end: 1).animate(curvedAnimation);
+  }
+
+  @override
+  void dispose() {
+    _animationController.dispose(); // Always dispose the controller
+    super.dispose();
   }
 
   Future<void> loadBudget() async {
@@ -52,9 +73,15 @@ class _BudgetPageState extends State<BudgetPage> {
     materialsId = [''];
     for (var i = 0; i < materialsAvalible.length; i++) {
       final dynamic item = materialsAvalible[i].toJson();
-      materialsId.add(item['id']);
-      materials
-          .add("${item['ref_code']} - ${capitalizeFirstLetter(item['name'])}");
+      if (item['type'] == 'material') {
+        materialsId.add(item['id']);
+        materials.add(
+            "${item['ref_code']} - ${capitalizeFirstLetter(item['name'])}");
+      } else if (item['type'] == 'service') {
+        servicesId.add(item['id']);
+        services.add(
+            "${item['ref_code']} - ${capitalizeFirstLetter(item['name'])}");
+      }
     }
     final List<dynamic> resBudget = await getBudget(
       context,
@@ -102,7 +129,7 @@ class _BudgetPageState extends State<BudgetPage> {
                 ),
               ),
               onTap: () {
-                widget.mobileRouter(10);
+                widget.mobileRouter(11);
               },
               child: const Icon(
                 Icons.arrow_back_ios_new,
@@ -251,30 +278,79 @@ class _BudgetPageState extends State<BudgetPage> {
           ),
           floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
           floatingActionButton: userType == 'company'
-              ? FloatingActionButton(
-                  onPressed: () {
-                    addNewBudget(
-                      context,
-                      widget.changeLang,
-                      loadBudget,
-                      widget.mobileRouter,
-                      'Saved',
-                      'Material added',
-                      'Add material',
-                      project,
-                      'Save',
-                      'Add new material',
-                      'Select a material',
-                      'Quantity',
-                      selectedOption: materials,
-                      selectedOptionId: materialsId,
-                    );
-                  },
+              ? FloatingActionBubble(
+                  // animation controller
+                  animation: _animation,
+                  // On pressed change animation state
+                  onPressed: () => _animationController.isCompleted
+                      ? _animationController.reverse()
+                      : _animationController.forward(),
+                  // Floating Action button Icon color
+                  iconColor: Colors.white,
+                  // Flaoting Action button Icon
+                  iconData: Icons.add,
                   backgroundColor: const Color(0xFF163564),
-                  child: const Icon(
-                    Icons.add,
-                    color: Colors.white,
-                  ),
+                  // Menu items
+                  items: <Widget>[
+                    // Floating action menu item
+                    BubbleMenu(
+                      title: 'Material',
+                      iconColor: Colors.white,
+                      bubbleColor: const Color(0xFF163564),
+                      icon: Icons.backup_table_outlined,
+                      onPressed: () {
+                        addNewBudgetMaterial(
+                          context,
+                          widget.changeLang,
+                          loadBudget,
+                          widget.mobileRouter,
+                          langdata.getValue(route: ['saved']),
+                          langdata.getValue(route: ['material_added']),
+                          langdata.getValue(route: ['add_material']),
+                          project,
+                          langdata.getValue(route: ['save']),
+                          langdata.getValue(route: ['add_new_material']),
+                          langdata.getValue(route: ['select_a_material']),
+                          langdata.getValue(route: ['quantity']),
+                          selectedOption: materials,
+                          selectedOptionId: materialsId,
+                        );
+                        _animationController.reverse();
+                      },
+                      style: const TextStyle(
+                        color: Colors.white,
+                      ),
+                    ),
+                    // Floating action menu item
+                    BubbleMenu(
+                      title: 'Service',
+                      iconColor: Colors.white,
+                      bubbleColor: const Color(0xFF163564),
+                      icon: Icons.design_services_outlined,
+                      onPressed: () {
+                        addNewBudgetService(
+                          context,
+                          widget.changeLang,
+                          loadBudget,
+                          widget.mobileRouter,
+                          langdata.getValue(route: ['saved']),
+                          langdata.getValue(route: ['service_added']),
+                          langdata.getValue(route: ['add_service']),
+                          project,
+                          langdata.getValue(route: ['save']),
+                          langdata.getValue(route: ['add_new_service']),
+                          langdata.getValue(route: ['select_a_service']),
+                          langdata.getValue(route: ['quantity']),
+                          selectedOption: services,
+                          selectedOptionId: servicesId,
+                        );
+                        _animationController.reverse();
+                      },
+                      style: const TextStyle(
+                        color: Colors.white,
+                      ),
+                    ),
+                  ],
                 )
               : Container(),
         ),
@@ -449,30 +525,79 @@ class _BudgetPageState extends State<BudgetPage> {
           ),
           floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
           floatingActionButton: userType == 'company'
-              ? FloatingActionButton(
-                  onPressed: () {
-                    addNewBudget(
-                      context,
-                      widget.changeLang,
-                      loadBudget,
-                      widget.mobileRouter,
-                      'Saved',
-                      'Material added',
-                      'Add material',
-                      project,
-                      'Save',
-                      'Add new material',
-                      'Select a material',
-                      'Quantity',
-                      selectedOption: materials,
-                      selectedOptionId: materialsId,
-                    );
-                  },
+              ? FloatingActionBubble(
+                  // animation controller
+                  animation: _animation,
+                  // On pressed change animation state
+                  onPressed: () => _animationController.isCompleted
+                      ? _animationController.reverse()
+                      : _animationController.forward(),
+                  // Floating Action button Icon color
+                  iconColor: Colors.white,
+                  // Flaoting Action button Icon
+                  iconData: Icons.add,
                   backgroundColor: const Color(0xFF163564),
-                  child: const Icon(
-                    Icons.add,
-                    color: Colors.white,
-                  ),
+                  // Menu items
+                  items: <Widget>[
+                    // Floating action menu item
+                    BubbleMenu(
+                      title: 'Material',
+                      iconColor: Colors.white,
+                      bubbleColor: const Color(0xFF163564),
+                      icon: Icons.backup_table_outlined,
+                      onPressed: () {
+                        addNewBudgetMaterial(
+                          context,
+                          widget.changeLang,
+                          loadBudget,
+                          widget.mobileRouter,
+                          langdata.getValue(route: ['saved']),
+                          langdata.getValue(route: ['material_added']),
+                          langdata.getValue(route: ['add_material']),
+                          project,
+                          langdata.getValue(route: ['save']),
+                          langdata.getValue(route: ['add_new_material']),
+                          langdata.getValue(route: ['select_a_material']),
+                          langdata.getValue(route: ['quantity']),
+                          selectedOption: materials,
+                          selectedOptionId: materialsId,
+                        );
+                        _animationController.reverse();
+                      },
+                      style: const TextStyle(
+                        color: Colors.white,
+                      ),
+                    ),
+                    // Floating action menu item
+                    BubbleMenu(
+                      title: 'Service',
+                      iconColor: Colors.white,
+                      bubbleColor: const Color(0xFF163564),
+                      icon: Icons.design_services_outlined,
+                      onPressed: () {
+                        addNewBudgetService(
+                          context,
+                          widget.changeLang,
+                          loadBudget,
+                          widget.mobileRouter,
+                          langdata.getValue(route: ['saved']),
+                          langdata.getValue(route: ['service_added']),
+                          langdata.getValue(route: ['add_service']),
+                          project,
+                          langdata.getValue(route: ['save']),
+                          langdata.getValue(route: ['add_new_service']),
+                          langdata.getValue(route: ['select_a_service']),
+                          langdata.getValue(route: ['quantity']),
+                          selectedOption: services,
+                          selectedOptionId: servicesId,
+                        );
+                        _animationController.reverse();
+                      },
+                      style: const TextStyle(
+                        color: Colors.white,
+                      ),
+                    ),
+                  ],
                 )
               : Container(),
         ),

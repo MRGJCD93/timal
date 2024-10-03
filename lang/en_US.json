@@ -81,7 +81,8 @@
     "notifications": "Notifications",
     "projects": "Projects",
     "home": "Home",
-    "workers": "Workers"
+    "workers": "Workers",
+    "services": "Services"
   },
   "company_profile": {
     "code": "Company code",
@@ -102,10 +103,17 @@
     "country_company": "Country company",
     "address_company_updated": "Address company updated",
     "edit_company_address": "Edit company address",
-    "workers": "Workers"
+    "workers": "Workers",
+    "are_you_sure": "Are you sure?",
+    "delete": "Delete",
+    "user_deleted": "User deleted",
+    "yes": "Yes",
+    "no": "No",
+    "services" : "Services"
   },
   "materials": {
     "title": "Materials",
+    "title2": "Services",
     "brand": "Brand",
     "description": "Description",
     "reference_code": "Reference code",
@@ -125,7 +133,15 @@
     "deleted": "Deleted",
     "material_deleted": "Material deleted",
     "yes": "Yes",
-    "no": "No"
+    "no": "No",
+    "service_name": "Service name",
+    "service_description": "Service description",
+    "service_price": "Service price",
+    "new_service_saved": "New service saved",
+    "new_service": "New service",
+    "service_deleted": "Service deleted",
+    "service_updated": "Service updated",
+    "update_service": "Update service"
   },
   "permissions": {
     "title": "Permissions",
@@ -159,7 +175,8 @@
     "account_owner": "Account owner",
     "account_number": "Account number",
     "account_amount": "Account amount",
-    "payment_information_saved": "Payment information saved"
+    "payment_information_saved": "Payment information saved",
+    "calendar": "Calendar"
   },
   "projects": {
     "active": "Active",
@@ -218,7 +235,18 @@
     "material_removed": "Material removed",
     "yes": "Yes",
     "no": "No",
-    "total": "Total"
+    "total": "Total",
+    "saved": "Saved",
+    "material_added": "Material added",
+    "add_material": "Add material",
+    "save": "Save",
+    "add_new_material": "Add new material",
+    "select_a_material": "Select a material",
+    "quantity": "Quantity",
+    "service_added": "Service added",
+    "add_service": "Add service",
+    "add_new_service": "Add new service",
+    "select_a_service": "Select a service"
   },
   "documents": {
     "title": "Documents",
@@ -235,5 +263,20 @@
     "new_folder": "New folder",
     "new_file": "New file",
     "select_a_file": "Select a file"
+  },
+  "calendar": {
+    "title": "Calendar",
+    "locale": "en_US",
+    "today": "Today",
+    "all_day": "All day",
+    "end": "End",
+    "dateformat": "EEEE, MMMM dd, yyyy",
+    "sunday": "Sun",
+    "monday": "Mon",
+    "tuesday": "Tue",
+    "wednesday": "Wed",
+    "thurday": "Thu",
+    "friday": "Fri",
+    "saturday": "Sat"
   }
 }

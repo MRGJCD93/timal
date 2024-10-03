@@ -281,18 +281,28 @@ Future<Map<String, dynamic>> getPermission(
       );
       return response;
     }
-
-    final resultList = await pb.collection('permissions').getList(
+    final resultListFirst = await pb.collection('worker_permissions').getList(
           page: 1,
           perPage: 1,
-          filter: 'company = "$companyId"',
+          filter: 'company = "$companyId" && user = "$model"',
         );
 
-    if (resultList.items.isNotEmpty) {
-      response = resultList.items[0].toJson();
+    if (resultListFirst.items.isNotEmpty) {
+      response = resultListFirst.items[0].toJson();
       return response;
     } else {
-      return response;
+      final resultList = await pb.collection('permissions').getList(
+            page: 1,
+            perPage: 1,
+            filter: 'company = "$companyId"',
+          );
+
+      if (resultList.items.isNotEmpty) {
+        response = resultList.items[0].toJson();
+        return response;
+      } else {
+        return response;
+      }
     }
   } catch (e) {
     QuickAlert.show(

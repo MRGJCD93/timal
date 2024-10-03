@@ -110,3 +110,79 @@ Future<List<dynamic>> getCompanyWorkers(
     return response;
   }
 }
+
+Future<void> deleteUser(
+  BuildContext context,
+  void Function(String) changeLang,
+  Future<void> Function() initload,
+  String question,
+  String title,
+  String subtitle,
+  String yes,
+  String no,
+  String userId,
+) async {
+  final SharedPreferences prefs = await SharedPreferences.getInstance();
+  final String? model = prefs.getString('model');
+  final String? token = prefs.getString('token');
+
+  pb.authStore.save(
+    token.toString(),
+    model.toString(),
+  );
+
+  if (!pb.authStore.isValid) {
+    if (context.mounted) {
+      closeSession(
+        context,
+        changeLang,
+      );
+    }
+  }
+  try {
+    QuickAlert.show(
+      // ignore: use_build_context_synchronously
+      context: context,
+      width: kIsWeb ? 500 : double.infinity,
+      type: QuickAlertType.confirm,
+      title: question,
+      confirmBtnText: yes,
+      cancelBtnText: no,
+      confirmBtnColor: Colors.red,
+      onConfirmBtnTap: () async {
+        await pb.collection('users').delete(userId);
+        await initload();
+        // ignore: use_build_context_synchronously
+        Navigator.pop(context);
+        QuickAlert.show(
+          // ignore: use_build_context_synchronously
+          context: context,
+          width: kIsWeb ? 500 : double.infinity,
+          type: QuickAlertType.success,
+          title: title,
+          text: subtitle,
+          showConfirmBtn: false,
+          confirmBtnText: 'OK',
+          confirmBtnTextStyle: const TextStyle(
+            color: Colors.white,
+          ),
+          confirmBtnColor: const Color(0xFF163564),
+        );
+      },
+    );
+  } catch (e) {
+    QuickAlert.show(
+      // ignore: use_build_context_synchronously
+      context: context,
+      width: kIsWeb ? 500 : double.infinity,
+      type: QuickAlertType.error,
+      title: "Error",
+      text: e.toString(),
+      confirmBtnText: 'OK',
+      confirmBtnTextStyle: const TextStyle(
+        color: Colors.white,
+      ),
+      confirmBtnColor: const Color(0xFF163564),
+    );
+  }
+}

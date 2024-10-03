@@ -9,10 +9,12 @@ import 'package:timal/pages/company_profile/functions/utils.dart';
 class CompanyProfilePage extends StatefulWidget {
   final String title;
   final void Function(String) changeLang;
+  final void Function(int) mobileRouter;
   const CompanyProfilePage({
     super.key,
     required this.title,
     required this.changeLang,
+    required this.mobileRouter,
   });
 
   @override
@@ -519,6 +521,26 @@ class _CompanyProfilePageState extends State<CompanyProfilePage> {
                           ),
                           ListTile(
                             leading: const Icon(
+                              Icons.design_services_outlined,
+                            ),
+                            title: Text(
+                              langdata.getValue(route: ['services']),
+                              style: const TextStyle(
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            trailing: const Icon(
+                              Icons.navigate_next,
+                            ),
+                            onTap: () {
+                              goToServices(
+                                context,
+                                widget.changeLang,
+                              );
+                            },
+                          ),
+                          ListTile(
+                            leading: const Icon(
                               Icons.assignment_outlined,
                             ),
                             title: Text(
@@ -554,6 +576,7 @@ class _CompanyProfilePageState extends State<CompanyProfilePage> {
                               goToWorkersCompany(
                                 context,
                                 widget.changeLang,
+                                widget.mobileRouter,
                               );
                             },
                           ),

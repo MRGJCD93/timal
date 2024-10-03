@@ -81,7 +81,8 @@
         "notifications" : "Notificaciones",
         "projects" : "Proyectos",
         "home" : "Inicio",
-        "workers": "Empleados"
+        "workers": "Empleados",
+        "services": "Servicios"
     },
     "company_profile" : {
         "code" : "Codigo empresarial",
@@ -102,10 +103,17 @@
         "country_company" : "Pais",
         "address_company_updated" : "Direccion empresarial actualizada",
         "edit_company_address" : "Editar direccion empresarial",
-        "workers": "Empleados"
+        "workers": "Empleados",
+        "are_you_sure": "¿Estas seguro?",
+        "delete": "Eliminado",
+        "user_deleted": "Usuario eliminado",
+        "yes": "Si",
+        "no": "No",
+        "services" : "Servicios"
     },
     "materials" : {
         "title" : "Materiales",
+        "title2": "Servicios",
         "brand" : "Marca",
         "description" : "Descripcion",
         "reference_code" : "Codigo de referencia",
@@ -125,7 +133,15 @@
         "deleted" : "Eliminado",
         "material_deleted" : "Material eliminado",
         "yes" : "Si",
-        "no" : "No"
+        "no" : "No",
+        "service_name": "Nombre del servicio",
+        "service_description": "Descripcion del servicio",
+        "service_price": "Precio del servicio",
+        "new_service_saved": "Nuevo servicio guardado",
+        "new_service": "Nuevo servicio",
+        "service_deleted": "Service eliminado",
+        "service_updated": "Servicio actualizado",
+        "update_service": "Actualizar servicio"
     },
     "permissions" : {
         "title" : "Permisos",
@@ -159,7 +175,8 @@
         "account_owner" : "Propietario de la cuenta",
         "account_number" : "Numero de la cuenta",
         "account_amount" : "Monto de la cuenta",
-        "payment_information_saved" : "Informacion de pago guardada"
+        "payment_information_saved" : "Informacion de pago guardada",
+        "calendar": "Calendario"
     },
     "projects" : {
         "active" : "Activos",
@@ -218,7 +235,18 @@
         "material_removed" : "Material removido",
         "yes" : "Si",
         "no" : "No",
-        "total" : "Total"
+        "total" : "Total",
+        "saved": "Guardado",
+        "material_added": "Material añadido",
+        "add_material": "Añadir material",
+        "save": "Guardar",
+        "add_new_material": "Añadir nuevo material",
+        "select_a_material": "Seleccionar material",
+        "quantity": "Cantidad",
+        "service_added": "Servicio añadido",
+        "add_service": "Añadir servicio",
+        "add_new_service": "Añadir nuevo service",
+        "select_a_service": "Seleccionar servicio"
     },
     "documents" : {
         "title" : "Documentos",
@@ -235,5 +263,20 @@
         "new_folder" : "Nueva carpeta",
         "new_file" : "Nuevo archivo",
         "select_a_file" : "Selecciona un archivo"
+    },
+    "calendar": {
+      "title" : "Calendario",
+      "locale": "es_ES",
+      "today": "Hoy",
+      "all_day": "Todo el dia",
+      "end": "Fin",
+      "dateformat": "EEEE, dd MMMM yyyy",
+      "sunday": "Dom",
+      "monday": "Lun",
+      "tuesday": "Mar",
+      "wednesday": "Mie",
+      "thurday": "Jue",
+      "friday": "Vie",
+      "saturday": "Sab"
     }
 }
