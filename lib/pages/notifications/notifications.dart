@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:multi_language_json/multi_language_json.dart';
 import 'package:pocketbase/pocketbase.dart';
+import 'package:refresh_loadmore/refresh_loadmore.dart';
 import 'package:timal/pages/notifications/functions/pocketbase.dart';
 
 final pb = PocketBase("https://api.timaljob.com");
@@ -18,6 +19,9 @@ class NotificationsPage extends StatefulWidget {
 class _NotificationsPageState extends State<NotificationsPage> {
   bool loading = true;
   List<dynamic> notification = [];
+  bool isLast = false;
+  int page = 1;
+  int perPage = 25;
 
   @override
   void initState() {
@@ -37,13 +41,20 @@ class _NotificationsPageState extends State<NotificationsPage> {
       final List<dynamic> response = await getNotifications(
         context,
         widget.changeLang,
+        page,
+        perPage,
       );
 
       if (!mounted) {
         return; // Verifica nuevamente si el widget sigue montado después de la llamada async
       }
       setState(() {
-        notification = response;
+        isLast = response[0].isNotEmpty
+            ? perPage >= response[1]
+                ? true
+                : false
+            : true;
+        notification = response[0];
         loading = false;
       });
     } catch (e) {
@@ -53,6 +64,52 @@ class _NotificationsPageState extends State<NotificationsPage> {
           loading = false;
         });
       }
+    }
+  }
+
+  Future<void> onRefresh() async {
+    setState(() {
+      page = 1;
+      isLast = false;
+    });
+    final List<dynamic> response = await getNotifications(
+      context,
+      widget.changeLang,
+      page,
+      perPage,
+    );
+    if (context.mounted) {
+      setState(() {
+        notification = response[0];
+      });
+    }
+  }
+
+  Future<void> loadMore() async {
+    setState(() {
+      page += 1;
+    });
+    final List<dynamic> response = await getNotifications(
+      context,
+      widget.changeLang,
+      page,
+      perPage,
+    );
+    for (var i = 0; i < response[0].length; i++) {
+      if (context.mounted) {
+        setState(() {
+          notification.add(response[0][i]);
+        });
+      }
+    }
+    if (context.mounted) {
+      setState(() {
+        isLast = response[0].isNotEmpty
+            ? notification.length >= response[1]
+                ? true
+                : false
+            : true;
+      });
     }
   }
 
@@ -68,29 +125,44 @@ class _NotificationsPageState extends State<NotificationsPage> {
                     color: Color(0xFF163564),
                   ),
                 )
-              : SingleChildScrollView(
-                  child: Container(
-                    margin: const EdgeInsets.symmetric(
-                      horizontal: 16,
-                      vertical: 10,
-                    ),
-                    child: notification.isEmpty
-                        ? Container(
-                            margin: const EdgeInsets.only(
-                              top: 20,
-                            ),
-                            child: Center(
-                              child: Image.asset(
-                                'assets/images/empty_bell.png',
-                                height: 300,
-                                width: 300,
-                                opacity: const AlwaysStoppedAnimation(
-                                  0.1,
-                                ),
+              : Container(
+                  margin: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 10,
+                  ),
+                  child: notification.isEmpty
+                      ? Container(
+                          margin: const EdgeInsets.only(
+                            top: 20,
+                          ),
+                          child: Center(
+                            child: Image.asset(
+                              'assets/images/empty_bell.png',
+                              height: 300,
+                              width: 300,
+                              opacity: const AlwaysStoppedAnimation(
+                                0.1,
                               ),
                             ),
-                          )
-                        : Column(
+                          ),
+                        )
+                      : RefreshLoadmore(
+                          onLoadmore: loadMore,
+                          onRefresh: onRefresh,
+                          isLastPage: isLast,
+                          loadingWidget: const Center(
+                            child: CircularProgressIndicator(
+                              color: Color(0xFF163564),
+                            ),
+                          ),
+                          noMoreWidget: Text(
+                            '...................................',
+                            style: TextStyle(
+                              fontSize: 18,
+                              color: Theme.of(context).disabledColor,
+                            ),
+                          ),
+                          child: Column(
                             children: notification.map((itemElement) {
                               final item = itemElement.toJson();
                               return Column(
@@ -146,7 +218,7 @@ class _NotificationsPageState extends State<NotificationsPage> {
                               );
                             }).toList(),
                           ),
-                  ),
+                        ),
                 ),
         ),
       ),

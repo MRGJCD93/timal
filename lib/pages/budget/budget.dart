@@ -23,8 +23,7 @@ class BudgetPage extends StatefulWidget {
   State<BudgetPage> createState() => _BudgetPageState();
 }
 
-class _BudgetPageState extends State<BudgetPage>
-    with SingleTickerProviderStateMixin {
+class _BudgetPageState extends State<BudgetPage> with TickerProviderStateMixin {
   bool loading = true;
   List<dynamic> budget = [];
   String project = '';
@@ -37,11 +36,15 @@ class _BudgetPageState extends State<BudgetPage>
   dynamic total = 0;
   late Animation<double> _animation;
   late AnimationController _animationController;
+  late TextEditingController nameController;
+  late TextEditingController priceController;
 
   @override
   void initState() {
     super.initState();
     loadBudget();
+    nameController = TextEditingController();
+    priceController = TextEditingController();
     _animationController = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 260),
@@ -91,7 +94,7 @@ class _BudgetPageState extends State<BudgetPage>
     dynamic restotal = 0;
     for (var i = 0; i < resBudget.length; i++) {
       final item = resBudget[i].toJson();
-      dynamic price = item['expand']['material']['price'] * item['amount'];
+      dynamic price = item['price'] * item['amount'];
       restotal += price;
     }
     if (context.mounted) {
@@ -192,9 +195,8 @@ class _BudgetPageState extends State<BudgetPage>
                                 Column(
                                   children: budget.map((itemElement) {
                                     final item = itemElement.toJson();
-                                    dynamic price = item['expand']['material']
-                                            ['price'] *
-                                        item['amount'];
+                                    dynamic price =
+                                        item['price'] * item['amount'];
                                     //total += price;
                                     return Container(
                                       margin: const EdgeInsets.symmetric(
@@ -242,7 +244,7 @@ class _BudgetPageState extends State<BudgetPage>
                                                 width: 4,
                                               ),
                                               Text(
-                                                  "${item['expand']['material']['ref_code']} - ${capitalizeFirstLetter(item['expand']['material']['name'])}(x${item['amount']})"),
+                                                  "${capitalizeFirstLetter(item['name'])}(x${item['amount']})"),
                                             ],
                                           ),
                                           Text(
@@ -294,7 +296,7 @@ class _BudgetPageState extends State<BudgetPage>
                   items: <Widget>[
                     // Floating action menu item
                     BubbleMenu(
-                      title: 'Material',
+                      title: langdata.getValue(route: ['material']),
                       iconColor: Colors.white,
                       bubbleColor: const Color(0xFF163564),
                       icon: Icons.backup_table_outlined,
@@ -323,7 +325,7 @@ class _BudgetPageState extends State<BudgetPage>
                     ),
                     // Floating action menu item
                     BubbleMenu(
-                      title: 'Service',
+                      title: langdata.getValue(route: ['service']),
                       iconColor: Colors.white,
                       bubbleColor: const Color(0xFF163564),
                       icon: Icons.design_services_outlined,
@@ -343,6 +345,34 @@ class _BudgetPageState extends State<BudgetPage>
                           langdata.getValue(route: ['quantity']),
                           selectedOption: services,
                           selectedOptionId: servicesId,
+                        );
+                        _animationController.reverse();
+                      },
+                      style: const TextStyle(
+                        color: Colors.white,
+                      ),
+                    ),
+                    BubbleMenu(
+                      title: langdata.getValue(route: ['new']),
+                      iconColor: Colors.white,
+                      bubbleColor: const Color(0xFF163564),
+                      icon: Icons.add,
+                      onPressed: () {
+                        addNewBudgetEmpty(
+                          context,
+                          widget.changeLang,
+                          loadBudget,
+                          widget.mobileRouter,
+                          nameController,
+                          langdata.getValue(route: ['name']),
+                          priceController,
+                          langdata.getValue(route: ['price']),
+                          langdata.getValue(route: ['saved']),
+                          langdata.getValue(route: ['new_added']),
+                          langdata.getValue(route: ['add_new']),
+                          project,
+                          langdata.getValue(route: ['save']),
+                          langdata.getValue(route: ['quantity']),
                         );
                         _animationController.reverse();
                       },
@@ -439,9 +469,8 @@ class _BudgetPageState extends State<BudgetPage>
                                 Column(
                                   children: budget.map((itemElement) {
                                     final item = itemElement.toJson();
-                                    dynamic price = item['expand']['material']
-                                            ['price'] *
-                                        item['amount'];
+                                    dynamic price =
+                                        item['price'] * item['amount'];
                                     //total += price;
                                     return Container(
                                       margin: const EdgeInsets.symmetric(
@@ -489,7 +518,7 @@ class _BudgetPageState extends State<BudgetPage>
                                                 width: 4,
                                               ),
                                               Text(
-                                                  "${item['expand']['material']['ref_code']} - ${capitalizeFirstLetter(item['expand']['material']['name'])}(x${item['amount']})"),
+                                                  "${capitalizeFirstLetter(item['name'])}(x${item['amount']})"),
                                             ],
                                           ),
                                           Text(
@@ -541,7 +570,7 @@ class _BudgetPageState extends State<BudgetPage>
                   items: <Widget>[
                     // Floating action menu item
                     BubbleMenu(
-                      title: 'Material',
+                      title: langdata.getValue(route: ['material']),
                       iconColor: Colors.white,
                       bubbleColor: const Color(0xFF163564),
                       icon: Icons.backup_table_outlined,
@@ -570,7 +599,7 @@ class _BudgetPageState extends State<BudgetPage>
                     ),
                     // Floating action menu item
                     BubbleMenu(
-                      title: 'Service',
+                      title: langdata.getValue(route: ['service']),
                       iconColor: Colors.white,
                       bubbleColor: const Color(0xFF163564),
                       icon: Icons.design_services_outlined,
@@ -590,6 +619,34 @@ class _BudgetPageState extends State<BudgetPage>
                           langdata.getValue(route: ['quantity']),
                           selectedOption: services,
                           selectedOptionId: servicesId,
+                        );
+                        _animationController.reverse();
+                      },
+                      style: const TextStyle(
+                        color: Colors.white,
+                      ),
+                    ),
+                    BubbleMenu(
+                      title: langdata.getValue(route: ['new']),
+                      iconColor: Colors.white,
+                      bubbleColor: const Color(0xFF163564),
+                      icon: Icons.add,
+                      onPressed: () {
+                        addNewBudgetEmpty(
+                          context,
+                          widget.changeLang,
+                          loadBudget,
+                          widget.mobileRouter,
+                          nameController,
+                          langdata.getValue(route: ['name']),
+                          priceController,
+                          langdata.getValue(route: ['price']),
+                          langdata.getValue(route: ['saved']),
+                          langdata.getValue(route: ['new_added']),
+                          langdata.getValue(route: ['add_new']),
+                          project,
+                          langdata.getValue(route: ['save']),
+                          langdata.getValue(route: ['quantity']),
                         );
                         _animationController.reverse();
                       },

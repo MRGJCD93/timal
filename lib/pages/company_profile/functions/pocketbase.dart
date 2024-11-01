@@ -11,6 +11,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timal/pages/company_profile/functions/utils.dart';
 import 'package:timal/pages/login/login.dart';
 import 'package:http/http.dart' as http;
+import 'package:image/image.dart' as img;
 
 final pb = PocketBase("https://api.timaljob.com");
 
@@ -185,8 +186,24 @@ Future<void> saveCompanyProfile(
   String companyPhone,
 ) async {
   String? mimeType = '';
+  List<int>? compressedImage;
+
   if (image != '') {
     mimeType = lookupMimeType(image.name);
+
+    // Comprimir imagen
+    final originalImage = img.decodeImage(byteImage);
+    if (originalImage != null) {
+      // Redimensionar si es muy grande (por ejemplo, más de 800px)
+      var resizedImage = originalImage;
+      if (originalImage.width > 800) {
+        resizedImage = img.copyResize(originalImage, width: 800);
+      }
+
+      // Comprimir con calidad del 85%
+      compressedImage = img.encodeJpg(resizedImage, quality: 85);
+      byteImage = compressedImage;
+    }
   }
 
   final SharedPreferences prefs = await SharedPreferences.getInstance();

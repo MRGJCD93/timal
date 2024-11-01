@@ -477,6 +477,8 @@ class _ProjectOptionsPageState extends State<ProjectOptionsPage> {
                                       langdata.getValue(
                                           route: ['select_an_option']),
                                       userType,
+                                      langdata.getValue(
+                                          route: ['Write_to_find_the_address']),
                                       indexSelectedValue: statusProject,
                                       selectedValue: selectStatus,
                                       profiePic: profiePic,
@@ -1067,6 +1069,8 @@ class _ProjectOptionsPageState extends State<ProjectOptionsPage> {
                                       langdata.getValue(
                                           route: ['select_an_option']),
                                       userType,
+                                      langdata.getValue(
+                                          route: ['Write_to_find_the_address']),
                                       indexSelectedValue: statusProject,
                                       selectedValue: selectStatus,
                                       profiePic: profiePic,

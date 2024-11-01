@@ -36,6 +36,8 @@ Future<List<dynamic>> getCompanyWorkers(
   BuildContext context,
   void Function(String) changeLang,
   String companyId,
+  int page,
+  int perPage,
 ) async {
   List<dynamic> response = [];
   try {
@@ -60,8 +62,8 @@ Future<List<dynamic>> getCompanyWorkers(
     }
 
     final resultList = await pb.collection('users').getList(
-          page: 1,
-          perPage: 500,
+          page: page,
+          perPage: perPage,
           filter: 'company_id = "$companyId"',
         );
 
@@ -87,6 +89,7 @@ Future<List<dynamic>> getCompanyWorkers(
           'id': dataItem['id'],
           'pic': pic,
           'phone': dataItem['phone'],
+          'totalItems': resultList.totalItems,
         };
         response.add(userArray);
       }
@@ -184,5 +187,87 @@ Future<void> deleteUser(
       ),
       confirmBtnColor: const Color(0xFF163564),
     );
+  }
+}
+
+Future<List<dynamic>> getCompanyWorkersSearch(
+  BuildContext context,
+  void Function(String) changeLang,
+  String companyId,
+  String search,
+) async {
+  List<dynamic> response = [];
+  try {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    final String? model = prefs.getString('model');
+    final String? token = prefs.getString('token');
+
+    pb.authStore.save(
+      token.toString(),
+      model.toString(),
+    );
+
+    if (!pb.authStore.isValid) {
+      if (!context.mounted) {
+        return response;
+      }
+      closeSession(
+        context,
+        changeLang,
+      );
+      return response;
+    }
+
+    final resultList = await pb.collection('users').getList(
+          page: 1,
+          perPage: 25,
+          filter:
+              '(name ~ "$search" || lastname ~ "$search") && company_id = "$companyId"',
+        );
+
+    if (resultList.totalItems > 0) {
+      for (var i = 0; i < resultList.items.length; i++) {
+        var dataItem = resultList.items[i].toJson();
+        final resulPic = await pb.collection('user_pic').getList(
+              page: 1,
+              perPage: 1,
+              filter: 'user = "${dataItem['id']}"',
+            );
+        String pic = '';
+        if (resulPic.items.isNotEmpty) {
+          dynamic picData = resulPic.items[0].toJson();
+          pic =
+              'https://api.timaljob.com/api/files/${picData['collectionId']}/${picData['id']}/${picData['img']}';
+        } else {
+          pic = 'none';
+        }
+        Map<String, dynamic> userArray = {
+          'name':
+              '${capitalizeFirstLetter(dataItem['name'])} ${capitalizeFirstLetter(dataItem['lastname'])}',
+          'id': dataItem['id'],
+          'pic': pic,
+          'phone': dataItem['phone'],
+          'totalItems': resultList.totalItems,
+        };
+        response.add(userArray);
+      }
+    }
+
+    return response;
+  } catch (e) {
+    QuickAlert.show(
+      // ignore: use_build_context_synchronously
+      context: context,
+      width: kIsWeb ? 500 : double.infinity,
+      type: QuickAlertType.error,
+      title: "Error",
+      text: e.toString(),
+      confirmBtnText: 'OK',
+      confirmBtnTextStyle: const TextStyle(
+        color: Colors.white,
+      ),
+      confirmBtnColor: const Color(0xFF163564),
+    );
+    return response;
   }
 }

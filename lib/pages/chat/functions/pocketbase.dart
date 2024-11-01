@@ -15,6 +15,7 @@ import 'package:timal/pages/projects/functions/utils.dart';
 import 'package:http/http.dart' as http;
 import 'package:mime/mime.dart';
 import 'package:path/path.dart';
+import 'package:image/image.dart' as img;
 
 final pb = PocketBase("https://api.timaljob.com");
 
@@ -365,16 +366,35 @@ Future<void> saveMessage(
     };
     if (messageType == 'MessageType.image') {
       final file = File(body['message']);
-      Uint8List fileBytes = await file.readAsBytes();
+      Uint8List originalBytes = await file.readAsBytes();
       String fileNameFinal = basename(body['message']);
       String? mimeType = lookupMimeType(body['message']);
+
+      // Comprimir imagen
+      final originalImage = img.decodeImage(originalBytes);
+      late Uint8List imageBytes;
+
+      if (originalImage != null) {
+        // Redimensionar si es muy grande (máximo 1200px para fotos de chat)
+        var resizedImage = originalImage;
+        if (originalImage.width > 1200) {
+          resizedImage = img.copyResize(originalImage, width: 1200);
+        }
+
+        // Comprimir con calidad del 85%
+        List<int> compressedBytes = img.encodeJpg(resizedImage, quality: 85);
+        imageBytes = Uint8List.fromList(compressedBytes);
+      } else {
+        imageBytes = originalBytes;
+      }
+
       body['message'] = 'image';
       await pb.collection('chats').create(
         body: body,
         files: [
           http.MultipartFile.fromBytes(
             'file',
-            fileBytes,
+            imageBytes, // Usando la imagen comprimida
             filename: fileNameFinal,
             contentType:
                 MediaType.parse(mimeType ?? 'application/octet-stream'),

@@ -10,7 +10,7 @@ import 'package:timal/pages/home/functions/utils.dart';
 import 'package:timal/pages/projects/functions/pocketbase.dart';
 
 class HomePage extends StatefulWidget {
-  final void Function(int) mobileRouter;
+  final void Function(int, {int? statusProject}) mobileRouter;
   final void Function(String) changeLang;
   const HomePage({
     super.key,
@@ -87,6 +87,10 @@ class _HomePageState extends State<HomePage> {
     }
   }
 
+  void gotoProjects(int statusProject) {
+    widget.mobileRouter(1, statusProject: statusProject);
+  }
+
   @override
   Widget build(BuildContext context) {
     var screenWidth = MediaQuery.of(context).size.width;
@@ -146,18 +150,24 @@ class _HomePageState extends State<HomePage> {
                                   mainAxisAlignment:
                                       MainAxisAlignment.spaceEvenly,
                                   children: [
-                                    DataBoxComponent(
-                                      title: totals,
-                                      subtitle: langdata
-                                          .getValue(route: ['total_earning']),
-                                      icondata: Icons.done_all_outlined,
+                                    InkWell(
+                                      onTap: () => gotoProjects(1),
+                                      child: DataBoxComponent(
+                                        title: totals,
+                                        subtitle: langdata
+                                            .getValue(route: ['total_earning']),
+                                        icondata: Icons.done_all_outlined,
+                                      ),
                                     ),
-                                    DataBoxComponent(
-                                      title: pending,
-                                      subtitle: langdata
-                                          .getValue(route: ['total_services']),
-                                      icondata:
-                                          Icons.miscellaneous_services_outlined,
+                                    InkWell(
+                                      onTap: () => gotoProjects(2),
+                                      child: DataBoxComponent(
+                                        title: pending,
+                                        subtitle: langdata.getValue(
+                                            route: ['total_services']),
+                                        icondata: Icons
+                                            .miscellaneous_services_outlined,
+                                      ),
                                     ),
                                   ],
                                 ),
@@ -168,17 +178,23 @@ class _HomePageState extends State<HomePage> {
                                   mainAxisAlignment:
                                       MainAxisAlignment.spaceEvenly,
                                   children: [
-                                    DataBoxComponent(
-                                      title: completed,
-                                      subtitle: langdata
-                                          .getValue(route: ['end_services']),
-                                      icondata: Icons.last_page_outlined,
+                                    InkWell(
+                                      onTap: () => gotoProjects(3),
+                                      child: DataBoxComponent(
+                                        title: completed,
+                                        subtitle: langdata
+                                            .getValue(route: ['end_services']),
+                                        icondata: Icons.last_page_outlined,
+                                      ),
                                     ),
-                                    DataBoxComponent(
-                                      title: active,
-                                      subtitle: langdata
-                                          .getValue(route: ['my_services']),
-                                      icondata: Icons.person_pin_outlined,
+                                    InkWell(
+                                      onTap: () => gotoProjects(1),
+                                      child: DataBoxComponent(
+                                        title: active,
+                                        subtitle: langdata
+                                            .getValue(route: ['my_services']),
+                                        icondata: Icons.person_pin_outlined,
+                                      ),
                                     ),
                                   ],
                                 ),
@@ -318,18 +334,24 @@ class _HomePageState extends State<HomePage> {
                                   mainAxisAlignment:
                                       MainAxisAlignment.spaceEvenly,
                                   children: [
-                                    DataBoxComponent(
-                                      title: totals,
-                                      subtitle: langdata
-                                          .getValue(route: ['total_earning']),
-                                      icondata: Icons.done_all_outlined,
+                                    InkWell(
+                                      onTap: () => gotoProjects(1),
+                                      child: DataBoxComponent(
+                                        title: totals,
+                                        subtitle: langdata
+                                            .getValue(route: ['total_earning']),
+                                        icondata: Icons.done_all_outlined,
+                                      ),
                                     ),
-                                    DataBoxComponent(
-                                      title: pending,
-                                      subtitle: langdata
-                                          .getValue(route: ['total_services']),
-                                      icondata:
-                                          Icons.miscellaneous_services_outlined,
+                                    InkWell(
+                                      onTap: () => gotoProjects(2),
+                                      child: DataBoxComponent(
+                                        title: pending,
+                                        subtitle: langdata.getValue(
+                                            route: ['total_services']),
+                                        icondata: Icons
+                                            .miscellaneous_services_outlined,
+                                      ),
                                     ),
                                   ],
                                 ),
@@ -340,17 +362,23 @@ class _HomePageState extends State<HomePage> {
                                   mainAxisAlignment:
                                       MainAxisAlignment.spaceEvenly,
                                   children: [
-                                    DataBoxComponent(
-                                      title: completed,
-                                      subtitle: langdata
-                                          .getValue(route: ['end_services']),
-                                      icondata: Icons.last_page_outlined,
+                                    InkWell(
+                                      onTap: () => gotoProjects(3),
+                                      child: DataBoxComponent(
+                                        title: completed,
+                                        subtitle: langdata
+                                            .getValue(route: ['end_services']),
+                                        icondata: Icons.last_page_outlined,
+                                      ),
                                     ),
-                                    DataBoxComponent(
-                                      title: active,
-                                      subtitle: langdata
-                                          .getValue(route: ['my_services']),
-                                      icondata: Icons.person_pin_outlined,
+                                    InkWell(
+                                      onTap: () => gotoProjects(1),
+                                      child: DataBoxComponent(
+                                        title: active,
+                                        subtitle: langdata
+                                            .getValue(route: ['my_services']),
+                                        icondata: Icons.person_pin_outlined,
+                                      ),
                                     ),
                                   ],
                                 ),

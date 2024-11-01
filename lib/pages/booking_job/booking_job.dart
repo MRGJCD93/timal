@@ -4,6 +4,7 @@ import 'package:fast_cached_network_image/fast_cached_network_image.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:multi_language_json/multi_language_json.dart';
+import 'package:refresh_loadmore/refresh_loadmore.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timal/pages/booking_job/functions/alerts.dart';
 import 'package:timal/pages/booking_job/functions/pocketbase.dart';
@@ -36,6 +37,9 @@ class _BookingJobPageState extends State<BookingJobPage> {
   List<String> workersId = [''];
   String userType = '';
   String companyId = '';
+  bool isLast = false;
+  int page = 1;
+  int perPage = 25;
 
   @override
   void initState() {
@@ -66,14 +70,71 @@ class _BookingJobPageState extends State<BookingJobPage> {
       widget.changeLang,
       projectId.toString(),
       user['type'],
+      page,
+      perPage,
     );
     if (context.mounted) {
       setState(() {
+        isLast = bookingJobs[0].isNotEmpty
+            ? perPage >= bookingJobs[1]
+                ? true
+                : false
+            : true;
         userType = user['type'];
         project = projectId.toString();
-        booking = bookingJobs;
+        booking = bookingJobs[0];
         companyId = companyIdget.toString();
         loading = false;
+      });
+    }
+  }
+
+  Future<void> onRefresh() async {
+    setState(() {
+      page = 1;
+      isLast = false;
+    });
+    final List<dynamic> bookingJobs = await getBookingJob(
+      context,
+      widget.changeLang,
+      project,
+      userType,
+      page,
+      perPage,
+    );
+    if (context.mounted) {
+      setState(() {
+        booking = bookingJobs[0];
+      });
+    }
+  }
+
+  Future<void> loadMore() async {
+    setState(() {
+      page += 1;
+    });
+    final List<dynamic> bookingJobs = await getBookingJob(
+      context,
+      widget.changeLang,
+      project,
+      userType,
+      page,
+      perPage,
+    );
+    for (var i = 0; i < bookingJobs[0].length; i++) {
+      if (context.mounted) {
+        setState(() {
+          booking.add(bookingJobs[0][i]);
+        });
+      }
+    }
+    if (context.mounted) {
+      setState(() {
+        isLast = bookingJobs[0].isNotEmpty
+            ? booking.length >= bookingJobs[1]
+                ? true
+                : false
+            : true;
       });
     }
   }
@@ -400,29 +461,44 @@ class _BookingJobPageState extends State<BookingJobPage> {
                       color: Color(0xFF163564),
                     ),
                   )
-                : SingleChildScrollView(
-                    child: Container(
-                      margin: const EdgeInsets.symmetric(
-                        horizontal: 16,
-                        vertical: 10,
-                      ),
-                      child: booking.isEmpty
-                          ? Container(
-                              margin: const EdgeInsets.only(
-                                top: 20,
-                              ),
-                              child: Center(
-                                child: Image.asset(
-                                  'assets/images/empty_folder.png',
-                                  height: 300,
-                                  width: 300,
-                                  opacity: const AlwaysStoppedAnimation(
-                                    0.1,
-                                  ),
+                : Container(
+                    margin: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 10,
+                    ),
+                    child: booking.isEmpty
+                        ? Container(
+                            margin: const EdgeInsets.only(
+                              top: 20,
+                            ),
+                            child: Center(
+                              child: Image.asset(
+                                'assets/images/empty_folder.png',
+                                height: 300,
+                                width: 300,
+                                opacity: const AlwaysStoppedAnimation(
+                                  0.1,
                                 ),
                               ),
-                            )
-                          : Column(
+                            ),
+                          )
+                        : RefreshLoadmore(
+                            onLoadmore: loadMore,
+                            onRefresh: onRefresh,
+                            isLastPage: isLast,
+                            loadingWidget: const Center(
+                              child: CircularProgressIndicator(
+                                color: Color(0xFF163564),
+                              ),
+                            ),
+                            noMoreWidget: Text(
+                              '...................................',
+                              style: TextStyle(
+                                fontSize: 18,
+                                color: Theme.of(context).disabledColor,
+                              ),
+                            ),
+                            child: Column(
                               children: booking.map((itemElement) {
                                 final item = itemElement.toJson();
                                 return Container(
@@ -611,7 +687,7 @@ class _BookingJobPageState extends State<BookingJobPage> {
                                 );
                               }).toList(),
                             ),
-                    ),
+                          ),
                   ),
           ),
           floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,

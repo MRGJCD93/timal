@@ -3,6 +3,7 @@ import 'package:fluid_dialog/fluid_dialog.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:map_location_picker/map_location_picker.dart';
 import 'package:mime/mime.dart';
 import 'package:timal/pages/project_options/functions/pocketbase.dart';
 
@@ -24,7 +25,8 @@ Future<void> updateProject(
   String proyectId,
   String btnSave,
   String textSelect,
-  String userType, {
+  String userType,
+  String searchText, {
   bool first = false,
   dynamic profiePic = 'empty',
   String? typePic = '',
@@ -227,7 +229,6 @@ Future<void> updateProject(
                         ),
                         const SizedBox(height: 16),
                         TextField(
-                          readOnly: userType == 'company' ? false : true,
                           controller: addressController,
                           decoration: InputDecoration(
                             labelText: labelAddress,
@@ -252,6 +253,51 @@ Future<void> updateProject(
                               Icons.home_filled,
                             ),
                           ),
+                          readOnly: true,
+                          onTap: () async {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) {
+                                  return MapLocationPicker(
+                                    //searchController: addressController,
+                                    hideBackButton: true,
+                                    hideMapTypeButton: true,
+                                    hideLocationButton: true,
+                                    searchHintText: searchText,
+                                    apiKey:
+                                        "AIzaSyBcUtTLnW291EFWPCEbGVpqLDr7PaEZ5_k",
+                                    popOnNextButtonTaped: true,
+                                    currentLatLng:
+                                        const LatLng(39.7877156, -86.1630189),
+                                    debounceDuration:
+                                        const Duration(milliseconds: 500),
+                                    onNext: (GeocodingResult? result) {
+                                      if (result != null) {
+                                        String address =
+                                            result.formattedAddress ?? "Null";
+                                        String location =
+                                            result.geometry.location.toString();
+                                        String combined =
+                                            "$address [$location]";
+                                        addressController.value =
+                                            TextEditingValue(text: combined);
+                                      }
+                                    },
+                                    /* onSuggestionSelected:
+                                        (PlacesDetailsResponse? result) {
+                                      if (result != null) {
+                                        print(result.htmlAttributions);
+                                        print(result.result);
+                                        print(result.errorMessage);
+                                        print(result.status);
+                                      }
+                                    }, */
+                                  );
+                                },
+                              ),
+                            );
+                          },
                         ),
                         const SizedBox(height: 16),
                         TextField(

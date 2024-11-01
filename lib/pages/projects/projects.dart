@@ -7,6 +7,7 @@ import 'package:fast_cached_network_image/fast_cached_network_image.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:multi_language_json/multi_language_json.dart';
+import 'package:refresh_loadmore/refresh_loadmore.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timal/pages/project_options/project_options.dart';
 import 'package:timal/pages/projects/functions/alerts.dart';
@@ -16,10 +17,12 @@ import 'package:timal/pages/projects/functions/utils.dart';
 class ProjectsPage extends StatefulWidget {
   final void Function(int) mobileRouter;
   final void Function(String) changeLang;
+  final int statusProject;
   const ProjectsPage({
     super.key,
     required this.mobileRouter,
     required this.changeLang,
+    required this.statusProject,
   });
 
   @override
@@ -29,25 +32,37 @@ class ProjectsPage extends StatefulWidget {
 class _ProjectsPageState extends State<ProjectsPage> {
   bool loading = true;
   List<dynamic> projects = [];
-  final TextEditingController nameController = TextEditingController();
-  final TextEditingController descriptionController = TextEditingController();
-  final TextEditingController addressController = TextEditingController();
-  final TextEditingController clientController = TextEditingController();
+  late TextEditingController nameController;
+  late TextEditingController descriptionController;
+  late TextEditingController addressController;
+  late TextEditingController clientController;
   String userType = '';
   String companyId = '';
   Timer? _debounce;
   String _searchQuery = '';
   bool isSearch = false;
+  bool isLast = false;
+  int page = 1;
+  int perPage = 25;
+  int pageIndex = 1;
 
   @override
   void initState() {
     super.initState();
+    nameController = TextEditingController();
+    descriptionController = TextEditingController();
+    addressController = TextEditingController();
+    clientController = TextEditingController();
     loadInitProject();
   }
 
   @override
   void dispose() {
     _debounce?.cancel(); // Cancela el debounce al destruir el widget
+    /* nameController.dispose();
+    descriptionController.dispose();
+    addressController.dispose();
+    clientController.dispose(); */
     super.dispose();
   }
 
@@ -72,15 +87,22 @@ class _ProjectsPageState extends State<ProjectsPage> {
         dynamic projectData = await getProjectDataByCompany(
           context,
           widget.changeLang,
-          1,
+          widget.statusProject,
+          page,
+          perPage,
         );
 
         if (!mounted) return; // Final check before updating the state
 
         setState(() {
+          isLast = projectData[0].isNotEmpty
+              ? perPage >= projectData[1]
+                  ? true
+                  : false
+              : true;
           userType = user['type'];
           companyId = company['id'];
-          projects = projectData;
+          projects = projectData[0];
           loading = false;
         });
       } else {
@@ -93,14 +115,21 @@ class _ProjectsPageState extends State<ProjectsPage> {
           context,
           widget.changeLang,
           1,
+          page,
+          perPage,
         );
 
         if (!mounted) return;
 
         setState(() {
+          isLast = projectData[0].isNotEmpty
+              ? perPage >= projectData[1]
+                  ? true
+                  : false
+              : true;
           userType = user['type'];
           companyId = company['company_id'];
-          projects = projectData;
+          projects = projectData[0];
           loading = false;
         });
       }
@@ -114,7 +143,7 @@ class _ProjectsPageState extends State<ProjectsPage> {
     }
   }
 
-  Future<void> getProjectsData(index) async {
+  Future<void> getProjectsData(index, pageInt, perPageInt) async {
     if (context.mounted) {
       setState(() {
         loading = true;
@@ -126,10 +155,18 @@ class _ProjectsPageState extends State<ProjectsPage> {
         context,
         widget.changeLang,
         index,
+        pageInt,
+        perPageInt,
       );
       if (context.mounted) {
         setState(() {
-          projects = projectData;
+          isLast = projectData[0].isNotEmpty
+              ? perPage >= projectData[1]
+                  ? true
+                  : false
+              : true;
+          projects = projectData[0];
+          pageIndex = index;
           loading = false;
         });
       }
@@ -138,10 +175,18 @@ class _ProjectsPageState extends State<ProjectsPage> {
         context,
         widget.changeLang,
         index,
+        pageInt,
+        perPageInt,
       );
       if (context.mounted) {
         setState(() {
-          projects = projectData;
+          isLast = projectData[0].isNotEmpty
+              ? perPage >= projectData[1]
+                  ? true
+                  : false
+              : true;
+          projects = projectData[0];
+          pageIndex = index;
           loading = false;
         });
       }
@@ -167,7 +212,11 @@ class _ProjectsPageState extends State<ProjectsPage> {
               isSearch = false;
             });
           }
-          getProjectsData(1);
+          getProjectsData(
+            1,
+            page,
+            perPage,
+          );
         } else {
           List<dynamic> response = await getProjectSearch(
             context,
@@ -179,6 +228,7 @@ class _ProjectsPageState extends State<ProjectsPage> {
             setState(() {
               isSearch = true;
               projects = response;
+              isLast = true;
             });
           }
         }
@@ -208,6 +258,107 @@ class _ProjectsPageState extends State<ProjectsPage> {
     }
   }
 
+  Future<void> onRefresh() async {
+    setState(() {
+      page = 1;
+      isLast = false;
+    });
+    Map<String, dynamic> user = await getUserData(context, widget.changeLang);
+    if (user['type'] == 'company') {
+      dynamic projectData = await getProjectDataByCompany(
+        context,
+        widget.changeLang,
+        pageIndex,
+        page,
+        perPage,
+      );
+      if (context.mounted) {
+        setState(() {
+          isLast = projectData[0].isNotEmpty
+              ? perPage >= projectData[1]
+                  ? true
+                  : false
+              : true;
+          projects = projectData[0];
+        });
+      }
+    } else {
+      dynamic projectData = await getProjectDataByWorker(
+        context,
+        widget.changeLang,
+        pageIndex,
+        page,
+        perPage,
+      );
+      if (context.mounted) {
+        setState(() {
+          isLast = projectData[0].isNotEmpty
+              ? perPage >= projectData[1]
+                  ? true
+                  : false
+              : true;
+          projects = projectData[0];
+        });
+      }
+    }
+  }
+
+  Future<void> loadMore() async {
+    setState(() {
+      page += 1;
+    });
+    Map<String, dynamic> user = await getUserData(context, widget.changeLang);
+    if (user['type'] == 'company') {
+      dynamic projectData = await getProjectDataByCompany(
+        context,
+        widget.changeLang,
+        pageIndex,
+        page,
+        perPage,
+      );
+      for (var i = 0; i < projectData[0].length; i++) {
+        if (context.mounted) {
+          setState(() {
+            projects.add(projectData[0][i]);
+          });
+        }
+      }
+      if (context.mounted) {
+        setState(() {
+          isLast = projectData[0].isNotEmpty
+              ? perPage >= projectData[1]
+                  ? true
+                  : false
+              : true;
+        });
+      }
+    } else {
+      dynamic projectData = await getProjectDataByWorker(
+        context,
+        widget.changeLang,
+        pageIndex,
+        page,
+        perPage,
+      );
+      for (var i = 0; i < projectData[0].length; i++) {
+        if (context.mounted) {
+          setState(() {
+            projects.add(projectData[0][i]);
+          });
+        }
+      }
+      if (context.mounted) {
+        setState(() {
+          isLast = projectData[0].isNotEmpty
+              ? perPage >= projectData[1]
+                  ? true
+                  : false
+              : true;
+        });
+      }
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     var screenWidth = MediaQuery.of(context).size.width;
@@ -222,115 +373,135 @@ class _ProjectsPageState extends State<ProjectsPage> {
                       color: Color(0xFF163564),
                     ),
                   )
-                : SingleChildScrollView(
-                    child: Container(
-                      margin: const EdgeInsets.symmetric(
-                        horizontal: 16,
-                        vertical: 10,
-                      ),
-                      child: Column(
-                        children: [
-                          AnimatedSearchBar(
-                            label: langdata.getValue(route: ['search_here']),
-                            searchDecoration: InputDecoration(
-                              labelText: langdata.getValue(route: ['search']),
-                            ),
-                            onChanged: (value) {
-                              if (context.mounted) {
-                                setState(() {
-                                  _onSearchChanged(value);
-                                });
-                              }
-                            },
+                : Container(
+                    margin: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 10,
+                    ),
+                    child: Column(
+                      children: [
+                        AnimatedSearchBar(
+                          label: langdata.getValue(route: ['search_here']),
+                          searchDecoration: InputDecoration(
+                            labelText: langdata.getValue(route: ['search']),
                           ),
-                          Padding(
-                            padding: const EdgeInsets.all(16.0),
-                            child: SingleChildScrollView(
-                              scrollDirection: Axis.horizontal,
-                              child: Row(
-                                children: [
-                                  InkWell(
-                                    onTap: () {
-                                      getProjectsData(1);
-                                    },
-                                    child: Text(
-                                      langdata.getValue(route: ['active']),
-                                      style: const TextStyle(
-                                        color: Color(0xFF163564),
-                                        fontSize: 20,
-                                        fontWeight: FontWeight.bold,
-                                      ),
+                          onChanged: (value) {
+                            if (context.mounted) {
+                              setState(() {
+                                _onSearchChanged(value);
+                              });
+                            }
+                          },
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.all(16.0),
+                          child: SingleChildScrollView(
+                            scrollDirection: Axis.horizontal,
+                            child: Row(
+                              children: [
+                                InkWell(
+                                  onTap: () {
+                                    getProjectsData(
+                                      1,
+                                      page,
+                                      perPage,
+                                    );
+                                  },
+                                  child: Text(
+                                    langdata.getValue(route: ['active']),
+                                    style: const TextStyle(
+                                      color: Color(0xFF163564),
+                                      fontSize: 20,
+                                      fontWeight: FontWeight.bold,
                                     ),
                                   ),
-                                  const SizedBox(
-                                    width: 16,
-                                  ),
-                                  InkWell(
-                                    onTap: () {
-                                      getProjectsData(2);
-                                    },
-                                    child: Text(
-                                      langdata.getValue(route: ['pending']),
-                                      style: const TextStyle(
-                                        color: Color(0xFF163564),
-                                        fontSize: 20,
-                                        fontWeight: FontWeight.bold,
-                                      ),
+                                ),
+                                const SizedBox(
+                                  width: 16,
+                                ),
+                                InkWell(
+                                  onTap: () {
+                                    getProjectsData(
+                                      2,
+                                      page,
+                                      perPage,
+                                    );
+                                  },
+                                  child: Text(
+                                    langdata.getValue(route: ['pending']),
+                                    style: const TextStyle(
+                                      color: Color(0xFF163564),
+                                      fontSize: 20,
+                                      fontWeight: FontWeight.bold,
                                     ),
                                   ),
-                                  const SizedBox(
-                                    width: 16,
-                                  ),
-                                  InkWell(
-                                    onTap: () {
-                                      getProjectsData(3);
-                                    },
-                                    child: Text(
-                                      langdata.getValue(route: ['complete']),
-                                      style: const TextStyle(
-                                        color: Color(0xFF163564),
-                                        fontSize: 20,
-                                        fontWeight: FontWeight.bold,
-                                      ),
+                                ),
+                                const SizedBox(
+                                  width: 16,
+                                ),
+                                InkWell(
+                                  onTap: () {
+                                    getProjectsData(
+                                      3,
+                                      page,
+                                      perPage,
+                                    );
+                                  },
+                                  child: Text(
+                                    langdata.getValue(route: ['complete']),
+                                    style: const TextStyle(
+                                      color: Color(0xFF163564),
+                                      fontSize: 20,
+                                      fontWeight: FontWeight.bold,
                                     ),
                                   ),
-                                  const SizedBox(
-                                    width: 16,
-                                  ),
-                                  InkWell(
-                                    onTap: () {
-                                      getProjectsData(4);
-                                    },
-                                    child: Text(
-                                      langdata.getValue(route: ['cancelled']),
-                                      style: const TextStyle(
-                                        color: Color(0xFF163564),
-                                        fontSize: 20,
-                                        fontWeight: FontWeight.bold,
-                                      ),
+                                ),
+                                const SizedBox(
+                                  width: 16,
+                                ),
+                                InkWell(
+                                  onTap: () {
+                                    getProjectsData(
+                                      4,
+                                      page,
+                                      perPage,
+                                    );
+                                  },
+                                  child: Text(
+                                    langdata.getValue(route: ['cancelled']),
+                                    style: const TextStyle(
+                                      color: Color(0xFF163564),
+                                      fontSize: 20,
+                                      fontWeight: FontWeight.bold,
                                     ),
                                   ),
-                                  const SizedBox(
-                                    width: 16,
-                                  ),
-                                  InkWell(
-                                    onTap: () {
-                                      getProjectsData(0);
-                                    },
-                                    child: Text(
-                                      langdata.getValue(route: ['deleted']),
-                                      style: const TextStyle(
-                                        color: Color(0xFF163564),
-                                        fontSize: 20,
-                                        fontWeight: FontWeight.bold,
-                                      ),
+                                ),
+                                const SizedBox(
+                                  width: 16,
+                                ),
+                                InkWell(
+                                  onTap: () {
+                                    getProjectsData(
+                                      0,
+                                      page,
+                                      perPage,
+                                    );
+                                  },
+                                  child: Text(
+                                    langdata.getValue(route: ['deleted']),
+                                    style: const TextStyle(
+                                      color: Color(0xFF163564),
+                                      fontSize: 20,
+                                      fontWeight: FontWeight.bold,
                                     ),
                                   ),
-                                ],
-                              ),
+                                ),
+                              ],
                             ),
                           ),
-                          projects.isEmpty
+                        ),
+                        Expanded(
+                          child: projects.isEmpty
                               ? Container(
                                   margin: const EdgeInsets.only(
                                     top: 20,
@@ -346,168 +517,26 @@ class _ProjectsPageState extends State<ProjectsPage> {
                                     ),
                                   ),
                                 )
-                              : Column(
-                                  children: projects.map((itemElement) {
-                                    final item = itemElement.toJson();
-                                    if (isSearch) {
-                                      return Container(
-                                        margin: const EdgeInsets.symmetric(
-                                          vertical: 2,
-                                        ),
-                                        child: InkWell(
-                                          onTap: () {
-                                            goToProjectById(
-                                                context, item['id']);
-                                          },
-                                          child: Container(
-                                            decoration: BoxDecoration(
-                                              color: Colors.white,
-                                              border: Border.all(
-                                                color: const Color.fromARGB(
-                                                    255, 238, 238, 238),
-                                              ),
-                                              borderRadius:
-                                                  const BorderRadius.all(
-                                                Radius.circular(8),
-                                              ),
-                                            ),
-                                            padding: const EdgeInsets.symmetric(
-                                              vertical: 10,
-                                              horizontal: 12,
-                                            ),
-                                            margin: const EdgeInsets.symmetric(
-                                              vertical: 2,
-                                            ),
-                                            child: Row(
-                                              children: [
-                                                ClipOval(
-                                                  child: item['img'] == ''
-                                                      ? Image.asset(
-                                                          'assets/images/newproject.png',
-                                                          height: 60,
-                                                          width: 60,
-                                                        )
-                                                      : FastCachedImage(
-                                                          url:
-                                                              'https://api.timaljob.com/api/files/${item['collectionId']}/${item['id']}/${item['img']}',
-                                                          height: 60,
-                                                          width: 60,
-                                                          fit: BoxFit.cover,
-                                                          fadeInDuration:
-                                                              const Duration(
-                                                                  seconds: 1),
-                                                          errorBuilder:
-                                                              (context,
-                                                                  exception,
-                                                                  stacktrace) {
-                                                            return Text(
-                                                                stacktrace
-                                                                    .toString());
-                                                          },
-                                                          loadingBuilder:
-                                                              (context,
-                                                                  progress) {
-                                                            return Center(
-                                                              child: SizedBox(
-                                                                width: 40,
-                                                                height: 40,
-                                                                child:
-                                                                    CircularProgressIndicator(
-                                                                  color: Colors
-                                                                          .blue[
-                                                                      300],
-                                                                  value: progress
-                                                                      .progressPercentage
-                                                                      .value,
-                                                                ),
-                                                              ),
-                                                            );
-                                                          },
-                                                        ),
-                                                ),
-                                                const SizedBox(
-                                                  width: 12,
-                                                ),
-                                                Container(
-                                                  margin: const EdgeInsets
-                                                      .symmetric(
-                                                    horizontal: 10,
-                                                  ),
-                                                  child: Column(
-                                                    crossAxisAlignment:
-                                                        CrossAxisAlignment
-                                                            .start,
-                                                    children: [
-                                                      Text(
-                                                        capitalizeFirstLetter(
-                                                            item['name']),
-                                                        style: const TextStyle(
-                                                          fontWeight:
-                                                              FontWeight.w600,
-                                                          fontSize: 16,
-                                                        ),
-                                                      ),
-                                                      Text(
-                                                        "${langdata.getValue(route: [
-                                                              'client'
-                                                            ])}: ${capitalizeFirstLetter(item['client'])}",
-                                                        style: const TextStyle(
-                                                          color: Colors.grey,
-                                                        ),
-                                                      ),
-                                                    ],
-                                                  ),
-                                                ),
-                                                Expanded(
-                                                  child: Container(
-                                                    margin:
-                                                        const EdgeInsets.only(
-                                                      right: 6,
-                                                    ),
-                                                    child: Text(
-                                                      item['status'] == 0
-                                                          ? langdata.getValue(
-                                                              route: ['deleted'])
-                                                          : item['status'] == 1
-                                                              ? langdata.getValue(
-                                                                  route: [
-                                                                      'active'
-                                                                    ])
-                                                              : item['status'] ==
-                                                                      2
-                                                                  ? langdata
-                                                                      .getValue(
-                                                                          route: [
-                                                                          'pending'
-                                                                        ])
-                                                                  : item['status'] ==
-                                                                          3
-                                                                      ? langdata
-                                                                          .getValue(
-                                                                              route: [
-                                                                              'complete'
-                                                                            ])
-                                                                      : item['status'] ==
-                                                                              4
-                                                                          ? langdata
-                                                                              .getValue(route: [
-                                                                              'cancelled'
-                                                                            ])
-                                                                          : '',
-                                                      style: const TextStyle(
-                                                        fontSize: 12,
-                                                      ),
-                                                      textAlign: TextAlign.end,
-                                                    ),
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
-                                          ),
-                                        ),
-                                      );
-                                    } else {
-                                      if (userType == 'company') {
+                              : RefreshLoadmore(
+                                  onLoadmore: loadMore,
+                                  onRefresh: onRefresh,
+                                  isLastPage: isLast,
+                                  loadingWidget: const Center(
+                                    child: CircularProgressIndicator(
+                                      color: Color(0xFF163564),
+                                    ),
+                                  ),
+                                  noMoreWidget: Text(
+                                    '...................................',
+                                    style: TextStyle(
+                                      fontSize: 18,
+                                      color: Theme.of(context).disabledColor,
+                                    ),
+                                  ),
+                                  child: Column(
+                                    children: projects.map((itemElement) {
+                                      final item = itemElement.toJson();
+                                      if (isSearch) {
                                         return Container(
                                           margin: const EdgeInsets.symmetric(
                                             vertical: 2,
@@ -671,176 +700,351 @@ class _ProjectsPageState extends State<ProjectsPage> {
                                           ),
                                         );
                                       } else {
-                                        return Container(
-                                          margin: const EdgeInsets.symmetric(
-                                            vertical: 2,
-                                          ),
-                                          child: InkWell(
-                                            onTap: () {
-                                              goToProjectById(
-                                                  context,
-                                                  item['expand']['project']
-                                                      ['id']);
-                                            },
-                                            child: Container(
-                                              decoration: BoxDecoration(
-                                                color: Colors.white,
-                                                border: Border.all(
-                                                  color: const Color.fromARGB(
-                                                      255, 238, 238, 238),
+                                        if (userType == 'company') {
+                                          return Container(
+                                            margin: const EdgeInsets.symmetric(
+                                              vertical: 2,
+                                            ),
+                                            child: InkWell(
+                                              onTap: () {
+                                                goToProjectById(
+                                                    context, item['id']);
+                                              },
+                                              child: Container(
+                                                decoration: BoxDecoration(
+                                                  color: Colors.white,
+                                                  border: Border.all(
+                                                    color: const Color.fromARGB(
+                                                        255, 238, 238, 238),
+                                                  ),
+                                                  borderRadius:
+                                                      const BorderRadius.all(
+                                                    Radius.circular(8),
+                                                  ),
                                                 ),
-                                                borderRadius:
-                                                    const BorderRadius.all(
-                                                  Radius.circular(8),
+                                                padding:
+                                                    const EdgeInsets.symmetric(
+                                                  vertical: 10,
+                                                  horizontal: 12,
                                                 ),
-                                              ),
-                                              padding:
-                                                  const EdgeInsets.symmetric(
-                                                vertical: 10,
-                                                horizontal: 12,
-                                              ),
-                                              margin:
-                                                  const EdgeInsets.symmetric(
-                                                vertical: 2,
-                                              ),
-                                              child: Row(
-                                                children: [
-                                                  ClipOval(
-                                                    child: item['expand']
-                                                                    ['project']
-                                                                ['img'] ==
-                                                            ''
-                                                        ? Image.asset(
-                                                            'assets/images/newproject.png',
-                                                            height: 60,
-                                                            width: 60,
-                                                          )
-                                                        : FastCachedImage(
-                                                            url:
-                                                                'https://api.timaljob.com/api/files/${item['expand']['project']['collectionId']}/${item['expand']['project']['id']}/${item['expand']['project']['img']}',
-                                                            height: 60,
-                                                            width: 60,
-                                                            fit: BoxFit.cover,
-                                                            fadeInDuration:
-                                                                const Duration(
-                                                                    seconds: 1),
-                                                            errorBuilder:
-                                                                (context,
-                                                                    exception,
-                                                                    stacktrace) {
-                                                              return Text(
-                                                                  stacktrace
-                                                                      .toString());
-                                                            },
-                                                            loadingBuilder:
-                                                                (context,
-                                                                    progress) {
-                                                              return Center(
-                                                                child: SizedBox(
-                                                                  width: 40,
-                                                                  height: 40,
+                                                margin:
+                                                    const EdgeInsets.symmetric(
+                                                  vertical: 2,
+                                                ),
+                                                child: Row(
+                                                  children: [
+                                                    ClipOval(
+                                                      child: item['img'] == ''
+                                                          ? Image.asset(
+                                                              'assets/images/newproject.png',
+                                                              height: 60,
+                                                              width: 60,
+                                                            )
+                                                          : FastCachedImage(
+                                                              url:
+                                                                  'https://api.timaljob.com/api/files/${item['collectionId']}/${item['id']}/${item['img']}',
+                                                              height: 60,
+                                                              width: 60,
+                                                              fit: BoxFit.cover,
+                                                              fadeInDuration:
+                                                                  const Duration(
+                                                                      seconds:
+                                                                          1),
+                                                              errorBuilder:
+                                                                  (context,
+                                                                      exception,
+                                                                      stacktrace) {
+                                                                return Text(
+                                                                    stacktrace
+                                                                        .toString());
+                                                              },
+                                                              loadingBuilder:
+                                                                  (context,
+                                                                      progress) {
+                                                                return Center(
                                                                   child:
-                                                                      CircularProgressIndicator(
-                                                                    color: Colors
-                                                                            .blue[
-                                                                        300],
-                                                                    value: progress
-                                                                        .progressPercentage
-                                                                        .value,
+                                                                      SizedBox(
+                                                                    width: 40,
+                                                                    height: 40,
+                                                                    child:
+                                                                        CircularProgressIndicator(
+                                                                      color: Colors
+                                                                              .blue[
+                                                                          300],
+                                                                      value: progress
+                                                                          .progressPercentage
+                                                                          .value,
+                                                                    ),
                                                                   ),
-                                                                ),
-                                                              );
-                                                            },
-                                                          ),
-                                                  ),
-                                                  const SizedBox(
-                                                    width: 12,
-                                                  ),
-                                                  Container(
-                                                    margin: const EdgeInsets
-                                                        .symmetric(
-                                                      horizontal: 10,
+                                                                );
+                                                              },
+                                                            ),
                                                     ),
-                                                    child: Column(
-                                                      crossAxisAlignment:
-                                                          CrossAxisAlignment
-                                                              .start,
-                                                      children: [
-                                                        Text(
-                                                          capitalizeFirstLetter(
-                                                              item['expand'][
-                                                                      'project']
-                                                                  ['name']),
-                                                          style:
-                                                              const TextStyle(
-                                                            fontWeight:
-                                                                FontWeight.w600,
-                                                            fontSize: 16,
-                                                          ),
-                                                        ),
-                                                        Text(
-                                                          "${langdata.getValue(route: [
-                                                                'client'
-                                                              ])}: ${capitalizeFirstLetter(item['expand']['project']['client'])}",
-                                                          style:
-                                                              const TextStyle(
-                                                            color: Colors.grey,
-                                                          ),
-                                                        ),
-                                                      ],
+                                                    const SizedBox(
+                                                      width: 12,
                                                     ),
-                                                  ),
-                                                  Expanded(
-                                                    child: Container(
-                                                      margin:
-                                                          const EdgeInsets.only(
-                                                        right: 6,
+                                                    Container(
+                                                      margin: const EdgeInsets
+                                                          .symmetric(
+                                                        horizontal: 10,
                                                       ),
-                                                      child: Text(
-                                                        item['expand']['project']['status'] ==
-                                                                0
-                                                            ? langdata.getValue(
-                                                                route: ['deleted'])
-                                                            : item['expand']['project']['status'] ==
-                                                                    1
-                                                                ? langdata.getValue(
-                                                                    route: [
-                                                                        'active'
-                                                                      ])
-                                                                : item['expand']['project']['status'] ==
-                                                                        2
-                                                                    ? langdata.getValue(
-                                                                        route: [
-                                                                            'pending'
-                                                                          ])
-                                                                    : item['expand']['project']['status'] ==
-                                                                            3
-                                                                        ? langdata.getValue(
-                                                                            route: [
-                                                                                'complete'
-                                                                              ])
-                                                                        : item['expand']['project']['status'] == 4
-                                                                            ? langdata.getValue(route: ['cancelled'])
-                                                                            : '',
-                                                        style: const TextStyle(
-                                                          fontSize: 12,
-                                                        ),
-                                                        textAlign:
-                                                            TextAlign.end,
+                                                      child: Column(
+                                                        crossAxisAlignment:
+                                                            CrossAxisAlignment
+                                                                .start,
+                                                        children: [
+                                                          Text(
+                                                            capitalizeFirstLetter(
+                                                                item['name']),
+                                                            style:
+                                                                const TextStyle(
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .w600,
+                                                              fontSize: 16,
+                                                            ),
+                                                          ),
+                                                          Text(
+                                                            "${langdata.getValue(route: [
+                                                                  'client'
+                                                                ])}: ${capitalizeFirstLetter(item['client'])}",
+                                                            style:
+                                                                const TextStyle(
+                                                              color:
+                                                                  Colors.grey,
+                                                            ),
+                                                          ),
+                                                        ],
                                                       ),
                                                     ),
-                                                  ),
-                                                ],
+                                                    Expanded(
+                                                      child: Container(
+                                                        margin: const EdgeInsets
+                                                            .only(
+                                                          right: 6,
+                                                        ),
+                                                        child: Text(
+                                                          item['status'] == 0
+                                                              ? langdata
+                                                                  .getValue(route: [
+                                                                  'deleted'
+                                                                ])
+                                                              : item['status'] ==
+                                                                      1
+                                                                  ? langdata
+                                                                      .getValue(
+                                                                          route: [
+                                                                          'active'
+                                                                        ])
+                                                                  : item['status'] ==
+                                                                          2
+                                                                      ? langdata
+                                                                          .getValue(
+                                                                              route: [
+                                                                              'pending'
+                                                                            ])
+                                                                      : item['status'] ==
+                                                                              3
+                                                                          ? langdata
+                                                                              .getValue(route: [
+                                                                              'complete'
+                                                                            ])
+                                                                          : item['status'] ==
+                                                                                  4
+                                                                              ? langdata.getValue(route: [
+                                                                                  'cancelled'
+                                                                                ])
+                                                                              : '',
+                                                          style:
+                                                              const TextStyle(
+                                                            fontSize: 12,
+                                                          ),
+                                                          textAlign:
+                                                              TextAlign.end,
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  ],
+                                                ),
                                               ),
                                             ),
-                                          ),
-                                        );
+                                          );
+                                        } else {
+                                          return Container(
+                                            margin: const EdgeInsets.symmetric(
+                                              vertical: 2,
+                                            ),
+                                            child: InkWell(
+                                              onTap: () {
+                                                goToProjectById(
+                                                    context,
+                                                    item['expand']['project']
+                                                        ['id']);
+                                              },
+                                              child: Container(
+                                                decoration: BoxDecoration(
+                                                  color: Colors.white,
+                                                  border: Border.all(
+                                                    color: const Color.fromARGB(
+                                                        255, 238, 238, 238),
+                                                  ),
+                                                  borderRadius:
+                                                      const BorderRadius.all(
+                                                    Radius.circular(8),
+                                                  ),
+                                                ),
+                                                padding:
+                                                    const EdgeInsets.symmetric(
+                                                  vertical: 10,
+                                                  horizontal: 12,
+                                                ),
+                                                margin:
+                                                    const EdgeInsets.symmetric(
+                                                  vertical: 2,
+                                                ),
+                                                child: Row(
+                                                  children: [
+                                                    ClipOval(
+                                                      child: item['expand'][
+                                                                      'project']
+                                                                  ['img'] ==
+                                                              ''
+                                                          ? Image.asset(
+                                                              'assets/images/newproject.png',
+                                                              height: 60,
+                                                              width: 60,
+                                                            )
+                                                          : FastCachedImage(
+                                                              url:
+                                                                  'https://api.timaljob.com/api/files/${item['expand']['project']['collectionId']}/${item['expand']['project']['id']}/${item['expand']['project']['img']}',
+                                                              height: 60,
+                                                              width: 60,
+                                                              fit: BoxFit.cover,
+                                                              fadeInDuration:
+                                                                  const Duration(
+                                                                      seconds:
+                                                                          1),
+                                                              errorBuilder:
+                                                                  (context,
+                                                                      exception,
+                                                                      stacktrace) {
+                                                                return Text(
+                                                                    stacktrace
+                                                                        .toString());
+                                                              },
+                                                              loadingBuilder:
+                                                                  (context,
+                                                                      progress) {
+                                                                return Center(
+                                                                  child:
+                                                                      SizedBox(
+                                                                    width: 40,
+                                                                    height: 40,
+                                                                    child:
+                                                                        CircularProgressIndicator(
+                                                                      color: Colors
+                                                                              .blue[
+                                                                          300],
+                                                                      value: progress
+                                                                          .progressPercentage
+                                                                          .value,
+                                                                    ),
+                                                                  ),
+                                                                );
+                                                              },
+                                                            ),
+                                                    ),
+                                                    const SizedBox(
+                                                      width: 12,
+                                                    ),
+                                                    Container(
+                                                      margin: const EdgeInsets
+                                                          .symmetric(
+                                                        horizontal: 10,
+                                                      ),
+                                                      child: Column(
+                                                        crossAxisAlignment:
+                                                            CrossAxisAlignment
+                                                                .start,
+                                                        children: [
+                                                          Text(
+                                                            capitalizeFirstLetter(
+                                                                item['expand'][
+                                                                        'project']
+                                                                    ['name']),
+                                                            style:
+                                                                const TextStyle(
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .w600,
+                                                              fontSize: 16,
+                                                            ),
+                                                          ),
+                                                          Text(
+                                                            "${langdata.getValue(route: [
+                                                                  'client'
+                                                                ])}: ${capitalizeFirstLetter(item['expand']['project']['client'])}",
+                                                            style:
+                                                                const TextStyle(
+                                                              color:
+                                                                  Colors.grey,
+                                                            ),
+                                                          ),
+                                                        ],
+                                                      ),
+                                                    ),
+                                                    Expanded(
+                                                      child: Container(
+                                                        margin: const EdgeInsets
+                                                            .only(
+                                                          right: 6,
+                                                        ),
+                                                        child: Text(
+                                                          item['expand']['project'][
+                                                                      'status'] ==
+                                                                  0
+                                                              ? langdata.getValue(
+                                                                  route: ['deleted'])
+                                                              : item['expand']['project']['status'] ==
+                                                                      1
+                                                                  ? langdata
+                                                                      .getValue(
+                                                                          route: [
+                                                                          'active'
+                                                                        ])
+                                                                  : item['expand']['project']['status'] ==
+                                                                          2
+                                                                      ? langdata
+                                                                          .getValue(
+                                                                              route: [
+                                                                              'pending'
+                                                                            ])
+                                                                      : item['expand']['project']['status'] == 3
+                                                                          ? langdata.getValue(route: ['complete'])
+                                                                          : item['expand']['project']['status'] == 4
+                                                                              ? langdata.getValue(route: ['cancelled'])
+                                                                              : '',
+                                                          style:
+                                                              const TextStyle(
+                                                            fontSize: 12,
+                                                          ),
+                                                          textAlign:
+                                                              TextAlign.end,
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  ],
+                                                ),
+                                              ),
+                                            ),
+                                          );
+                                        }
                                       }
-                                    }
-                                  }).toList(),
+                                    }).toList(),
+                                  ),
                                 ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
                   ),
           ),
@@ -866,6 +1070,7 @@ class _ProjectsPageState extends State<ProjectsPage> {
                       companyId,
                       langdata.getValue(route: ['save']),
                       langdata.getValue(route: ['select_an_option']),
+                      langdata.getValue(route: ['Write_to_find_the_address']),
                     );
                   },
                   backgroundColor: const Color(0xFF163564),
@@ -888,115 +1093,135 @@ class _ProjectsPageState extends State<ProjectsPage> {
                       color: Color(0xFF163564),
                     ),
                   )
-                : SingleChildScrollView(
-                    child: Container(
-                      margin: const EdgeInsets.symmetric(
-                        horizontal: 16,
-                        vertical: 10,
-                      ),
-                      child: Column(
-                        children: [
-                          AnimatedSearchBar(
-                            label: langdata.getValue(route: ['search_here']),
-                            searchDecoration: InputDecoration(
-                              labelText: langdata.getValue(route: ['search']),
-                            ),
-                            onChanged: (value) {
-                              if (context.mounted) {
-                                setState(() {
-                                  _onSearchChanged(value);
-                                });
-                              }
-                            },
+                : Container(
+                    margin: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 10,
+                    ),
+                    child: Column(
+                      children: [
+                        AnimatedSearchBar(
+                          label: langdata.getValue(route: ['search_here']),
+                          searchDecoration: InputDecoration(
+                            labelText: langdata.getValue(route: ['search']),
                           ),
-                          Padding(
-                            padding: const EdgeInsets.all(16.0),
-                            child: SingleChildScrollView(
-                              scrollDirection: Axis.horizontal,
-                              child: Row(
-                                children: [
-                                  InkWell(
-                                    onTap: () {
-                                      getProjectsData(1);
-                                    },
-                                    child: Text(
-                                      langdata.getValue(route: ['active']),
-                                      style: const TextStyle(
-                                        color: Color(0xFF163564),
-                                        fontSize: 20,
-                                        fontWeight: FontWeight.bold,
-                                      ),
+                          onChanged: (value) {
+                            if (context.mounted) {
+                              setState(() {
+                                _onSearchChanged(value);
+                              });
+                            }
+                          },
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.all(16.0),
+                          child: SingleChildScrollView(
+                            scrollDirection: Axis.horizontal,
+                            child: Row(
+                              children: [
+                                InkWell(
+                                  onTap: () {
+                                    getProjectsData(
+                                      1,
+                                      page,
+                                      perPage,
+                                    );
+                                  },
+                                  child: Text(
+                                    langdata.getValue(route: ['active']),
+                                    style: const TextStyle(
+                                      color: Color(0xFF163564),
+                                      fontSize: 20,
+                                      fontWeight: FontWeight.bold,
                                     ),
                                   ),
-                                  const SizedBox(
-                                    width: 16,
-                                  ),
-                                  InkWell(
-                                    onTap: () {
-                                      getProjectsData(2);
-                                    },
-                                    child: Text(
-                                      langdata.getValue(route: ['pending']),
-                                      style: const TextStyle(
-                                        color: Color(0xFF163564),
-                                        fontSize: 20,
-                                        fontWeight: FontWeight.bold,
-                                      ),
+                                ),
+                                const SizedBox(
+                                  width: 16,
+                                ),
+                                InkWell(
+                                  onTap: () {
+                                    getProjectsData(
+                                      2,
+                                      page,
+                                      perPage,
+                                    );
+                                  },
+                                  child: Text(
+                                    langdata.getValue(route: ['pending']),
+                                    style: const TextStyle(
+                                      color: Color(0xFF163564),
+                                      fontSize: 20,
+                                      fontWeight: FontWeight.bold,
                                     ),
                                   ),
-                                  const SizedBox(
-                                    width: 16,
-                                  ),
-                                  InkWell(
-                                    onTap: () {
-                                      getProjectsData(3);
-                                    },
-                                    child: Text(
-                                      langdata.getValue(route: ['complete']),
-                                      style: const TextStyle(
-                                        color: Color(0xFF163564),
-                                        fontSize: 20,
-                                        fontWeight: FontWeight.bold,
-                                      ),
+                                ),
+                                const SizedBox(
+                                  width: 16,
+                                ),
+                                InkWell(
+                                  onTap: () {
+                                    getProjectsData(
+                                      3,
+                                      page,
+                                      perPage,
+                                    );
+                                  },
+                                  child: Text(
+                                    langdata.getValue(route: ['complete']),
+                                    style: const TextStyle(
+                                      color: Color(0xFF163564),
+                                      fontSize: 20,
+                                      fontWeight: FontWeight.bold,
                                     ),
                                   ),
-                                  const SizedBox(
-                                    width: 16,
-                                  ),
-                                  InkWell(
-                                    onTap: () {
-                                      getProjectsData(4);
-                                    },
-                                    child: Text(
-                                      langdata.getValue(route: ['cancelled']),
-                                      style: const TextStyle(
-                                        color: Color(0xFF163564),
-                                        fontSize: 20,
-                                        fontWeight: FontWeight.bold,
-                                      ),
+                                ),
+                                const SizedBox(
+                                  width: 16,
+                                ),
+                                InkWell(
+                                  onTap: () {
+                                    getProjectsData(
+                                      4,
+                                      page,
+                                      perPage,
+                                    );
+                                  },
+                                  child: Text(
+                                    langdata.getValue(route: ['cancelled']),
+                                    style: const TextStyle(
+                                      color: Color(0xFF163564),
+                                      fontSize: 20,
+                                      fontWeight: FontWeight.bold,
                                     ),
                                   ),
-                                  const SizedBox(
-                                    width: 16,
-                                  ),
-                                  InkWell(
-                                    onTap: () {
-                                      getProjectsData(0);
-                                    },
-                                    child: Text(
-                                      langdata.getValue(route: ['deleted']),
-                                      style: const TextStyle(
-                                        color: Color(0xFF163564),
-                                        fontSize: 20,
-                                        fontWeight: FontWeight.bold,
-                                      ),
+                                ),
+                                const SizedBox(
+                                  width: 16,
+                                ),
+                                InkWell(
+                                  onTap: () {
+                                    getProjectsData(
+                                      0,
+                                      page,
+                                      perPage,
+                                    );
+                                  },
+                                  child: Text(
+                                    langdata.getValue(route: ['deleted']),
+                                    style: const TextStyle(
+                                      color: Color(0xFF163564),
+                                      fontSize: 20,
+                                      fontWeight: FontWeight.bold,
                                     ),
                                   ),
-                                ],
-                              ),
+                                ),
+                              ],
                             ),
                           ),
-                          projects.isEmpty
+                        ),
+                        Expanded(
+                          child: projects.isEmpty
                               ? Container(
                                   margin: const EdgeInsets.only(
                                     top: 20,
@@ -1012,168 +1237,26 @@ class _ProjectsPageState extends State<ProjectsPage> {
                                     ),
                                   ),
                                 )
-                              : Column(
-                                  children: projects.map((itemElement) {
-                                    final item = itemElement.toJson();
-                                    if (isSearch) {
-                                      return Container(
-                                        margin: const EdgeInsets.symmetric(
-                                          vertical: 2,
-                                        ),
-                                        child: InkWell(
-                                          onTap: () {
-                                            goToProjectById(
-                                                context, item['id']);
-                                          },
-                                          child: Container(
-                                            decoration: BoxDecoration(
-                                              color: Colors.white,
-                                              border: Border.all(
-                                                color: const Color.fromARGB(
-                                                    255, 238, 238, 238),
-                                              ),
-                                              borderRadius:
-                                                  const BorderRadius.all(
-                                                Radius.circular(8),
-                                              ),
-                                            ),
-                                            padding: const EdgeInsets.symmetric(
-                                              vertical: 10,
-                                              horizontal: 12,
-                                            ),
-                                            margin: const EdgeInsets.symmetric(
-                                              vertical: 2,
-                                            ),
-                                            child: Row(
-                                              children: [
-                                                ClipOval(
-                                                  child: item['img'] == ''
-                                                      ? Image.asset(
-                                                          'assets/images/newproject.png',
-                                                          height: 60,
-                                                          width: 60,
-                                                        )
-                                                      : FastCachedImage(
-                                                          url:
-                                                              'https://api.timaljob.com/api/files/${item['collectionId']}/${item['id']}/${item['img']}',
-                                                          height: 60,
-                                                          width: 60,
-                                                          fit: BoxFit.cover,
-                                                          fadeInDuration:
-                                                              const Duration(
-                                                                  seconds: 1),
-                                                          errorBuilder:
-                                                              (context,
-                                                                  exception,
-                                                                  stacktrace) {
-                                                            return Text(
-                                                                stacktrace
-                                                                    .toString());
-                                                          },
-                                                          loadingBuilder:
-                                                              (context,
-                                                                  progress) {
-                                                            return Center(
-                                                              child: SizedBox(
-                                                                width: 40,
-                                                                height: 40,
-                                                                child:
-                                                                    CircularProgressIndicator(
-                                                                  color: Colors
-                                                                          .blue[
-                                                                      300],
-                                                                  value: progress
-                                                                      .progressPercentage
-                                                                      .value,
-                                                                ),
-                                                              ),
-                                                            );
-                                                          },
-                                                        ),
-                                                ),
-                                                const SizedBox(
-                                                  width: 12,
-                                                ),
-                                                Container(
-                                                  margin: const EdgeInsets
-                                                      .symmetric(
-                                                    horizontal: 10,
-                                                  ),
-                                                  child: Column(
-                                                    crossAxisAlignment:
-                                                        CrossAxisAlignment
-                                                            .start,
-                                                    children: [
-                                                      Text(
-                                                        capitalizeFirstLetter(
-                                                            item['name']),
-                                                        style: const TextStyle(
-                                                          fontWeight:
-                                                              FontWeight.w600,
-                                                          fontSize: 16,
-                                                        ),
-                                                      ),
-                                                      Text(
-                                                        "${langdata.getValue(route: [
-                                                              'client'
-                                                            ])}: ${capitalizeFirstLetter(item['client'])}",
-                                                        style: const TextStyle(
-                                                          color: Colors.grey,
-                                                        ),
-                                                      ),
-                                                    ],
-                                                  ),
-                                                ),
-                                                Expanded(
-                                                  child: Container(
-                                                    margin:
-                                                        const EdgeInsets.only(
-                                                      right: 6,
-                                                    ),
-                                                    child: Text(
-                                                      item['status'] == 0
-                                                          ? langdata.getValue(
-                                                              route: ['deleted'])
-                                                          : item['status'] == 1
-                                                              ? langdata.getValue(
-                                                                  route: [
-                                                                      'active'
-                                                                    ])
-                                                              : item['status'] ==
-                                                                      2
-                                                                  ? langdata
-                                                                      .getValue(
-                                                                          route: [
-                                                                          'pending'
-                                                                        ])
-                                                                  : item['status'] ==
-                                                                          3
-                                                                      ? langdata
-                                                                          .getValue(
-                                                                              route: [
-                                                                              'complete'
-                                                                            ])
-                                                                      : item['status'] ==
-                                                                              4
-                                                                          ? langdata
-                                                                              .getValue(route: [
-                                                                              'cancelled'
-                                                                            ])
-                                                                          : '',
-                                                      style: const TextStyle(
-                                                        fontSize: 12,
-                                                      ),
-                                                      textAlign: TextAlign.end,
-                                                    ),
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
-                                          ),
-                                        ),
-                                      );
-                                    } else {
-                                      if (userType == 'company') {
+                              : RefreshLoadmore(
+                                  onLoadmore: loadMore,
+                                  onRefresh: onRefresh,
+                                  isLastPage: isLast,
+                                  loadingWidget: const Center(
+                                    child: CircularProgressIndicator(
+                                      color: Color(0xFF163564),
+                                    ),
+                                  ),
+                                  noMoreWidget: Text(
+                                    '...................................',
+                                    style: TextStyle(
+                                      fontSize: 18,
+                                      color: Theme.of(context).disabledColor,
+                                    ),
+                                  ),
+                                  child: Column(
+                                    children: projects.map((itemElement) {
+                                      final item = itemElement.toJson();
+                                      if (isSearch) {
                                         return Container(
                                           margin: const EdgeInsets.symmetric(
                                             vertical: 2,
@@ -1337,176 +1420,351 @@ class _ProjectsPageState extends State<ProjectsPage> {
                                           ),
                                         );
                                       } else {
-                                        return Container(
-                                          margin: const EdgeInsets.symmetric(
-                                            vertical: 2,
-                                          ),
-                                          child: InkWell(
-                                            onTap: () {
-                                              goToProjectById(
-                                                  context,
-                                                  item['expand']['project']
-                                                      ['id']);
-                                            },
-                                            child: Container(
-                                              decoration: BoxDecoration(
-                                                color: Colors.white,
-                                                border: Border.all(
-                                                  color: const Color.fromARGB(
-                                                      255, 238, 238, 238),
+                                        if (userType == 'company') {
+                                          return Container(
+                                            margin: const EdgeInsets.symmetric(
+                                              vertical: 2,
+                                            ),
+                                            child: InkWell(
+                                              onTap: () {
+                                                goToProjectById(
+                                                    context, item['id']);
+                                              },
+                                              child: Container(
+                                                decoration: BoxDecoration(
+                                                  color: Colors.white,
+                                                  border: Border.all(
+                                                    color: const Color.fromARGB(
+                                                        255, 238, 238, 238),
+                                                  ),
+                                                  borderRadius:
+                                                      const BorderRadius.all(
+                                                    Radius.circular(8),
+                                                  ),
                                                 ),
-                                                borderRadius:
-                                                    const BorderRadius.all(
-                                                  Radius.circular(8),
+                                                padding:
+                                                    const EdgeInsets.symmetric(
+                                                  vertical: 10,
+                                                  horizontal: 12,
                                                 ),
-                                              ),
-                                              padding:
-                                                  const EdgeInsets.symmetric(
-                                                vertical: 10,
-                                                horizontal: 12,
-                                              ),
-                                              margin:
-                                                  const EdgeInsets.symmetric(
-                                                vertical: 2,
-                                              ),
-                                              child: Row(
-                                                children: [
-                                                  ClipOval(
-                                                    child: item['expand']
-                                                                    ['project']
-                                                                ['img'] ==
-                                                            ''
-                                                        ? Image.asset(
-                                                            'assets/images/newproject.png',
-                                                            height: 60,
-                                                            width: 60,
-                                                          )
-                                                        : FastCachedImage(
-                                                            url:
-                                                                'https://api.timaljob.com/api/files/${item['expand']['project']['collectionId']}/${item['expand']['project']['id']}/${item['expand']['project']['img']}',
-                                                            height: 60,
-                                                            width: 60,
-                                                            fit: BoxFit.cover,
-                                                            fadeInDuration:
-                                                                const Duration(
-                                                                    seconds: 1),
-                                                            errorBuilder:
-                                                                (context,
-                                                                    exception,
-                                                                    stacktrace) {
-                                                              return Text(
-                                                                  stacktrace
-                                                                      .toString());
-                                                            },
-                                                            loadingBuilder:
-                                                                (context,
-                                                                    progress) {
-                                                              return Center(
-                                                                child: SizedBox(
-                                                                  width: 40,
-                                                                  height: 40,
+                                                margin:
+                                                    const EdgeInsets.symmetric(
+                                                  vertical: 2,
+                                                ),
+                                                child: Row(
+                                                  children: [
+                                                    ClipOval(
+                                                      child: item['img'] == ''
+                                                          ? Image.asset(
+                                                              'assets/images/newproject.png',
+                                                              height: 60,
+                                                              width: 60,
+                                                            )
+                                                          : FastCachedImage(
+                                                              url:
+                                                                  'https://api.timaljob.com/api/files/${item['collectionId']}/${item['id']}/${item['img']}',
+                                                              height: 60,
+                                                              width: 60,
+                                                              fit: BoxFit.cover,
+                                                              fadeInDuration:
+                                                                  const Duration(
+                                                                      seconds:
+                                                                          1),
+                                                              errorBuilder:
+                                                                  (context,
+                                                                      exception,
+                                                                      stacktrace) {
+                                                                return Text(
+                                                                    stacktrace
+                                                                        .toString());
+                                                              },
+                                                              loadingBuilder:
+                                                                  (context,
+                                                                      progress) {
+                                                                return Center(
                                                                   child:
-                                                                      CircularProgressIndicator(
-                                                                    color: Colors
-                                                                            .blue[
-                                                                        300],
-                                                                    value: progress
-                                                                        .progressPercentage
-                                                                        .value,
+                                                                      SizedBox(
+                                                                    width: 40,
+                                                                    height: 40,
+                                                                    child:
+                                                                        CircularProgressIndicator(
+                                                                      color: Colors
+                                                                              .blue[
+                                                                          300],
+                                                                      value: progress
+                                                                          .progressPercentage
+                                                                          .value,
+                                                                    ),
                                                                   ),
-                                                                ),
-                                                              );
-                                                            },
-                                                          ),
-                                                  ),
-                                                  const SizedBox(
-                                                    width: 12,
-                                                  ),
-                                                  Container(
-                                                    margin: const EdgeInsets
-                                                        .symmetric(
-                                                      horizontal: 10,
+                                                                );
+                                                              },
+                                                            ),
                                                     ),
-                                                    child: Column(
-                                                      crossAxisAlignment:
-                                                          CrossAxisAlignment
-                                                              .start,
-                                                      children: [
-                                                        Text(
-                                                          capitalizeFirstLetter(
-                                                              item['expand'][
-                                                                      'project']
-                                                                  ['name']),
-                                                          style:
-                                                              const TextStyle(
-                                                            fontWeight:
-                                                                FontWeight.w600,
-                                                            fontSize: 16,
-                                                          ),
-                                                        ),
-                                                        Text(
-                                                          "${langdata.getValue(route: [
-                                                                'client'
-                                                              ])}: ${capitalizeFirstLetter(item['expand']['project']['client'])}",
-                                                          style:
-                                                              const TextStyle(
-                                                            color: Colors.grey,
-                                                          ),
-                                                        ),
-                                                      ],
+                                                    const SizedBox(
+                                                      width: 12,
                                                     ),
-                                                  ),
-                                                  Expanded(
-                                                    child: Container(
-                                                      margin:
-                                                          const EdgeInsets.only(
-                                                        right: 6,
+                                                    Container(
+                                                      margin: const EdgeInsets
+                                                          .symmetric(
+                                                        horizontal: 10,
                                                       ),
-                                                      child: Text(
-                                                        item['expand']['project']['status'] ==
-                                                                0
-                                                            ? langdata.getValue(
-                                                                route: ['deleted'])
-                                                            : item['expand']['project']['status'] ==
-                                                                    1
-                                                                ? langdata.getValue(
-                                                                    route: [
-                                                                        'active'
-                                                                      ])
-                                                                : item['expand']['project']['status'] ==
-                                                                        2
-                                                                    ? langdata.getValue(
-                                                                        route: [
-                                                                            'pending'
-                                                                          ])
-                                                                    : item['expand']['project']['status'] ==
-                                                                            3
-                                                                        ? langdata.getValue(
-                                                                            route: [
-                                                                                'complete'
-                                                                              ])
-                                                                        : item['expand']['project']['status'] == 4
-                                                                            ? langdata.getValue(route: ['cancelled'])
-                                                                            : '',
-                                                        style: const TextStyle(
-                                                          fontSize: 12,
-                                                        ),
-                                                        textAlign:
-                                                            TextAlign.end,
+                                                      child: Column(
+                                                        crossAxisAlignment:
+                                                            CrossAxisAlignment
+                                                                .start,
+                                                        children: [
+                                                          Text(
+                                                            capitalizeFirstLetter(
+                                                                item['name']),
+                                                            style:
+                                                                const TextStyle(
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .w600,
+                                                              fontSize: 16,
+                                                            ),
+                                                          ),
+                                                          Text(
+                                                            "${langdata.getValue(route: [
+                                                                  'client'
+                                                                ])}: ${capitalizeFirstLetter(item['client'])}",
+                                                            style:
+                                                                const TextStyle(
+                                                              color:
+                                                                  Colors.grey,
+                                                            ),
+                                                          ),
+                                                        ],
                                                       ),
                                                     ),
-                                                  ),
-                                                ],
+                                                    Expanded(
+                                                      child: Container(
+                                                        margin: const EdgeInsets
+                                                            .only(
+                                                          right: 6,
+                                                        ),
+                                                        child: Text(
+                                                          item['status'] == 0
+                                                              ? langdata
+                                                                  .getValue(route: [
+                                                                  'deleted'
+                                                                ])
+                                                              : item['status'] ==
+                                                                      1
+                                                                  ? langdata
+                                                                      .getValue(
+                                                                          route: [
+                                                                          'active'
+                                                                        ])
+                                                                  : item['status'] ==
+                                                                          2
+                                                                      ? langdata
+                                                                          .getValue(
+                                                                              route: [
+                                                                              'pending'
+                                                                            ])
+                                                                      : item['status'] ==
+                                                                              3
+                                                                          ? langdata
+                                                                              .getValue(route: [
+                                                                              'complete'
+                                                                            ])
+                                                                          : item['status'] ==
+                                                                                  4
+                                                                              ? langdata.getValue(route: [
+                                                                                  'cancelled'
+                                                                                ])
+                                                                              : '',
+                                                          style:
+                                                              const TextStyle(
+                                                            fontSize: 12,
+                                                          ),
+                                                          textAlign:
+                                                              TextAlign.end,
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  ],
+                                                ),
                                               ),
                                             ),
-                                          ),
-                                        );
+                                          );
+                                        } else {
+                                          return Container(
+                                            margin: const EdgeInsets.symmetric(
+                                              vertical: 2,
+                                            ),
+                                            child: InkWell(
+                                              onTap: () {
+                                                goToProjectById(
+                                                    context,
+                                                    item['expand']['project']
+                                                        ['id']);
+                                              },
+                                              child: Container(
+                                                decoration: BoxDecoration(
+                                                  color: Colors.white,
+                                                  border: Border.all(
+                                                    color: const Color.fromARGB(
+                                                        255, 238, 238, 238),
+                                                  ),
+                                                  borderRadius:
+                                                      const BorderRadius.all(
+                                                    Radius.circular(8),
+                                                  ),
+                                                ),
+                                                padding:
+                                                    const EdgeInsets.symmetric(
+                                                  vertical: 10,
+                                                  horizontal: 12,
+                                                ),
+                                                margin:
+                                                    const EdgeInsets.symmetric(
+                                                  vertical: 2,
+                                                ),
+                                                child: Row(
+                                                  children: [
+                                                    ClipOval(
+                                                      child: item['expand'][
+                                                                      'project']
+                                                                  ['img'] ==
+                                                              ''
+                                                          ? Image.asset(
+                                                              'assets/images/newproject.png',
+                                                              height: 60,
+                                                              width: 60,
+                                                            )
+                                                          : FastCachedImage(
+                                                              url:
+                                                                  'https://api.timaljob.com/api/files/${item['expand']['project']['collectionId']}/${item['expand']['project']['id']}/${item['expand']['project']['img']}',
+                                                              height: 60,
+                                                              width: 60,
+                                                              fit: BoxFit.cover,
+                                                              fadeInDuration:
+                                                                  const Duration(
+                                                                      seconds:
+                                                                          1),
+                                                              errorBuilder:
+                                                                  (context,
+                                                                      exception,
+                                                                      stacktrace) {
+                                                                return Text(
+                                                                    stacktrace
+                                                                        .toString());
+                                                              },
+                                                              loadingBuilder:
+                                                                  (context,
+                                                                      progress) {
+                                                                return Center(
+                                                                  child:
+                                                                      SizedBox(
+                                                                    width: 40,
+                                                                    height: 40,
+                                                                    child:
+                                                                        CircularProgressIndicator(
+                                                                      color: Colors
+                                                                              .blue[
+                                                                          300],
+                                                                      value: progress
+                                                                          .progressPercentage
+                                                                          .value,
+                                                                    ),
+                                                                  ),
+                                                                );
+                                                              },
+                                                            ),
+                                                    ),
+                                                    const SizedBox(
+                                                      width: 12,
+                                                    ),
+                                                    Container(
+                                                      margin: const EdgeInsets
+                                                          .symmetric(
+                                                        horizontal: 10,
+                                                      ),
+                                                      child: Column(
+                                                        crossAxisAlignment:
+                                                            CrossAxisAlignment
+                                                                .start,
+                                                        children: [
+                                                          Text(
+                                                            capitalizeFirstLetter(
+                                                                item['expand'][
+                                                                        'project']
+                                                                    ['name']),
+                                                            style:
+                                                                const TextStyle(
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .w600,
+                                                              fontSize: 16,
+                                                            ),
+                                                          ),
+                                                          Text(
+                                                            "${langdata.getValue(route: [
+                                                                  'client'
+                                                                ])}: ${capitalizeFirstLetter(item['expand']['project']['client'])}",
+                                                            style:
+                                                                const TextStyle(
+                                                              color:
+                                                                  Colors.grey,
+                                                            ),
+                                                          ),
+                                                        ],
+                                                      ),
+                                                    ),
+                                                    Expanded(
+                                                      child: Container(
+                                                        margin: const EdgeInsets
+                                                            .only(
+                                                          right: 6,
+                                                        ),
+                                                        child: Text(
+                                                          item['expand']['project'][
+                                                                      'status'] ==
+                                                                  0
+                                                              ? langdata.getValue(
+                                                                  route: ['deleted'])
+                                                              : item['expand']['project']['status'] ==
+                                                                      1
+                                                                  ? langdata
+                                                                      .getValue(
+                                                                          route: [
+                                                                          'active'
+                                                                        ])
+                                                                  : item['expand']['project']['status'] ==
+                                                                          2
+                                                                      ? langdata
+                                                                          .getValue(
+                                                                              route: [
+                                                                              'pending'
+                                                                            ])
+                                                                      : item['expand']['project']['status'] == 3
+                                                                          ? langdata.getValue(route: ['complete'])
+                                                                          : item['expand']['project']['status'] == 4
+                                                                              ? langdata.getValue(route: ['cancelled'])
+                                                                              : '',
+                                                          style:
+                                                              const TextStyle(
+                                                            fontSize: 12,
+                                                          ),
+                                                          textAlign:
+                                                              TextAlign.end,
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  ],
+                                                ),
+                                              ),
+                                            ),
+                                          );
+                                        }
                                       }
-                                    }
-                                  }).toList(),
+                                    }).toList(),
+                                  ),
                                 ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
                   ),
           ),
@@ -1532,6 +1790,7 @@ class _ProjectsPageState extends State<ProjectsPage> {
                       companyId,
                       langdata.getValue(route: ['save']),
                       langdata.getValue(route: ['select_an_option']),
+                      langdata.getValue(route: ['Write_to_find_the_address']),
                     );
                   },
                   backgroundColor: const Color(0xFF163564),

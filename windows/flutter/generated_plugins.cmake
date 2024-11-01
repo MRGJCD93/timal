@@ -5,6 +5,8 @@
 list(APPEND FLUTTER_PLUGIN_LIST
   emoji_picker_flutter
   file_selector_windows
+  geolocator_windows
+  maps_launcher
   url_launcher_windows
 )
 

@@ -107,8 +107,13 @@ Future<dynamic> getMaterials(
   BuildContext context,
   void Function(String) changeLang,
   String companyId,
+  int page,
+  int perPage,
 ) async {
-  dynamic response = [];
+  dynamic response = [
+    [],
+    0,
+  ];
   try {
     final SharedPreferences prefs = await SharedPreferences.getInstance();
     final String? model = prefs.getString('model');
@@ -131,13 +136,16 @@ Future<dynamic> getMaterials(
     }
 
     final resultList = await pb.collection('materials').getList(
-          page: 1,
-          perPage: 500,
+          page: page,
+          perPage: perPage,
           filter: 'company = "$companyId" && type = "service"',
         );
 
     if (resultList.items.isNotEmpty) {
-      response = resultList.items;
+      response = [
+        resultList.items,
+        resultList.totalItems,
+      ];
       return response;
     } else {
       return response;

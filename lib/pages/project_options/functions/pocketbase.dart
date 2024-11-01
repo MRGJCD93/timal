@@ -9,6 +9,7 @@ import 'package:quickalert/widgets/quickalert_dialog.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timal/pages/login/login.dart';
 import 'package:http/http.dart' as http;
+import 'package:image/image.dart' as img;
 
 final pb = PocketBase("https://api.timaljob.com");
 
@@ -113,10 +114,7 @@ Future<void> updateProjectDB(
 
   if (!pb.authStore.isValid) {
     if (context.mounted) {
-      closeSession(
-        context,
-        changeLang,
-      );
+      closeSession(context, changeLang);
     }
   }
 
@@ -132,19 +130,34 @@ Future<void> updateProjectDB(
     if (mimeType == '') {
       await pb.collection('projects').update(proyectId, body: body);
     } else {
+      final originalImage = img.decodeImage(imageBytes);
+      late List<int> compressedBytes;
+
+      if (originalImage != null) {
+        var resizedImage = originalImage;
+        if (originalImage.width > 1200) {
+          resizedImage = img.copyResize(originalImage, width: 1200);
+        }
+
+        compressedBytes = img.encodeJpg(resizedImage, quality: 85);
+      } else {
+        compressedBytes = imageBytes;
+      }
+
       await pb.collection('projects').update(
         proyectId,
         body: body,
         files: [
           http.MultipartFile.fromBytes(
             'img',
-            imageBytes,
+            compressedBytes,
             filename: imageName,
             contentType: MediaType.parse(mimeType.toString()),
           ),
         ],
       );
     }
+
     QuickAlert.show(
       // ignore: use_build_context_synchronously
       context: context,

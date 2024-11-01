@@ -715,7 +715,7 @@ class _ChatPageState extends State<ChatPage> {
           ? const SafeArea(
               child: Center(
                 child: CircularProgressIndicator(
-                  color: Colors.blue,
+                  color: Color(0xFF163564),
                 ),
               ),
             )

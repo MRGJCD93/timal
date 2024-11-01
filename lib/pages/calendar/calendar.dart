@@ -6,6 +6,7 @@ import 'package:flutter_neat_and_clean_calendar/flutter_neat_and_clean_calendar.
 import 'package:multi_language_json/multi_language_json.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timal/pages/calendar/functions/pocketbase.dart';
+import 'package:timal/pages/info_job/info_job.dart';
 import 'package:timal/pages/projects/functions/pocketbase.dart';
 import 'package:timal/pages/projects/functions/utils.dart';
 
@@ -79,12 +80,36 @@ class _CalendarPageState extends State<CalendarPage> {
             wide: false,
             location: item['expand']['project']['address'],
             id: item['id'],
+            metadata: {
+              'id': item['id'],
+            },
           ),
         );
       }
       setState(() {
         loading = false;
       });
+    }
+  }
+
+  Future<void> gotoSelectedDate(NeatCleanCalendarEvent value) async {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    prefs.setString('informationId', value.metadata?.values.first);
+    var screenWidth = MediaQuery.of(context).size.width;
+    if (screenWidth > 600 && kIsWeb) {
+      widget.mobileRouter(20);
+    } else {
+      if (context.mounted) {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => InfoJobPage(
+              changeLang: widget.changeLang,
+              mobileRouter: widget.mobileRouter,
+            ),
+          ),
+        );
+      }
     }
   }
 
@@ -190,6 +215,7 @@ class _CalendarPageState extends State<CalendarPage> {
                             langdata.getValue(route: ['dateformat']),
                         onEventSelected: (value) {
                           //print('Event selected ${value.summary}');
+                          gotoSelectedDate(value);
                         },
                         onEventLongPressed: (value) {
                           //print('Event long pressed ${value.summary}');
@@ -324,6 +350,7 @@ class _CalendarPageState extends State<CalendarPage> {
                         langdata.getValue(route: ['dateformat']),
                     onEventSelected: (value) {
                       //print('Event selected ${value.summary}');
+                      gotoSelectedDate(value);
                     },
                     onEventLongPressed: (value) {
                       //print('Event long pressed ${value.summary}');

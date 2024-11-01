@@ -1,8 +1,12 @@
 // ignore_for_file: use_build_context_synchronously
 
+import 'dart:async';
+
+import 'package:animated_search_bar/animated_search_bar.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:multi_language_json/multi_language_json.dart';
+import 'package:refresh_loadmore/refresh_loadmore.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timal/pages/projects/functions/pocketbase.dart';
 import 'package:timal/pages/projects/functions/utils.dart';
@@ -31,11 +35,24 @@ class _WorkersPageState extends State<WorkersPage> {
   String projectID = '';
   String companyID = '';
   String userType = '';
+  bool isLast = false;
+  int page = 1;
+  int perPage = 25;
+  Timer? _debounce;
+  String _searchQuery = '';
+  bool isSearch = false;
+  bool isSearching = false;
 
   @override
   void initState() {
     super.initState();
     loadWorkers();
+  }
+
+  @override
+  void dispose() {
+    _debounce?.cancel();
+    super.dispose();
   }
 
   Future<void> loadWorkers() async {
@@ -54,10 +71,17 @@ class _WorkersPageState extends State<WorkersPage> {
       widget.changeLang,
       companyId.toString(),
       projectId.toString(),
+      page,
+      perPage,
     );
     //print(users);
     if (context.mounted) {
       setState(() {
+        isLast = users.isNotEmpty
+            ? perPage >= users[0]['totalItems']
+                ? true
+                : false
+            : true;
         userList = users;
         userType = user['type'];
         projectID = projectId.toString();
@@ -65,6 +89,116 @@ class _WorkersPageState extends State<WorkersPage> {
         loading = false;
       });
     }
+  }
+
+  Future<void> onRefresh() async {
+    setState(() {
+      page = 1;
+      isLast = false;
+    });
+    final List<dynamic> users = await getCompanyUsers(
+      context,
+      widget.changeLang,
+      companyID,
+      projectID,
+      page,
+      perPage,
+    );
+    if (context.mounted) {
+      setState(() {
+        userList = users;
+      });
+    }
+  }
+
+  Future<void> loadMore() async {
+    setState(() {
+      page += 1;
+    });
+    final List<dynamic> users = await getCompanyUsers(
+      context,
+      widget.changeLang,
+      companyID,
+      projectID,
+      page,
+      perPage,
+    );
+    for (var i = 0; i < users.length; i++) {
+      if (context.mounted) {
+        setState(() {
+          userList.add(users[i]);
+        });
+      }
+    }
+    if (context.mounted) {
+      setState(() {
+        isLast = users.isNotEmpty
+            ? perPage >= users[0]['totalItems']
+                ? true
+                : false
+            : true;
+      });
+    }
+  }
+
+  void _onSearchChanged(String query) {
+    if (_debounce?.isActive ?? false) _debounce?.cancel();
+
+    setState(() {
+      isSearching = true;
+    });
+
+    _debounce = Timer(const Duration(milliseconds: 500), () async {
+      if (_searchQuery != query) {
+        if (context.mounted) {
+          setState(() {
+            _searchQuery = query;
+          });
+        }
+        if (query.isEmpty) {
+          if (context.mounted) {
+            setState(() {
+              isSearch = false;
+              isSearching = false;
+            });
+          }
+          final List<dynamic> users = await getCompanyUsers(
+            context,
+            widget.changeLang,
+            companyID,
+            projectID,
+            page,
+            perPage,
+          );
+          if (context.mounted) {
+            setState(() {
+              isLast = users.isNotEmpty
+                  ? perPage >= users[0]['totalItems']
+                      ? true
+                      : false
+                  : true;
+              userList = users;
+            });
+          }
+        } else {
+          final List<dynamic> users = await getCompanyUsersSearch(
+            context,
+            widget.changeLang,
+            companyID,
+            projectID,
+            query,
+          );
+          if (context.mounted) {
+            setState(() {
+              isSearch = true;
+              userList = users;
+              isLast = true;
+              isSearching = false;
+            });
+          }
+        }
+      }
+    });
   }
 
   @override
@@ -105,45 +239,93 @@ class _WorkersPageState extends State<WorkersPage> {
                       color: Color(0xFF163564),
                     ),
                   )
-                : SingleChildScrollView(
-                    child: Container(
-                      margin: const EdgeInsets.symmetric(
-                        horizontal: 100,
-                        vertical: 10,
-                      ),
-                      child: Column(
-                        children: userList.asMap().entries.map((entry) {
-                          int index = entry.key;
-                          final item = entry.value;
-                          //final item = items.toJson();
-                          bool selected = item['selected'];
-                          userListState.add(selected);
-                          userListStateInit.add(selected);
-                          userListStateId.add(item['userId']);
-                          userListStateWorkerId.add(item['workerId']);
-                          return Column(
-                            children: [
-                              ListTile(
-                                leading: Checkbox(
-                                  value: userListState[index],
-                                  activeColor: const Color(0xFF163564),
-                                  onChanged: (bool? value) {
-                                    if (context.mounted) {
-                                      setState(() {
-                                        userListState[index] = value ?? false;
-                                      });
-                                    }
-                                  },
+                : Container(
+                    margin: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 10,
+                    ),
+                    child: Column(
+                      children: [
+                        AnimatedSearchBar(
+                          label: langdata.getValue(route: ['search_here']),
+                          searchDecoration: InputDecoration(
+                            labelText: langdata.getValue(route: ['search']),
+                          ),
+                          onChanged: (value) {
+                            if (context.mounted) {
+                              setState(() {
+                                _onSearchChanged(value);
+                              });
+                            }
+                          },
+                        ),
+                        const SizedBox(
+                          height: 10,
+                        ),
+                        Expanded(
+                          child: isSearching
+                              ? const Center(
+                                  child: CircularProgressIndicator(
+                                    color: Color(0xFF163564),
+                                  ),
+                                )
+                              : RefreshLoadmore(
+                                  onLoadmore: loadMore,
+                                  onRefresh: onRefresh,
+                                  isLastPage: isLast,
+                                  loadingWidget: const Center(
+                                    child: CircularProgressIndicator(
+                                      color: Color(0xFF163564),
+                                    ),
+                                  ),
+                                  noMoreWidget: Text(
+                                    '...................................',
+                                    style: TextStyle(
+                                      fontSize: 18,
+                                      color: Theme.of(context).disabledColor,
+                                    ),
+                                  ),
+                                  child: Column(
+                                    children:
+                                        userList.asMap().entries.map((entry) {
+                                      int index = entry.key;
+                                      final item = entry.value;
+                                      //final item = items.toJson();
+                                      bool selected = item['selected'];
+                                      userListState.add(selected);
+                                      userListStateInit.add(selected);
+                                      userListStateId.add(item['userId']);
+                                      userListStateWorkerId
+                                          .add(item['workerId']);
+                                      return Column(
+                                        children: [
+                                          ListTile(
+                                            leading: Checkbox(
+                                              value: userListState[index],
+                                              activeColor:
+                                                  const Color(0xFF163564),
+                                              onChanged: (bool? value) {
+                                                if (context.mounted) {
+                                                  setState(() {
+                                                    userListState[index] =
+                                                        value ?? false;
+                                                  });
+                                                }
+                                              },
+                                            ),
+                                            title: Text(
+                                              capitalizeFirstLetter(
+                                                  item['name']),
+                                            ),
+                                          ),
+                                          const Divider(),
+                                        ],
+                                      );
+                                    }).toList(),
+                                  ),
                                 ),
-                                title: Text(
-                                  capitalizeFirstLetter(item['name']),
-                                ),
-                              ),
-                              const Divider(),
-                            ],
-                          );
-                        }).toList(),
-                      ),
+                        ),
+                      ],
                     ),
                   ),
           ),
@@ -221,45 +403,93 @@ class _WorkersPageState extends State<WorkersPage> {
                         color: Color(0xFF163564),
                       ),
                     )
-                  : SingleChildScrollView(
-                      child: Container(
-                        margin: const EdgeInsets.symmetric(
-                          horizontal: 16,
-                          vertical: 10,
-                        ),
-                        child: Column(
-                          children: userList.asMap().entries.map((entry) {
-                            int index = entry.key;
-                            final item = entry.value;
-                            //final item = items.toJson();
-                            bool selected = item['selected'];
-                            userListState.add(selected);
-                            userListStateInit.add(selected);
-                            userListStateId.add(item['userId']);
-                            userListStateWorkerId.add(item['workerId']);
-                            return Column(
-                              children: [
-                                ListTile(
-                                  leading: Checkbox(
-                                    value: userListState[index],
-                                    activeColor: const Color(0xFF163564),
-                                    onChanged: (bool? value) {
-                                      if (context.mounted) {
-                                        setState(() {
-                                          userListState[index] = value ?? false;
-                                        });
-                                      }
-                                    },
+                  : Container(
+                      margin: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 10,
+                      ),
+                      child: Column(
+                        children: [
+                          AnimatedSearchBar(
+                            label: langdata.getValue(route: ['search_here']),
+                            searchDecoration: InputDecoration(
+                              labelText: langdata.getValue(route: ['search']),
+                            ),
+                            onChanged: (value) {
+                              if (context.mounted) {
+                                setState(() {
+                                  _onSearchChanged(value);
+                                });
+                              }
+                            },
+                          ),
+                          const SizedBox(
+                            height: 10,
+                          ),
+                          Expanded(
+                            child: isSearching
+                                ? const Center(
+                                    child: CircularProgressIndicator(
+                                      color: Color(0xFF163564),
+                                    ),
+                                  )
+                                : RefreshLoadmore(
+                                    onLoadmore: loadMore,
+                                    onRefresh: onRefresh,
+                                    isLastPage: isLast,
+                                    loadingWidget: const Center(
+                                      child: CircularProgressIndicator(
+                                        color: Color(0xFF163564),
+                                      ),
+                                    ),
+                                    noMoreWidget: Text(
+                                      '...................................',
+                                      style: TextStyle(
+                                        fontSize: 18,
+                                        color: Theme.of(context).disabledColor,
+                                      ),
+                                    ),
+                                    child: Column(
+                                      children:
+                                          userList.asMap().entries.map((entry) {
+                                        int index = entry.key;
+                                        final item = entry.value;
+                                        //final item = items.toJson();
+                                        bool selected = item['selected'];
+                                        userListState.add(selected);
+                                        userListStateInit.add(selected);
+                                        userListStateId.add(item['userId']);
+                                        userListStateWorkerId
+                                            .add(item['workerId']);
+                                        return Column(
+                                          children: [
+                                            ListTile(
+                                              leading: Checkbox(
+                                                value: userListState[index],
+                                                activeColor:
+                                                    const Color(0xFF163564),
+                                                onChanged: (bool? value) {
+                                                  if (context.mounted) {
+                                                    setState(() {
+                                                      userListState[index] =
+                                                          value ?? false;
+                                                    });
+                                                  }
+                                                },
+                                              ),
+                                              title: Text(
+                                                capitalizeFirstLetter(
+                                                    item['name']),
+                                              ),
+                                            ),
+                                            const Divider(),
+                                          ],
+                                        );
+                                      }).toList(),
+                                    ),
                                   ),
-                                  title: Text(
-                                    capitalizeFirstLetter(item['name']),
-                                  ),
-                                ),
-                                const Divider(),
-                              ],
-                            );
-                          }).toList(),
-                        ),
+                          ),
+                        ],
                       ),
                     ),
             ),

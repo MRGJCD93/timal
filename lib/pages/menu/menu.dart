@@ -11,6 +11,8 @@ import 'package:timal/pages/company_profile/company_profile.dart';
 import 'package:timal/pages/company_workers/company_workers.dart';
 import 'package:timal/pages/documents/documents.dart';
 import 'package:timal/pages/home/home.dart';
+import 'package:timal/pages/info_job/info_job.dart';
+import 'package:timal/pages/legal/legal.dart';
 import 'package:timal/pages/materials/materials.dart';
 import 'package:timal/pages/menu/functions/pocketbase.dart';
 import 'package:timal/pages/notifications/notifications.dart';
@@ -39,6 +41,7 @@ class _MenuPageState extends State<MenuPage> {
   late PageController pageController;
   PageController pageControllerSideMenu = PageController();
   SideMenuController sideMenu = SideMenuController();
+  int currentStatusProject = 1;
   @override
   void initState() {
     super.initState();
@@ -53,15 +56,23 @@ class _MenuPageState extends State<MenuPage> {
     super.dispose();
   }
 
-  void mobileRouter(int index, {bool desk = false}) {
+  void mobileRouter(int index, {bool desk = false, int? statusProject}) {
     var screenWidth = MediaQuery.of(context).size.width;
     if (screenWidth > 600 && kIsWeb) {
       sideMenu.changePage(index);
     } else {
       if (context.mounted) {
-        setState(() {
-          selectedIndex = index;
-        });
+        if (statusProject != null) {
+          setState(() {
+            currentStatusProject = statusProject;
+            selectedIndex = index;
+          });
+        } else {
+          setState(() {
+            currentStatusProject = 1;
+            selectedIndex = index;
+          });
+        }
       }
       pageController.animateToPage(
         selectedIndex,
@@ -302,6 +313,7 @@ class _MenuPageState extends State<MenuPage> {
                             ProjectsPage(
                               mobileRouter: mobileRouter,
                               changeLang: widget.changeLang,
+                              statusProject: currentStatusProject,
                             ),
                             NotificationsPage(
                               changeLang: widget.changeLang,
@@ -363,6 +375,13 @@ class _MenuPageState extends State<MenuPage> {
                               changeLang: widget.changeLang,
                               mobileRouter: mobileRouter,
                             ),
+                            LegalPage(
+                              mobileRouter: mobileRouter,
+                            ),
+                            InfoJobPage(
+                              changeLang: widget.changeLang,
+                              mobileRouter: mobileRouter,
+                            ),
                           ],
                         ),
                       ),
@@ -394,6 +413,7 @@ class _MenuPageState extends State<MenuPage> {
               ProjectsPage(
                 mobileRouter: mobileRouter,
                 changeLang: widget.changeLang,
+                statusProject: currentStatusProject,
               ),
               NotificationsPage(
                 changeLang: widget.changeLang,

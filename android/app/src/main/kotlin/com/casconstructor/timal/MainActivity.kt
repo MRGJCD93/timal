@@ -1,4 +1,4 @@
-package com.example.timal
+package com.casconstructor.timal
 
 import io.flutter.embedding.android.FlutterActivity
 

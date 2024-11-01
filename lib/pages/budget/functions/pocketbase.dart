@@ -117,11 +117,18 @@ Future<void> saveNewBudget(
   }
 
   try {
+    final record = await pb.collection('materials').getOne(
+          material,
+          //expand: 'relField1,relField2.subRelField',
+        );
+    dynamic dataInfo = record.toJson();
+
     await pb.collection('budget').create(
       body: {
         "project": projectId,
-        "material": material,
         "amount": quantity,
+        "name": dataInfo['name'],
+        "price": dataInfo['price'].toString(),
       },
     );
 
@@ -187,7 +194,7 @@ Future<List<dynamic>> getBudget(
           page: 1,
           perPage: 500,
           filter: 'project = "$projectId"',
-          expand: 'material',
+          //expand: 'material',
         );
 
     if (resultList.items.isNotEmpty) {
@@ -272,6 +279,75 @@ Future<void> deleteBudget(
           confirmBtnColor: const Color(0xFF163564),
         );
       },
+    );
+  } catch (e) {
+    QuickAlert.show(
+      // ignore: use_build_context_synchronously
+      context: context,
+      width: kIsWeb ? 500 : double.infinity,
+      type: QuickAlertType.error,
+      title: "Error",
+      text: e.toString(),
+      confirmBtnText: 'OK',
+      confirmBtnTextStyle: const TextStyle(
+        color: Colors.white,
+      ),
+      confirmBtnColor: const Color(0xFF163564),
+    );
+  }
+}
+
+Future<void> saveNewCustomBudget(
+  BuildContext context,
+  void Function(String) changeLang,
+  int quantity,
+  String name,
+  String price,
+  String projectId,
+  String title,
+  String subtitle,
+) async {
+  final SharedPreferences prefs = await SharedPreferences.getInstance();
+  final String? model = prefs.getString('model');
+  final String? token = prefs.getString('token');
+
+  pb.authStore.save(
+    token.toString(),
+    model.toString(),
+  );
+
+  if (!pb.authStore.isValid) {
+    if (context.mounted) {
+      closeSession(
+        context,
+        changeLang,
+      );
+    }
+  }
+
+  try {
+    await pb.collection('budget').create(
+      body: {
+        "project": projectId,
+        "amount": quantity,
+        "name": name,
+        "price": price,
+      },
+    );
+
+    QuickAlert.show(
+      // ignore: use_build_context_synchronously
+      context: context,
+      width: kIsWeb ? 500 : double.infinity,
+      type: QuickAlertType.success,
+      title: title,
+      text: subtitle,
+      showConfirmBtn: false,
+      confirmBtnText: 'OK',
+      confirmBtnTextStyle: const TextStyle(
+        color: Colors.white,
+      ),
+      confirmBtnColor: const Color(0xFF163564),
     );
   } catch (e) {
     QuickAlert.show(

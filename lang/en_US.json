@@ -70,7 +70,11 @@
     "email_recovery_title": "Sent",
     "email_recovery_subtitle": "We send you an email to reset your password",
     "pic_title": "well done",
-    "pic_subtitle": "Updated image"
+    "pic_subtitle": "Updated image",
+    "legal": "Legal",
+    "terms": "Terms and conditions",
+    "privacity": "Privacy Policy",
+    "delete_account": "Delete account"
   },
   "menu_desktop": {
     "company": "Company profile",
@@ -109,7 +113,9 @@
     "user_deleted": "User deleted",
     "yes": "Yes",
     "no": "No",
-    "services" : "Services"
+    "services": "Services",
+    "search_here": "Search here",
+    "search": "Search"
   },
   "materials": {
     "title": "Materials",
@@ -176,7 +182,8 @@
     "account_number": "Account number",
     "account_amount": "Account amount",
     "payment_information_saved": "Payment information saved",
-    "calendar": "Calendar"
+    "calendar": "Calendar",
+    "Write_to_find_the_address": "Write to find the address"
   },
   "projects": {
     "active": "Active",
@@ -195,13 +202,16 @@
     "save": "Save",
     "select_an_option": "Select an option",
     "search_here": "Search here",
-    "search": "Search"
+    "search": "Search",
+    "Write_to_find_the_address": "Write to find the address"
   },
   "workers": {
     "title": "Workers",
     "saved": "Saved",
     "workers_saved": "Workers saved",
-    "save": "Save"
+    "save": "Save",
+    "search_here": "Search here",
+    "search": "Search"
   },
   "notifications": {
     "new_project": "New project",
@@ -246,7 +256,14 @@
     "service_added": "Service added",
     "add_service": "Add service",
     "add_new_service": "Add new service",
-    "select_a_service": "Select a service"
+    "select_a_service": "Select a service",
+    "name": "Name",
+    "Price": "Price",
+    "new_added": "New added",
+    "add_new": "Add new",
+    "material": "Material",
+    "service": "Service",
+    "new": "New"
   },
   "documents": {
     "title": "Documents",
@@ -278,5 +295,14 @@
     "thurday": "Thu",
     "friday": "Fri",
     "saturday": "Sat"
+  },
+  "info_job": {
+    "title": "Information",
+    "client": "Client",
+    "job": "Job",
+    "description": "Description",
+    "date": "Date",
+    "hour": "Hour",
+    "address": "Address"
   }
 }

@@ -11,6 +11,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timal/pages/login/login.dart';
 import 'package:http/http.dart' as http;
 import 'package:timal/pages/profile/functions/utils.dart';
+import 'package:image/image.dart' as img;
 
 final pb = PocketBase("https://api.timaljob.com");
 
@@ -115,7 +116,25 @@ Future<void> saveProfilePic(
   }
 
   String? mimeType = lookupMimeType(image.name);
-  Uint8List imageBytes = await image.readAsBytes();
+  Uint8List originalBytes = await image.readAsBytes();
+
+  // Comprimir imagen
+  final originalImage = img.decodeImage(originalBytes);
+  late Uint8List imageBytes;
+
+  if (originalImage != null) {
+    // Redimensionar si es muy grande (máximo 800px)
+    var resizedImage = originalImage;
+    if (originalImage.width > 800) {
+      resizedImage = img.copyResize(originalImage, width: 800);
+    }
+
+    // Comprimir con calidad del 85%
+    List<int> compressedBytes = img.encodeJpg(resizedImage, quality: 85);
+    imageBytes = Uint8List.fromList(compressedBytes);
+  } else {
+    imageBytes = originalBytes;
+  }
 
   final SharedPreferences prefs = await SharedPreferences.getInstance();
   final String? model = prefs.getString('model');

@@ -351,6 +351,24 @@ class _ProfilePageState extends State<ProfilePage> {
                             children: [
                               ListTile(
                                 leading: const Icon(
+                                  Icons.folder_open,
+                                  size: 28,
+                                ),
+                                title: Text(
+                                  langdata.getValue(route: ['legal']),
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                                onTap: () {
+                                  gotoLegal(
+                                    context,
+                                    widget.mobileRouter,
+                                  );
+                                },
+                              ),
+                              ListTile(
+                                leading: const Icon(
                                   Icons.language,
                                   size: 28,
                                 ),
@@ -696,6 +714,24 @@ class _ProfilePageState extends State<ProfilePage> {
                           ),
                           child: Column(
                             children: [
+                              ListTile(
+                                leading: const Icon(
+                                  Icons.folder_open,
+                                  size: 28,
+                                ),
+                                title: Text(
+                                  langdata.getValue(route: ['legal']),
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                                onTap: () {
+                                  gotoLegal(
+                                    context,
+                                    widget.mobileRouter,
+                                  );
+                                },
+                              ),
                               ListTile(
                                 leading: const Icon(
                                   Icons.language,

@@ -37,8 +37,13 @@ Future<void> closeSession(
 Future<dynamic> getNotifications(
   BuildContext context,
   void Function(String) changeLang,
+  int page,
+  int perPage,
 ) async {
-  dynamic response = [];
+  dynamic response = [
+    [],
+    0,
+  ];
   try {
     final SharedPreferences prefs = await SharedPreferences.getInstance();
     final String? model = prefs.getString('model');
@@ -61,14 +66,17 @@ Future<dynamic> getNotifications(
     }
 
     final resultList = await pb.collection('notifications').getList(
-          page: 1,
-          perPage: 100,
+          page: page,
+          perPage: perPage,
           filter: 'user = "$model"',
           sort: '-created',
         );
 
     if (resultList.items.isNotEmpty) {
-      response = resultList.items;
+      response = [
+        resultList.items,
+        resultList.totalItems,
+      ];
       return response;
     } else {
       return response;

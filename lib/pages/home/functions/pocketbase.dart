@@ -68,7 +68,7 @@ Future<Map<String, dynamic>> getLastProjects(
 
     final resultList = await pb.collection('projects').getList(
           page: 1,
-          perPage: 50,
+          perPage: 25,
           filter: 'company.user = "$model"',
           sort: '-created',
           expand: 'company, company.user',
@@ -217,7 +217,7 @@ Future<Map<String, dynamic>> getLastProjectsByWorker(
 
     final resultList = await pb.collection('workers').getList(
           page: 1,
-          perPage: 50,
+          perPage: 25,
           filter: 'user = "$model" && selected = true && user != ""',
           sort: '-created',
           expand: 'project, project.company, user',
