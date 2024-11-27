@@ -1,10 +1,17 @@
+// ignore_for_file: depend_on_referenced_packages
+
+import 'dart:convert';
+
+import 'package:fetch_client/fetch_client.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:onesignal_flutter/onesignal_flutter.dart';
 import 'package:pocketbase/pocketbase.dart';
 import 'package:quickalert/models/quickalert_type.dart';
 import 'package:quickalert/widgets/quickalert_dialog.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timal/pages/login/login.dart';
+import 'package:http/http.dart' as http;
 
 final pb = PocketBase("https://api.timaljob.com");
 
@@ -18,6 +25,10 @@ Future<void> closeSession(
   await prefs.remove('model');
   await prefs.remove('email');
   pb.authStore.clear();
+
+  if (!kIsWeb) {
+    await OneSignal.logout();
+  }
 
   Navigator.pushAndRemoveUntil(
     // ignore: use_build_context_synchronously
@@ -101,6 +112,7 @@ Future<void> saveNewBookingJob(
   String title,
   String subtitle,
   String companyId,
+  String emailUser,
 ) async {
   final SharedPreferences prefs = await SharedPreferences.getInstance();
   final String? model = prefs.getString('model');
@@ -137,6 +149,8 @@ Future<void> saveNewBookingJob(
       "project": projectId,
       "company": companyId,
     });
+
+    await sendNotificationPush([emailUser]);
 
     QuickAlert.show(
       // ignore: use_build_context_synchronously
@@ -403,5 +417,50 @@ Future<void> deleteBookingJob(
       ),
       confirmBtnColor: const Color(0xFF163564),
     );
+  }
+}
+
+Future<void> sendNotificationPush(
+  List<String> usersId,
+) async {
+  try {
+    final client = kIsWeb ? FetchClient(mode: RequestMode.cors) : http.Client();
+
+    var headers = {
+      'Content-Type': 'application/json',
+      'Authorization': 'Basic YjFhYWIxZDYtNjRmMy00M2EzLTllNDgtOWY3ZjgyN2U2NmU2',
+    };
+
+    var body = json.encode({
+      "app_id": "04ef23fb-cbf2-48c9-b5f2-19a9512a59e1",
+      "include_external_user_ids": usersId,
+      "contents": {
+        "en": "New job",
+        "es": "Nuevo trabajo",
+      },
+      "channel_for_external_user_ids": "push"
+    });
+
+    var response = await client.post(
+      Uri.parse('https://onesignal.com/api/v1/notifications'),
+      headers: headers,
+      body: body,
+    );
+
+    if (response.statusCode == 200) {
+      if (kDebugMode) {
+        print('Notificación enviada exitosamente');
+      }
+    } else {
+      if (kDebugMode) {
+        print('Error al enviar notificación: ${response.reasonPhrase}');
+      }
+    }
+
+    client.close();
+  } catch (e) {
+    if (kDebugMode) {
+      print('Error en sendNotificationPush: $e');
+    }
   }
 }

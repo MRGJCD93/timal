@@ -7,6 +7,7 @@ import 'package:timal/pages/home/components/databox.dart';
 import 'package:timal/pages/home/components/project.dart';
 import 'package:timal/pages/home/functions/pocketbase.dart';
 import 'package:timal/pages/home/functions/utils.dart';
+import 'package:timal/pages/notifications/notifications.dart';
 import 'package:timal/pages/projects/functions/pocketbase.dart';
 
 class HomePage extends StatefulWidget {
@@ -89,6 +90,18 @@ class _HomePageState extends State<HomePage> {
 
   void gotoProjects(int statusProject) {
     widget.mobileRouter(1, statusProject: statusProject);
+  }
+
+  void gotoNotifications() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => NotificationsPage(
+          changeLang: widget.changeLang,
+          mobileRouter: widget.mobileRouter,
+        ),
+      ),
+    );
   }
 
   @override
@@ -297,32 +310,82 @@ class _HomePageState extends State<HomePage> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Container(
-                            margin: const EdgeInsets.only(
-                              top: 10,
-                            ),
-                            child: Text(
-                              name,
-                              style: const TextStyle(
-                                fontWeight: FontWeight.bold,
-                                color: Colors.black,
-                                fontSize: 20,
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Container(
+                                    margin: const EdgeInsets.only(
+                                      top: 10,
+                                    ),
+                                    child: Text(
+                                      name,
+                                      style: const TextStyle(
+                                        fontWeight: FontWeight.bold,
+                                        color: Colors.black,
+                                        fontSize: 20,
+                                      ),
+                                    ),
+                                  ),
+                                  Container(
+                                    margin: const EdgeInsets.only(
+                                      bottom: 10,
+                                      top: 4,
+                                    ),
+                                    child: Text(
+                                      langdata.getValue(route: ['welcome']),
+                                      style: const TextStyle(
+                                        fontWeight: FontWeight.bold,
+                                        color: Colors.grey,
+                                        fontSize: 16,
+                                      ),
+                                    ),
+                                  ),
+                                ],
                               ),
-                            ),
-                          ),
-                          Container(
-                            margin: const EdgeInsets.only(
-                              bottom: 10,
-                              top: 4,
-                            ),
-                            child: Text(
-                              langdata.getValue(route: ['welcome']),
-                              style: const TextStyle(
-                                fontWeight: FontWeight.bold,
-                                color: Colors.grey,
-                                fontSize: 16,
-                              ),
-                            ),
+                              Container(
+                                margin: const EdgeInsets.only(
+                                  right: 10,
+                                ),
+                                child: InkWell(
+                                  onTap: () => gotoNotifications(),
+                                  child: Stack(
+                                    children: [
+                                      const Icon(
+                                        Icons.notifications,
+                                        color: Color(0xFF163564),
+                                        size: 28,
+                                      ),
+                                      Positioned(
+                                        right: 0,
+                                        child: Container(
+                                          padding: const EdgeInsets.all(1),
+                                          decoration: BoxDecoration(
+                                            color: Colors.red,
+                                            borderRadius:
+                                                BorderRadius.circular(6),
+                                          ),
+                                          constraints: const BoxConstraints(
+                                            minWidth: 12,
+                                            minHeight: 12,
+                                          ),
+                                          child: const Text(
+                                            '..',
+                                            style: TextStyle(
+                                              color: Colors.red,
+                                              fontSize: 8,
+                                            ),
+                                            textAlign: TextAlign.center,
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              )
+                            ],
                           ),
                           Container(
                             margin: const EdgeInsets.symmetric(

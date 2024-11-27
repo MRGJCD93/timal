@@ -3,9 +3,12 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:chatview/chatview.dart';
+import 'package:fetch_client/fetch_client.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:http_parser/http_parser.dart';
+import 'package:onesignal_flutter/onesignal_flutter.dart';
 import 'package:pocketbase/pocketbase.dart';
 import 'package:quickalert/models/quickalert_type.dart';
 import 'package:quickalert/widgets/quickalert_dialog.dart';
@@ -29,6 +32,10 @@ Future<void> closeSession(
   await prefs.remove('model');
   await prefs.remove('email');
   pb.authStore.clear();
+
+  if (!kIsWeb) {
+    await OneSignal.logout();
+  }
 
   Navigator.pushAndRemoveUntil(
     // ignore: use_build_context_synchronously
@@ -207,6 +214,7 @@ Future<List<dynamic>> getChatUserData(
               '${capitalizeFirstLetter(dataItem['name'])} ${capitalizeFirstLetter(dataItem['lastname'])}',
           'id': dataItem['id'],
           'pic': pic,
+          'email': dataItem['email'],
         };
         response.add(userArray);
       }
@@ -286,6 +294,7 @@ Future<List<dynamic>> getChatCompanyData(
               '${capitalizeFirstLetter(dataItem['expand']['user']['name'])} ${capitalizeFirstLetter(dataItem['expand']['user']['lastname'])}',
           'id': dataItem['expand']['user']['id'],
           'pic': pic,
+          'email': dataItem['expand']['user']['email'],
         };
         response.add(userArray);
       }
@@ -327,6 +336,10 @@ Future<void> saveMessage(
   String messageType,
   String voiceMessageDuration,
   String status,
+  String companyId,
+  List<ChatUser> otherUsers,
+  List<String> usersEmail,
+  String projectName,
 ) async {
   try {
     final SharedPreferences prefs = await SharedPreferences.getInstance();
@@ -377,8 +390,8 @@ Future<void> saveMessage(
       if (originalImage != null) {
         // Redimensionar si es muy grande (máximo 1200px para fotos de chat)
         var resizedImage = originalImage;
-        if (originalImage.width > 1200) {
-          resizedImage = img.copyResize(originalImage, width: 1200);
+        if (originalImage.width > 800) {
+          resizedImage = img.copyResize(originalImage, width: 800);
         }
 
         // Comprimir con calidad del 85%
@@ -440,6 +453,20 @@ Future<void> saveMessage(
     } else {
       await pb.collection('chats').create(body: body);
     }
+
+    for (var i = 0; i < otherUsers.length; i++) {
+      if (otherUsers[i].id != 'startmsg') {
+        await pb.collection('notifications').create(body: {
+          "user": otherUsers[i].id,
+          "type": 'chat',
+          "view": false,
+          "ref": projectId,
+          "project": projectId,
+          "company": companyId,
+        });
+      }
+    }
+    await sendNotificationPush(usersEmail, projectName);
   } catch (e) {
     QuickAlert.show(
       // ignore: use_build_context_synchronously
@@ -569,5 +596,51 @@ Future<dynamic> getMoreChats(
       confirmBtnColor: const Color(0xFF163564),
     );
     return response;
+  }
+}
+
+Future<void> sendNotificationPush(
+  List<String> usersId,
+  String projectName,
+) async {
+  try {
+    final client = kIsWeb ? FetchClient(mode: RequestMode.cors) : http.Client();
+
+    var headers = {
+      'Content-Type': 'application/json',
+      'Authorization': 'Basic YjFhYWIxZDYtNjRmMy00M2EzLTllNDgtOWY3ZjgyN2U2NmU2',
+    };
+
+    var body = json.encode({
+      "app_id": "04ef23fb-cbf2-48c9-b5f2-19a9512a59e1",
+      "include_external_user_ids": usersId,
+      "contents": {
+        "en": "New message - $projectName",
+        "es": "Nuevo mensaje - $projectName",
+      },
+      "channel_for_external_user_ids": "push"
+    });
+
+    var response = await client.post(
+      Uri.parse('https://onesignal.com/api/v1/notifications'),
+      headers: headers,
+      body: body,
+    );
+
+    if (response.statusCode == 200) {
+      if (kDebugMode) {
+        print('Notificación enviada exitosamente');
+      }
+    } else {
+      if (kDebugMode) {
+        print('Error al enviar notificación: ${response.reasonPhrase}');
+      }
+    }
+
+    client.close();
+  } catch (e) {
+    if (kDebugMode) {
+      print('Error en sendNotificationPush: $e');
+    }
   }
 }

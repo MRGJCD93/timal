@@ -86,7 +86,8 @@
     "projects": "Proyectos",
     "home": "Inicio",
     "workers": "Empleados",
-    "services": "Servicios"
+    "services": "Servicios",
+    "calendar": "Calendario"
   },
   "company_profile": {
     "code": "Codigo empresarial",
@@ -214,10 +215,13 @@
     "search": "Buscar"
   },
   "notifications": {
+    "title": "Notificaciones",
     "new_project": "Nuevo proyecto",
     "you_have_been_invited_to_a_project": "Haz sido invitado a un proyecto",
     "new_job": "Nuevo trabajo",
-    "you_have_a_new_booking_job": "Tienes un nuevo trabajo programado"
+    "you_have_a_new_booking_job": "Tienes un nuevo trabajo programado",
+    "your_have_a_new_message": "Tienes un nuevo mensaje",
+    "new_message": "Nuevo mensaje"
   },
   "booking_job": {
     "title": "Programar trabajo",

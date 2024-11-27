@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timal/pages/login/login.dart';
 import 'package:timal/pages/menu/menu.dart';
 import 'package:timal/pages/splash/splash.dart';
+import 'package:onesignal_flutter/onesignal_flutter.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -28,6 +29,7 @@ class _MyAppState extends State<MyApp> {
   @override
   void initState() {
     super.initState();
+    setOnesignal();
     setlanguage();
     loadLogintFunction();
   }
@@ -35,6 +37,17 @@ class _MyAppState extends State<MyApp> {
   @override
   void dispose() {
     super.dispose();
+  }
+
+  Future<void> setOnesignal() async {
+    if (!kIsWeb) {
+      //Remove this method to stop OneSignal Debugging
+      //OneSignal.Debug.setLogLevel(OSLogLevel.verbose);
+
+      OneSignal.initialize("04ef23fb-cbf2-48c9-b5f2-19a9512a59e1");
+
+      OneSignal.Notifications.requestPermission(true);
+    }
   }
 
   Future<void> setlanguage() async {

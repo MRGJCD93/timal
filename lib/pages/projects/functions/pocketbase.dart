@@ -3,6 +3,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:http_parser/http_parser.dart';
+import 'package:onesignal_flutter/onesignal_flutter.dart';
 import 'package:pocketbase/pocketbase.dart';
 import 'package:quickalert/models/quickalert_type.dart';
 import 'package:quickalert/widgets/quickalert_dialog.dart';
@@ -24,6 +25,10 @@ Future<void> closeSession(
   await prefs.remove('model');
   await prefs.remove('email');
   pb.authStore.clear();
+
+  if (!kIsWeb) {
+    await OneSignal.logout();
+  }
 
   Navigator.pushAndRemoveUntil(
     // ignore: use_build_context_synchronously
@@ -231,8 +236,8 @@ Future<void> saveNewProject(
 
       if (originalImage != null) {
         var resizedImage = originalImage;
-        if (originalImage.width > 1200) {
-          resizedImage = img.copyResize(originalImage, width: 1200);
+        if (originalImage.width > 800) {
+          resizedImage = img.copyResize(originalImage, width: 800);
         }
 
         compressedBytes = img.encodeJpg(resizedImage, quality: 85);

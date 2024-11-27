@@ -34,6 +34,7 @@ Future<dynamic> registerFunction(
       "phone": phone.toString(),
       "type": type.toString(),
       "company_id": companyId.toString(),
+      "emailVisibility": true,
     };
 
     final record = await pb.collection('users').create(body: body);

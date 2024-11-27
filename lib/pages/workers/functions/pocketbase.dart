@@ -1,10 +1,17 @@
+// ignore_for_file: depend_on_referenced_packages
+
+import 'dart:convert';
+
+import 'package:fetch_client/fetch_client.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:onesignal_flutter/onesignal_flutter.dart';
 import 'package:pocketbase/pocketbase.dart';
 import 'package:quickalert/models/quickalert_type.dart';
 import 'package:quickalert/widgets/quickalert_dialog.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timal/pages/login/login.dart';
+import 'package:http/http.dart' as http;
 
 final pb = PocketBase("https://api.timaljob.com");
 
@@ -18,6 +25,10 @@ Future<void> closeSession(
   await prefs.remove('model');
   await prefs.remove('email');
   pb.authStore.clear();
+
+  if (!kIsWeb) {
+    await OneSignal.logout();
+  }
 
   Navigator.pushAndRemoveUntil(
     // ignore: use_build_context_synchronously
@@ -88,6 +99,7 @@ Future<List<dynamic>> getCompanyUsers(
             "companyId": companyId,
             "selected": witem['selected'],
             "totalItems": resultList.totalItems,
+            'email': item['email'],
           };
           result.add(user);
         } else {
@@ -100,6 +112,7 @@ Future<List<dynamic>> getCompanyUsers(
             "companyId": companyId,
             "selected": false,
             "totalItems": resultList.totalItems,
+            'email': item['email'],
           };
           result.add(user);
         }
@@ -137,10 +150,12 @@ Future<void> saveWorkers(
   String title,
   String subtitle,
   String projectId,
-  String companyId, {
+  String companyId,
+  List<String> userListEmail, {
   bool change = false,
 }) async {
   try {
+    List<String> usersEmail = [];
     for (var i = 0; i < userListStateInit.length; i++) {
       if (userListStateInit[i] != userListState[i]) {
         if (userListStateWorkerId[i].isEmpty) {
@@ -165,9 +180,11 @@ Future<void> saveWorkers(
             "company": companyId,
           });
         }
+        usersEmail.add(userListEmail[i]);
       }
     }
     await initload();
+    await sendNotificationPush(usersEmail);
     QuickAlert.show(
       // ignore: use_build_context_synchronously
       context: context,
@@ -291,5 +308,50 @@ Future<List<dynamic>> getCompanyUsersSearch(
       confirmBtnColor: const Color(0xFF163564),
     );
     return result;
+  }
+}
+
+Future<void> sendNotificationPush(
+  List<String> usersId,
+) async {
+  try {
+    final client = kIsWeb ? FetchClient(mode: RequestMode.cors) : http.Client();
+
+    var headers = {
+      'Content-Type': 'application/json',
+      'Authorization': 'Basic YjFhYWIxZDYtNjRmMy00M2EzLTllNDgtOWY3ZjgyN2U2NmU2',
+    };
+
+    var body = json.encode({
+      "app_id": "04ef23fb-cbf2-48c9-b5f2-19a9512a59e1",
+      "include_external_user_ids": usersId,
+      "contents": {
+        "en": "You have been added to a new project",
+        "es": "Haz sido añadido a un nuevo proyecto",
+      },
+      "channel_for_external_user_ids": "push"
+    });
+
+    var response = await client.post(
+      Uri.parse('https://onesignal.com/api/v1/notifications'),
+      headers: headers,
+      body: body,
+    );
+
+    if (response.statusCode == 200) {
+      if (kDebugMode) {
+        print('Notificación enviada exitosamente');
+      }
+    } else {
+      if (kDebugMode) {
+        print('Error al enviar notificación: ${response.reasonPhrase}');
+      }
+    }
+
+    client.close();
+  } catch (e) {
+    if (kDebugMode) {
+      print('Error en sendNotificationPush: $e');
+    }
   }
 }

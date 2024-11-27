@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:onesignal_flutter/onesignal_flutter.dart';
 import 'package:pocketbase/pocketbase.dart';
 import 'package:quickalert/models/quickalert_type.dart';
 import 'package:quickalert/widgets/quickalert_dialog.dart';
@@ -19,6 +20,10 @@ Future<void> closeSession(
   await prefs.remove('model');
   await prefs.remove('email');
   pb.authStore.clear();
+
+  if (!kIsWeb) {
+    await OneSignal.logout();
+  }
 
   Navigator.pushAndRemoveUntil(
     // ignore: use_build_context_synchronously
@@ -69,7 +74,7 @@ Future<Map<String, dynamic>> getLastProjects(
     final resultList = await pb.collection('projects').getList(
           page: 1,
           perPage: 25,
-          filter: 'company.user = "$model"',
+          filter: 'company.user = "$model" && status != 0',
           sort: '-created',
           expand: 'company, company.user',
         );

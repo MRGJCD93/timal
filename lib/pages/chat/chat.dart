@@ -44,6 +44,7 @@ class _ChatPageState extends State<ChatPage> {
   bool isSending = false;
   int page = 1;
   bool lastPage = false;
+  List<String> usersEmail = [];
 
   @override
   void initState() {
@@ -101,6 +102,7 @@ class _ChatPageState extends State<ChatPage> {
           profilePhoto: chatUsers[i]['pic'],
         );
         entryUser.add(chatEntry);
+        usersEmail.add(chatUsers[i]['email']);
       }
       if (userData['type'] != 'company') {
         final List<dynamic> chatCompany = await getChatCompanyData(
@@ -115,6 +117,7 @@ class _ChatPageState extends State<ChatPage> {
             profilePhoto: chatCompany[i]['pic'],
           );
           entryUser.add(chatEntry);
+          usersEmail.add(chatCompany[i]['email']);
         }
       }
       List<Message> oldMessages = [];
@@ -564,6 +567,10 @@ class _ChatPageState extends State<ChatPage> {
         messageType.toString(),
         '',
         MessageStatus.read.toString(),
+        companyIdFInal,
+        _chatController.otherUsers,
+        usersEmail,
+        project['name'],
       );
     } finally {
       isSending = false;
@@ -789,7 +796,7 @@ class _ChatPageState extends State<ChatPage> {
                     onTap: () {
                       var screenWidth = MediaQuery.of(context).size.width;
                       if (screenWidth > 600 && kIsWeb) {
-                        widget.mobileRouter(11);
+                        widget.mobileRouter(12);
                       } else {
                         Navigator.pop(context);
                       }
@@ -807,7 +814,7 @@ class _ChatPageState extends State<ChatPage> {
                 onBackPress: () {
                   var screenWidth = MediaQuery.of(context).size.width;
                   if (screenWidth > 600 && kIsWeb) {
-                    widget.mobileRouter(11);
+                    widget.mobileRouter(12);
                   } else {
                     Navigator.pop(context);
                   }

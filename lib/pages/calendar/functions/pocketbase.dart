@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:onesignal_flutter/onesignal_flutter.dart';
 import 'package:pocketbase/pocketbase.dart';
 import 'package:quickalert/models/quickalert_type.dart';
 import 'package:quickalert/widgets/quickalert_dialog.dart';
@@ -18,6 +19,10 @@ Future<void> closeSession(
   await prefs.remove('model');
   await prefs.remove('email');
   pb.authStore.clear();
+
+  if (!kIsWeb) {
+    await OneSignal.logout();
+  }
 
   Navigator.pushAndRemoveUntil(
     // ignore: use_build_context_synchronously
@@ -80,6 +85,82 @@ Future<List<dynamic>> getCalendarTask(
             perPage: 500,
             filter:
                 'user = "$model" && project = "$projectId" && ($month >= start_month && $month <= end_month || start_month <= $month && end_month >= $month)',
+            expand: 'project',
+          );
+
+      if (resultList.items.isNotEmpty) {
+        response = resultList.items;
+        return response;
+      } else {
+        return response;
+      }
+    }
+  } catch (e) {
+    QuickAlert.show(
+      // ignore: use_build_context_synchronously
+      context: context,
+      width: kIsWeb ? 500 : double.infinity,
+      type: QuickAlertType.error,
+      title: "Error",
+      text: e.toString(),
+      confirmBtnText: 'OK',
+      confirmBtnTextStyle: const TextStyle(
+        color: Colors.white,
+      ),
+      confirmBtnColor: const Color(0xFF163564),
+    );
+    return response;
+  }
+}
+
+Future<List<dynamic>> getCalendarTaskMain(
+  BuildContext context,
+  void Function(String) changeLang,
+  int month,
+  bool company,
+) async {
+  List<dynamic> response = [];
+  try {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    final String? model = prefs.getString('model');
+    final String? token = prefs.getString('token');
+
+    pb.authStore.save(
+      token.toString(),
+      model.toString(),
+    );
+
+    if (!pb.authStore.isValid) {
+      if (!context.mounted) {
+        return response;
+      }
+      closeSession(
+        context,
+        changeLang,
+      );
+      return response;
+    }
+    if (company) {
+      final resultList = await pb.collection('calendar_jobs').getList(
+            page: 1,
+            perPage: 500,
+            filter:
+                'user != "" && ($month >= start_month && $month <= end_month || start_month <= $month && end_month >= $month)',
+            expand: 'project',
+          );
+
+      if (resultList.items.isNotEmpty) {
+        response = resultList.items;
+        return response;
+      } else {
+        return response;
+      }
+    } else {
+      final resultList = await pb.collection('calendar_jobs').getList(
+            page: 1,
+            perPage: 500,
+            filter:
+                'user = "$model" && ($month >= start_month && $month <= end_month || start_month <= $month && end_month >= $month)',
             expand: 'project',
           );
 

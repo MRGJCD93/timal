@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+import 'package:onesignal_flutter/onesignal_flutter.dart';
 import 'package:pocketbase/pocketbase.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -26,6 +28,11 @@ Future<dynamic> loginFunction(String user, String pass) async {
     await prefs.setString('token', pb.authStore.token);
     await prefs.setString('model', pb.authStore.model.id);
     await prefs.setString('email', user);
+
+    if (!kIsWeb) {
+      await OneSignal.User.addTagWithKey('email', user);
+      await OneSignal.login(user);
+    }
 
     return authData;
   } catch (e) {

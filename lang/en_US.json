@@ -86,7 +86,8 @@
     "projects": "Projects",
     "home": "Home",
     "workers": "Workers",
-    "services": "Services"
+    "services": "Services",
+    "calendar": "Calendar"
   },
   "company_profile": {
     "code": "Company code",
@@ -214,10 +215,13 @@
     "search": "Search"
   },
   "notifications": {
+    "title": "Notifications",
     "new_project": "New project",
     "you_have_been_invited_to_a_project": "You have been invited to a project",
     "new_job": "New job",
-    "you_have_a_new_booking_job": "You have a new booking job"
+    "you_have_a_new_booking_job": "You have a new booking job",
+    "your_have_a_new_message": "Your have a new message",
+    "new_message": "New message"
   },
   "booking_job": {
     "title": "Booking Job",

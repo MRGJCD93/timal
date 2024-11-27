@@ -2,11 +2,13 @@
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:onesignal_flutter/onesignal_flutter.dart';
 import 'package:pocketbase/pocketbase.dart';
 import 'package:quickalert/models/quickalert_type.dart';
 import 'package:quickalert/widgets/quickalert_dialog.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timal/pages/booking_job/booking_job.dart';
+import 'package:timal/pages/chat/chat.dart';
 import 'package:timal/pages/login/login.dart';
 import 'package:timal/pages/project_options/project_options.dart';
 
@@ -22,6 +24,10 @@ Future<void> closeSession(
   await prefs.remove('model');
   await prefs.remove('email');
   pb.authStore.clear();
+
+  if (!kIsWeb) {
+    await OneSignal.logout();
+  }
 
   Navigator.pushAndRemoveUntil(
     context,
@@ -130,7 +136,7 @@ Future<void> goToNotification(
     if (type == 'project') {
       var screenWidth = MediaQuery.of(context).size.width;
       if (screenWidth > 600 && kIsWeb) {
-        mobileRouter(11);
+        mobileRouter(12);
       } else {
         if (context.mounted) {
           Navigator.push(
@@ -150,13 +156,33 @@ Future<void> goToNotification(
     } else if (type == 'job') {
       var screenWidth = MediaQuery.of(context).size.width;
       if (screenWidth > 600 && kIsWeb) {
-        mobileRouter(13);
+        mobileRouter(14);
       } else {
         if (context.mounted) {
           Navigator.push(
             context,
             MaterialPageRoute(
               builder: (context) => BookingJobPage(
+                changeLang: changeLang,
+                mobileRouter: mobileRouter,
+              ),
+            ),
+          ).then((value) {
+            // Ejecuta la función al regresar
+            loadint();
+          });
+        }
+      }
+    } else if (type == 'chat') {
+      var screenWidth = MediaQuery.of(context).size.width;
+      if (screenWidth > 600 && kIsWeb) {
+        mobileRouter(17);
+      } else {
+        if (context.mounted) {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => ChatPage(
                 changeLang: changeLang,
                 mobileRouter: mobileRouter,
               ),

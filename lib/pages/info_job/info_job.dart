@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:maps_launcher/maps_launcher.dart';
 import 'package:multi_language_json/multi_language_json.dart';
+import 'package:onesignal_flutter/onesignal_flutter.dart';
 import 'package:pocketbase/pocketbase.dart';
 import 'package:quickalert/models/quickalert_type.dart';
 import 'package:quickalert/widgets/quickalert_dialog.dart';
@@ -66,6 +67,10 @@ class _InfoJobPageState extends State<InfoJobPage> {
     await prefs.remove('model');
     await prefs.remove('email');
     pb.authStore.clear();
+
+    if (!kIsWeb) {
+      await OneSignal.logout();
+    }
 
     Navigator.pushAndRemoveUntil(
       // ignore: use_build_context_synchronously
@@ -186,7 +191,7 @@ class _InfoJobPageState extends State<InfoJobPage> {
                 ),
               ),
               onTap: () {
-                widget.mobileRouter(18);
+                widget.mobileRouter(19);
               },
               child: const Icon(
                 Icons.arrow_back_ios_new,

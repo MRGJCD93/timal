@@ -23,7 +23,8 @@ Future<void> addNewBookingJob(
   String projectId,
   String btnSave,
   String textSelect,
-  String companyId, {
+  String companyId,
+  String emailUser, {
   bool first = false,
   DateTime? startDate,
   DateTime? endDate,
@@ -227,11 +228,6 @@ Future<void> addNewBookingJob(
                               paintingStyle: PaintingStyle.stroke,
                               start: const TimeOfDay(hour: 9, minute: 0),
                               end: const TimeOfDay(hour: 12, minute: 0),
-                              /* disabledTime: TimeRange(
-                                startTime: const TimeOfDay(hour: 22, minute: 0),
-                                endTime: const TimeOfDay(hour: 5, minute: 0),
-                              ),
-                              disabledColor: Colors.red.withOpacity(0.5), */
                               strokeWidth: 4,
                               ticks: 24,
                               ticksOffset: -7,
@@ -257,18 +253,33 @@ Future<void> addNewBookingJob(
                               rotateLabels: false,
                               padding: 60,
                             );
-                            final RegExp timeRegExp =
-                                RegExp(r'TimeOfDay\((\d{2}:\d{2})\)');
-                            final matches = timeRegExp
-                                .allMatches(result.toString())
-                                .toList();
 
-                            if (matches.length >= 2) {
-                              // Extraer las horas y concatenarlas con un guion
-                              final startTime = matches[0].group(1); // 09:00
-                              final endTime = matches[1].group(1); // 12:00
-                              hourController.text =
-                                  '$startTime - $endTime'; // 09:00 - 12:00
+                            if (result != null) {
+                              String formatTime(TimeOfDay time) {
+                                String hour =
+                                    time.hour.toString().padLeft(2, '0');
+                                String minute =
+                                    time.minute.toString().padLeft(2, '0');
+                                return '$hour:$minute';
+                              }
+
+                              if (kIsWeb) {
+                                final startTime = formatTime(result.startTime);
+                                final endTime = formatTime(result.endTime);
+                                hourController.text = '$startTime - $endTime';
+                              } else {
+                                final RegExp timeRegExp =
+                                    RegExp(r'TimeOfDay\((\d{2}:\d{2})\)');
+                                final matches = timeRegExp
+                                    .allMatches(result.toString())
+                                    .toList();
+
+                                if (matches.length >= 2) {
+                                  final startTime = matches[0].group(1);
+                                  final endTime = matches[1].group(1);
+                                  hourController.text = '$startTime - $endTime';
+                                }
+                              }
                             }
                           },
                         ),
@@ -342,6 +353,7 @@ Future<void> addNewBookingJob(
                               saveTitle,
                               saveSubtitle,
                               companyId,
+                              emailUser,
                             );
                             await initload();
                             if (context.mounted) {
@@ -597,11 +609,6 @@ Future<void> editBookingJob(
                               paintingStyle: PaintingStyle.stroke,
                               start: const TimeOfDay(hour: 9, minute: 0),
                               end: const TimeOfDay(hour: 12, minute: 0),
-                              /* disabledTime: TimeRange(
-                                startTime: const TimeOfDay(hour: 22, minute: 0),
-                                endTime: const TimeOfDay(hour: 5, minute: 0),
-                              ),
-                              disabledColor: Colors.red.withOpacity(0.5), */
                               strokeWidth: 4,
                               ticks: 24,
                               ticksOffset: -7,
@@ -627,18 +634,33 @@ Future<void> editBookingJob(
                               rotateLabels: false,
                               padding: 60,
                             );
-                            final RegExp timeRegExp =
-                                RegExp(r'TimeOfDay\((\d{2}:\d{2})\)');
-                            final matches = timeRegExp
-                                .allMatches(result.toString())
-                                .toList();
 
-                            if (matches.length >= 2) {
-                              // Extraer las horas y concatenarlas con un guion
-                              final startTime = matches[0].group(1); // 09:00
-                              final endTime = matches[1].group(1); // 12:00
-                              hourController.text =
-                                  '$startTime - $endTime'; // 09:00 - 12:00
+                            if (result != null) {
+                              String formatTime(TimeOfDay time) {
+                                String hour =
+                                    time.hour.toString().padLeft(2, '0');
+                                String minute =
+                                    time.minute.toString().padLeft(2, '0');
+                                return '$hour:$minute';
+                              }
+
+                              if (kIsWeb) {
+                                final startTime = formatTime(result.startTime);
+                                final endTime = formatTime(result.endTime);
+                                hourController.text = '$startTime - $endTime';
+                              } else {
+                                final RegExp timeRegExp =
+                                    RegExp(r'TimeOfDay\((\d{2}:\d{2})\)');
+                                final matches = timeRegExp
+                                    .allMatches(result.toString())
+                                    .toList();
+
+                                if (matches.length >= 2) {
+                                  final startTime = matches[0].group(1);
+                                  final endTime = matches[1].group(1);
+                                  hourController.text = '$startTime - $endTime';
+                                }
+                              }
                             }
                           },
                         ),

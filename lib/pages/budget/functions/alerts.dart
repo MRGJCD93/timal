@@ -180,7 +180,7 @@ Future<void> addNewBudgetMaterial(
                           onPressed: () async {
                             var screenWidth = MediaQuery.of(context).size.width;
                             if (screenWidth > 600 && kIsWeb) {
-                              mobileRouter(16);
+                              mobileRouter(17);
                             } else {
                               if (context.mounted) {
                                 Navigator.push(
@@ -389,7 +389,7 @@ Future<void> addNewBudgetService(
                           onPressed: () async {
                             var screenWidth = MediaQuery.of(context).size.width;
                             if (screenWidth > 600 && kIsWeb) {
-                              mobileRouter(16);
+                              mobileRouter(17);
                             } else {
                               if (context.mounted) {
                                 Navigator.push(

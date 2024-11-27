@@ -28,6 +28,7 @@ class WorkersPage extends StatefulWidget {
 class _WorkersPageState extends State<WorkersPage> {
   bool loading = true;
   List<dynamic> userList = [];
+  List<String> userListEmail = [];
   List<bool> userListState = [];
   List<bool> userListStateInit = [];
   List<String> userListStateId = [];
@@ -224,7 +225,7 @@ class _WorkersPageState extends State<WorkersPage> {
                 ),
               ),
               onTap: () {
-                widget.mobileRouter(11);
+                widget.mobileRouter(12);
               },
               child: const Icon(
                 Icons.arrow_back_ios_new,
@@ -297,6 +298,7 @@ class _WorkersPageState extends State<WorkersPage> {
                                       userListStateId.add(item['userId']);
                                       userListStateWorkerId
                                           .add(item['workerId']);
+                                      userListEmail.add(item['email']);
                                       return Column(
                                         children: [
                                           ListTile(
@@ -353,6 +355,7 @@ class _WorkersPageState extends State<WorkersPage> {
                   langdata.getValue(route: ['workers_saved']),
                   projectID,
                   companyID,
+                  userListEmail,
                 );
               },
               child: Text(
@@ -461,6 +464,7 @@ class _WorkersPageState extends State<WorkersPage> {
                                         userListStateId.add(item['userId']);
                                         userListStateWorkerId
                                             .add(item['workerId']);
+                                        userListEmail.add(item['email']);
                                         return Column(
                                           children: [
                                             ListTile(
@@ -511,6 +515,7 @@ class _WorkersPageState extends State<WorkersPage> {
                   langdata.getValue(route: ['workers_saved']),
                   projectID,
                   companyID,
+                  userListEmail,
                 );
               },
               child: Text(

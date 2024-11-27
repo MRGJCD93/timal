@@ -40,6 +40,7 @@ class _BookingJobPageState extends State<BookingJobPage> {
   bool isLast = false;
   int page = 1;
   int perPage = 25;
+  String emailUser = '';
 
   @override
   void initState() {
@@ -81,6 +82,7 @@ class _BookingJobPageState extends State<BookingJobPage> {
                 : false
             : true;
         userType = user['type'];
+        emailUser = user['email'];
         project = projectId.toString();
         booking = bookingJobs[0];
         companyId = companyIdget.toString();
@@ -162,7 +164,7 @@ class _BookingJobPageState extends State<BookingJobPage> {
                 ),
               ),
               onTap: () {
-                widget.mobileRouter(11);
+                widget.mobileRouter(12);
               },
               child: const Icon(
                 Icons.arrow_back_ios_new,
@@ -413,6 +415,7 @@ class _BookingJobPageState extends State<BookingJobPage> {
                 langdata.getValue(route: ['save']),
                 langdata.getValue(route: ['select_a_worker']),
                 companyId,
+                emailUser,
                 selectedOption: workers,
                 selectedOptionId: workersId,
               );
@@ -690,38 +693,43 @@ class _BookingJobPageState extends State<BookingJobPage> {
                           ),
                   ),
           ),
-          floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
-          floatingActionButton: FloatingActionButton(
-            onPressed: () {
-              addNewBookingJob(
-                context,
-                newJobController,
-                newDescriptionController,
-                newDateController,
-                newHourController,
-                langdata.getValue(route: ['job_name']),
-                langdata.getValue(route: ['job_description']),
-                langdata.getValue(route: ['job_range_date']),
-                langdata.getValue(route: ['job_range_hour']),
-                widget.changeLang,
-                loadBookingJob,
-                langdata.getValue(route: ['saved']),
-                langdata.getValue(route: ['booking_job_saved']),
-                langdata.getValue(route: ['booking_job']),
-                project,
-                langdata.getValue(route: ['save']),
-                langdata.getValue(route: ['select_a_worker']),
-                companyId,
-                selectedOption: workers,
-                selectedOptionId: workersId,
-              );
-            },
-            backgroundColor: const Color(0xFF163564),
-            child: const Icon(
-              Icons.add,
-              color: Colors.white,
-            ),
-          ),
+          floatingActionButtonLocation: userType == 'company'
+              ? FloatingActionButtonLocation.endFloat
+              : null,
+          floatingActionButton: userType == 'company'
+              ? FloatingActionButton(
+                  onPressed: () {
+                    addNewBookingJob(
+                      context,
+                      newJobController,
+                      newDescriptionController,
+                      newDateController,
+                      newHourController,
+                      langdata.getValue(route: ['job_name']),
+                      langdata.getValue(route: ['job_description']),
+                      langdata.getValue(route: ['job_range_date']),
+                      langdata.getValue(route: ['job_range_hour']),
+                      widget.changeLang,
+                      loadBookingJob,
+                      langdata.getValue(route: ['saved']),
+                      langdata.getValue(route: ['booking_job_saved']),
+                      langdata.getValue(route: ['booking_job']),
+                      project,
+                      langdata.getValue(route: ['save']),
+                      langdata.getValue(route: ['select_a_worker']),
+                      companyId,
+                      emailUser,
+                      selectedOption: workers,
+                      selectedOptionId: workersId,
+                    );
+                  },
+                  backgroundColor: const Color(0xFF163564),
+                  child: const Icon(
+                    Icons.add,
+                    color: Colors.white,
+                  ),
+                )
+              : null,
         ),
       );
     }

@@ -97,7 +97,7 @@ class _CalendarPageState extends State<CalendarPage> {
     prefs.setString('informationId', value.metadata?.values.first);
     var screenWidth = MediaQuery.of(context).size.width;
     if (screenWidth > 600 && kIsWeb) {
-      widget.mobileRouter(20);
+      widget.mobileRouter(21);
     } else {
       if (context.mounted) {
         Navigator.push(
@@ -136,7 +136,7 @@ class _CalendarPageState extends State<CalendarPage> {
                 ),
               ),
               onTap: () {
-                widget.mobileRouter(11);
+                widget.mobileRouter(12);
               },
               child: const Icon(
                 Icons.arrow_back_ios_new,

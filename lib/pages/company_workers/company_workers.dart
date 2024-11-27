@@ -90,7 +90,7 @@ class _CompanyWorkersPageState extends State<CompanyWorkersPage> {
     await prefs.setString('workerpermissionuserid', userId);
     var screenWidth = MediaQuery.of(context).size.width;
     if (screenWidth > 600 && kIsWeb) {
-      widget.mobileRouter(17);
+      widget.mobileRouter(18);
     } else {
       if (context.mounted) {
         Navigator.push(

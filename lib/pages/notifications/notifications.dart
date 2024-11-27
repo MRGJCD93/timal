@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:multi_language_json/multi_language_json.dart';
 import 'package:pocketbase/pocketbase.dart';
@@ -115,113 +116,264 @@ class _NotificationsPageState extends State<NotificationsPage> {
 
   @override
   Widget build(BuildContext context) {
-    return MultiStreamLanguage(
-      screenRoute: const ['notifications'],
-      builder: (c, langdata) => Scaffold(
-        body: SafeArea(
-          child: loading
-              ? const Center(
-                  child: CircularProgressIndicator(
-                    color: Color(0xFF163564),
-                  ),
-                )
-              : Container(
-                  margin: const EdgeInsets.symmetric(
-                    horizontal: 16,
-                    vertical: 10,
-                  ),
-                  child: notification.isEmpty
-                      ? Container(
-                          margin: const EdgeInsets.only(
-                            top: 20,
-                          ),
-                          child: Center(
-                            child: Image.asset(
-                              'assets/images/empty_bell.png',
-                              height: 300,
-                              width: 300,
-                              opacity: const AlwaysStoppedAnimation(
-                                0.1,
+    var screenWidth = MediaQuery.of(context).size.width;
+    if (screenWidth > 600 && kIsWeb) {
+      return MultiStreamLanguage(
+        screenRoute: const ['notifications'],
+        builder: (c, langdata) => Scaffold(
+          body: SafeArea(
+            child: loading
+                ? const Center(
+                    child: CircularProgressIndicator(
+                      color: Color(0xFF163564),
+                    ),
+                  )
+                : Container(
+                    margin: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 10,
+                    ),
+                    child: notification.isEmpty
+                        ? Container(
+                            margin: const EdgeInsets.only(
+                              top: 20,
+                            ),
+                            child: Center(
+                              child: Image.asset(
+                                'assets/images/empty_bell.png',
+                                height: 300,
+                                width: 300,
+                                opacity: const AlwaysStoppedAnimation(
+                                  0.1,
+                                ),
                               ),
                             ),
-                          ),
-                        )
-                      : RefreshLoadmore(
-                          onLoadmore: loadMore,
-                          onRefresh: onRefresh,
-                          isLastPage: isLast,
-                          loadingWidget: const Center(
-                            child: CircularProgressIndicator(
-                              color: Color(0xFF163564),
+                          )
+                        : RefreshLoadmore(
+                            onLoadmore: loadMore,
+                            onRefresh: onRefresh,
+                            isLastPage: isLast,
+                            loadingWidget: const Center(
+                              child: CircularProgressIndicator(
+                                color: Color(0xFF163564),
+                              ),
                             ),
-                          ),
-                          noMoreWidget: Text(
-                            '...................................',
-                            style: TextStyle(
-                              fontSize: 18,
-                              color: Theme.of(context).disabledColor,
+                            noMoreWidget: Text(
+                              '...................................',
+                              style: TextStyle(
+                                fontSize: 18,
+                                color: Theme.of(context).disabledColor,
+                              ),
                             ),
-                          ),
-                          child: Column(
-                            children: notification.map((itemElement) {
-                              final item = itemElement.toJson();
-                              return Column(
-                                children: [
-                                  ListTile(
-                                    leading: Icon(
-                                      Icons.notifications,
-                                      color: item['view'] == true
-                                          ? Colors.grey
-                                          : const Color(0xFF163564),
-                                    ),
-                                    title: Text(
-                                      item['type'] == 'project'
-                                          ? langdata
-                                              .getValue(route: ['new_project'])
-                                          : item['type'] == 'job'
-                                              ? langdata
-                                                  .getValue(route: ['new_job'])
-                                              : '',
-                                      style: const TextStyle(
-                                        fontWeight: FontWeight.bold,
+                            child: Column(
+                              children: notification.map((itemElement) {
+                                final item = itemElement.toJson();
+                                return Column(
+                                  children: [
+                                    ListTile(
+                                      leading: Icon(
+                                        Icons.notifications,
+                                        color: item['view'] == true
+                                            ? Colors.grey
+                                            : const Color(0xFF163564),
                                       ),
+                                      title: Text(
+                                        item['type'] == 'project'
+                                            ? langdata.getValue(
+                                                route: ['new_project'])
+                                            : item['type'] == 'job'
+                                                ? langdata.getValue(
+                                                    route: ['new_job'])
+                                                : item['type'] == 'chat'
+                                                    ? langdata.getValue(
+                                                        route: ['new_message'])
+                                                    : '',
+                                        style: const TextStyle(
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      ),
+                                      subtitle: Text(
+                                        item['type'] == 'project'
+                                            ? langdata.getValue(route: [
+                                                'you_have_been_invited_to_a_project'
+                                              ])
+                                            : item['type'] == 'job'
+                                                ? langdata.getValue(route: [
+                                                    'you_have_a_new_booking_job'
+                                                  ])
+                                                : item['type'] == 'chat'
+                                                    ? langdata.getValue(route: [
+                                                        'your_have_a_new_message'
+                                                      ])
+                                                    : '',
+                                      ),
+                                      onTap: () {
+                                        goToNotification(
+                                          context,
+                                          widget.changeLang,
+                                          widget.mobileRouter,
+                                          item['type'],
+                                          item['view'],
+                                          item['ref'],
+                                          item['user'],
+                                          item['id'],
+                                          item['project'],
+                                          item['company'],
+                                          loadNotifications,
+                                        );
+                                      },
                                     ),
-                                    subtitle: Text(
-                                      item['type'] == 'project'
-                                          ? langdata.getValue(route: [
-                                              'you_have_been_invited_to_a_project'
-                                            ])
-                                          : item['type'] == 'job'
-                                              ? langdata.getValue(route: [
-                                                  'you_have_a_new_booking_job'
-                                                ])
-                                              : '',
-                                    ),
-                                    onTap: () {
-                                      goToNotification(
-                                        context,
-                                        widget.changeLang,
-                                        widget.mobileRouter,
-                                        item['type'],
-                                        item['view'],
-                                        item['ref'],
-                                        item['user'],
-                                        item['id'],
-                                        item['project'],
-                                        item['company'],
-                                        loadNotifications,
-                                      );
-                                    },
-                                  ),
-                                  const Divider(),
-                                ],
-                              );
-                            }).toList(),
+                                    const Divider(),
+                                  ],
+                                );
+                              }).toList(),
+                            ),
                           ),
-                        ),
-                ),
+                  ),
+          ),
         ),
-      ),
-    );
+      );
+    } else {
+      return MultiStreamLanguage(
+        screenRoute: const ['notifications'],
+        builder: (c, langdata) => Scaffold(
+          appBar: AppBar(
+            backgroundColor:
+                loading ? Colors.transparent : const Color(0xFF163564),
+            title: Text(
+              langdata.getValue(route: ['title']),
+              style: const TextStyle(
+                color: Colors.white,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            leading: InkWell(
+              borderRadius: const BorderRadius.all(
+                Radius.circular(
+                  4,
+                ),
+              ),
+              onTap: () {
+                Navigator.pop(context);
+              },
+              child: const Icon(
+                Icons.arrow_back_ios_new,
+                color: Colors.white,
+              ),
+            ),
+          ),
+          body: SafeArea(
+            child: loading
+                ? const Center(
+                    child: CircularProgressIndicator(
+                      color: Color(0xFF163564),
+                    ),
+                  )
+                : Container(
+                    margin: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 10,
+                    ),
+                    child: notification.isEmpty
+                        ? Container(
+                            margin: const EdgeInsets.only(
+                              top: 20,
+                            ),
+                            child: Center(
+                              child: Image.asset(
+                                'assets/images/empty_bell.png',
+                                height: 300,
+                                width: 300,
+                                opacity: const AlwaysStoppedAnimation(
+                                  0.1,
+                                ),
+                              ),
+                            ),
+                          )
+                        : RefreshLoadmore(
+                            onLoadmore: loadMore,
+                            onRefresh: onRefresh,
+                            isLastPage: isLast,
+                            loadingWidget: const Center(
+                              child: CircularProgressIndicator(
+                                color: Color(0xFF163564),
+                              ),
+                            ),
+                            noMoreWidget: Text(
+                              '...................................',
+                              style: TextStyle(
+                                fontSize: 18,
+                                color: Theme.of(context).disabledColor,
+                              ),
+                            ),
+                            child: Column(
+                              children: notification.map((itemElement) {
+                                final item = itemElement.toJson();
+                                return Column(
+                                  children: [
+                                    ListTile(
+                                      leading: Icon(
+                                        Icons.notifications,
+                                        color: item['view'] == true
+                                            ? Colors.grey
+                                            : const Color(0xFF163564),
+                                      ),
+                                      title: Text(
+                                        item['type'] == 'project'
+                                            ? langdata.getValue(
+                                                route: ['new_project'])
+                                            : item['type'] == 'job'
+                                                ? langdata.getValue(
+                                                    route: ['new_job'])
+                                                : item['type'] == 'chat'
+                                                    ? langdata.getValue(
+                                                        route: ['new_message'])
+                                                    : '',
+                                        style: const TextStyle(
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      ),
+                                      subtitle: Text(
+                                        item['type'] == 'project'
+                                            ? langdata.getValue(route: [
+                                                'you_have_been_invited_to_a_project'
+                                              ])
+                                            : item['type'] == 'job'
+                                                ? langdata.getValue(route: [
+                                                    'you_have_a_new_booking_job'
+                                                  ])
+                                                : item['type'] == 'chat'
+                                                    ? langdata.getValue(route: [
+                                                        'your_have_a_new_message'
+                                                      ])
+                                                    : '',
+                                      ),
+                                      onTap: () {
+                                        goToNotification(
+                                          context,
+                                          widget.changeLang,
+                                          widget.mobileRouter,
+                                          item['type'],
+                                          item['view'],
+                                          item['ref'],
+                                          item['user'],
+                                          item['id'],
+                                          item['project'],
+                                          item['company'],
+                                          loadNotifications,
+                                        );
+                                      },
+                                    ),
+                                    const Divider(),
+                                  ],
+                                );
+                              }).toList(),
+                            ),
+                          ),
+                  ),
+          ),
+        ),
+      );
+    }
   }
 }

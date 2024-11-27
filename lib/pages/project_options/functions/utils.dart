@@ -11,7 +11,7 @@ Future<void> goToWorkeres(
     BuildContext context, changeLang, mobileRouter) async {
   var screenWidth = MediaQuery.of(context).size.width;
   if (screenWidth > 600 && kIsWeb) {
-    mobileRouter(12);
+    mobileRouter(13);
   } else {
     if (context.mounted) {
       Navigator.push(
@@ -31,7 +31,7 @@ Future<void> goToBookingJob(
     BuildContext context, changeLang, mobileRouter) async {
   var screenWidth = MediaQuery.of(context).size.width;
   if (screenWidth > 600 && kIsWeb) {
-    mobileRouter(13);
+    mobileRouter(14);
   } else {
     if (context.mounted) {
       Navigator.push(
@@ -50,7 +50,7 @@ Future<void> goToBookingJob(
 Future<void> goToBudget(BuildContext context, changeLang, mobileRouter) async {
   var screenWidth = MediaQuery.of(context).size.width;
   if (screenWidth > 600 && kIsWeb) {
-    mobileRouter(14);
+    mobileRouter(15);
   } else {
     if (context.mounted) {
       Navigator.push(
@@ -70,7 +70,7 @@ Future<void> goToDocuments(
     BuildContext context, changeLang, mobileRouter) async {
   var screenWidth = MediaQuery.of(context).size.width;
   if (screenWidth > 600 && kIsWeb) {
-    mobileRouter(15);
+    mobileRouter(16);
   } else {
     if (context.mounted) {
       Navigator.push(
@@ -89,7 +89,7 @@ Future<void> goToDocuments(
 Future<void> goToChat(BuildContext context, changeLang, mobileRouter) async {
   var screenWidth = MediaQuery.of(context).size.width;
   if (screenWidth > 600 && kIsWeb) {
-    mobileRouter(16);
+    mobileRouter(17);
   } else {
     if (context.mounted) {
       Navigator.push(
@@ -109,7 +109,7 @@ Future<void> goToCalendar(
     BuildContext context, changeLang, mobileRouter) async {
   var screenWidth = MediaQuery.of(context).size.width;
   if (screenWidth > 600 && kIsWeb) {
-    mobileRouter(18);
+    mobileRouter(19);
   } else {
     if (context.mounted) {
       Navigator.push(

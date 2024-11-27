@@ -36,7 +36,7 @@ void gotoLegal(
 ) {
   var screenWidth = MediaQuery.of(context).size.width;
   if (screenWidth > 600 && kIsWeb) {
-    mobileRouter(19);
+    mobileRouter(20);
   } else {
     if (context.mounted) {
       Navigator.push(

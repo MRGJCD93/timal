@@ -6,12 +6,14 @@ import 'package:multi_language_json/multi_language_json.dart';
 import 'package:timal/pages/booking_job/booking_job.dart';
 import 'package:timal/pages/budget/budget.dart';
 import 'package:timal/pages/calendar/calendar.dart';
+import 'package:timal/pages/calendar_main/calendar_main.dart';
 import 'package:timal/pages/chat/chat.dart';
 import 'package:timal/pages/company_profile/company_profile.dart';
 import 'package:timal/pages/company_workers/company_workers.dart';
 import 'package:timal/pages/documents/documents.dart';
 import 'package:timal/pages/home/home.dart';
 import 'package:timal/pages/info_job/info_job.dart';
+import 'package:timal/pages/info_job/info_job_main.dart';
 import 'package:timal/pages/legal/legal.dart';
 import 'package:timal/pages/materials/materials.dart';
 import 'package:timal/pages/menu/functions/pocketbase.dart';
@@ -133,7 +135,7 @@ class _MenuPageState extends State<MenuPage> {
                             const Divider(indent: 8.0, endIndent: 8.0),
                           ],
                         ),
-                        footer: Padding(
+                        /* footer: Padding(
                           padding: const EdgeInsets.all(8.0),
                           child: Container(
                             width: double.infinity,
@@ -149,7 +151,7 @@ class _MenuPageState extends State<MenuPage> {
                               ),
                             ),
                           ),
-                        ),
+                        ), */
                         items: [
                           SideMenuItem(
                             title: langdata.getValue(route: ['home']),
@@ -164,6 +166,13 @@ class _MenuPageState extends State<MenuPage> {
                               sideMenu.changePage(index);
                             },
                             icon: const Icon(Icons.all_inbox),
+                          ),
+                          SideMenuItem(
+                            title: langdata.getValue(route: ['calendar']),
+                            onTap: (index, _) {
+                              sideMenu.changePage(index);
+                            },
+                            icon: const Icon(Icons.perm_contact_calendar),
                           ),
                           SideMenuItem(
                             title: langdata.getValue(route: ['notifications']),
@@ -315,6 +324,10 @@ class _MenuPageState extends State<MenuPage> {
                               changeLang: widget.changeLang,
                               statusProject: currentStatusProject,
                             ),
+                            CalendarMainPage(
+                              changeLang: widget.changeLang,
+                              mobileRouter: mobileRouter,
+                            ),
                             NotificationsPage(
                               changeLang: widget.changeLang,
                               mobileRouter: mobileRouter,
@@ -382,6 +395,10 @@ class _MenuPageState extends State<MenuPage> {
                               changeLang: widget.changeLang,
                               mobileRouter: mobileRouter,
                             ),
+                            InfoJobMainPage(
+                              changeLang: widget.changeLang,
+                              mobileRouter: mobileRouter,
+                            ),
                           ],
                         ),
                       ),
@@ -415,7 +432,7 @@ class _MenuPageState extends State<MenuPage> {
                 changeLang: widget.changeLang,
                 statusProject: currentStatusProject,
               ),
-              NotificationsPage(
+              CalendarMainPage(
                 changeLang: widget.changeLang,
                 mobileRouter: mobileRouter,
               ),
@@ -442,8 +459,8 @@ class _MenuPageState extends State<MenuPage> {
                 outlinedIcon: Icons.all_inbox_outlined,
               ),
               BarItem(
-                filledIcon: Icons.notifications,
-                outlinedIcon: Icons.notifications_outlined,
+                filledIcon: Icons.perm_contact_calendar,
+                outlinedIcon: Icons.perm_contact_calendar_outlined,
               ),
               BarItem(
                 filledIcon: Icons.person,

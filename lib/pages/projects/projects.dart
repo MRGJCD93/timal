@@ -58,11 +58,7 @@ class _ProjectsPageState extends State<ProjectsPage> {
 
   @override
   void dispose() {
-    _debounce?.cancel(); // Cancela el debounce al destruir el widget
-    /* nameController.dispose();
-    descriptionController.dispose();
-    addressController.dispose();
-    clientController.dispose(); */
+    _debounce?.cancel();
     super.dispose();
   }
 
@@ -242,7 +238,7 @@ class _ProjectsPageState extends State<ProjectsPage> {
     await prefs.setString('companyId', companyId);
     var screenWidth = MediaQuery.of(context).size.width;
     if (screenWidth > 600 && kIsWeb) {
-      widget.mobileRouter(11);
+      widget.mobileRouter(12);
     } else {
       if (context.mounted) {
         Navigator.push(

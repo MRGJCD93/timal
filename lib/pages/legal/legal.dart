@@ -38,7 +38,7 @@ class _LegalPageState extends State<LegalPage> {
                 ),
               ),
               onTap: () {
-                widget.mobileRouter(3);
+                widget.mobileRouter(4);
               },
               child: const Icon(
                 Icons.arrow_back_ios_new,

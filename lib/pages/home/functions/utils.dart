@@ -23,7 +23,7 @@ Future<void> goToProjectById(
   // ignore: use_build_context_synchronously
   var screenWidth = MediaQuery.of(context).size.width;
   if (screenWidth > 600 && kIsWeb) {
-    mobileRouter(11);
+    mobileRouter(12);
   } else {
     if (context.mounted) {
       Navigator.push(
