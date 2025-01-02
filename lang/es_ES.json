@@ -204,7 +204,9 @@
     "select_an_option": "Selecciona una opcion",
     "search_here": "Busca aqui",
     "search": "Buscar",
-    "Write_to_find_the_address": "Escribe para buscar la direccion"
+    "Write_to_find_the_address": "Escribe para buscar la direccion",
+    "alert": "Alerta",
+    "fill": "Todos los compos deben estar completos"
   },
   "workers": {
     "title": "Empleados",

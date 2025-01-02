@@ -66,7 +66,7 @@ Future<List<dynamic>> getCompanyWorkers(
       return response;
     }
 
-    final resultList = await pb.collection('users').getList(
+    final resultList = await pb.collection('user_with_pic').getList(
           page: page,
           perPage: perPage,
           filter: 'company_id = "$companyId"',
@@ -75,16 +75,10 @@ Future<List<dynamic>> getCompanyWorkers(
     if (resultList.totalItems > 0) {
       for (var i = 0; i < resultList.items.length; i++) {
         var dataItem = resultList.items[i].toJson();
-        final resulPic = await pb.collection('user_pic').getList(
-              page: 1,
-              perPage: 1,
-              filter: 'user = "${dataItem['id']}"',
-            );
         String pic = '';
-        if (resulPic.items.isNotEmpty) {
-          dynamic picData = resulPic.items[0].toJson();
+        if (dataItem['img'] != null && dataItem['img'].isNotEmpty) {
           pic =
-              'https://api.timaljob.com/api/files/${picData['collectionId']}/${picData['id']}/${picData['img']}';
+              'https://api.timaljob.com/api/files/${dataItem['collectionId']}/${dataItem['id']}/${dataItem['img']}';
         } else {
           pic = 'none';
         }
@@ -223,7 +217,7 @@ Future<List<dynamic>> getCompanyWorkersSearch(
       return response;
     }
 
-    final resultList = await pb.collection('users').getList(
+    final resultList = await pb.collection('user_with_pic').getList(
           page: 1,
           perPage: 25,
           filter:
@@ -233,16 +227,10 @@ Future<List<dynamic>> getCompanyWorkersSearch(
     if (resultList.totalItems > 0) {
       for (var i = 0; i < resultList.items.length; i++) {
         var dataItem = resultList.items[i].toJson();
-        final resulPic = await pb.collection('user_pic').getList(
-              page: 1,
-              perPage: 1,
-              filter: 'user = "${dataItem['id']}"',
-            );
         String pic = '';
-        if (resulPic.items.isNotEmpty) {
-          dynamic picData = resulPic.items[0].toJson();
+        if (dataItem['img'] != null && dataItem['img'].isNotEmpty) {
           pic =
-              'https://api.timaljob.com/api/files/${picData['collectionId']}/${picData['id']}/${picData['img']}';
+              'https://api.timaljob.com/api/files/${dataItem['collectionId']}/${dataItem['id']}/${dataItem['img']}';
         } else {
           pic = 'none';
         }

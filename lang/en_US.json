@@ -204,7 +204,9 @@
     "select_an_option": "Select an option",
     "search_here": "Search here",
     "search": "Search",
-    "Write_to_find_the_address": "Write to find the address"
+    "Write_to_find_the_address": "Write to find the address",
+    "alert": "Alert",
+    "fill": "You must fill out all the fields"
   },
   "workers": {
     "title": "Workers",

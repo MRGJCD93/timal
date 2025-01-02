@@ -202,6 +202,8 @@ Future<void> saveNewProject(
   String client,
   int status,
   String companyId,
+  String completeDataTitle,
+  String completeDataSubtitle,
 ) async {
   final SharedPreferences prefs = await SharedPreferences.getInstance();
   final String? model = prefs.getString('model');
@@ -219,58 +221,77 @@ Future<void> saveNewProject(
   }
 
   try {
-    final body = <String, dynamic>{
-      "name": name,
-      "description": description,
-      "address": address,
-      "client": client,
-      "company": companyId,
-      "status": status
-    };
+    if (name.isNotEmpty &&
+        description.isNotEmpty &&
+        address.isNotEmpty &&
+        client.isNotEmpty) {
+      final body = <String, dynamic>{
+        "name": name,
+        "description": description,
+        "address": address,
+        "client": client,
+        "company": companyId,
+        "status": status
+      };
 
-    if (imageBytes == 'empty') {
-      await pb.collection('projects').create(body: body);
-    } else {
-      final originalImage = img.decodeImage(imageBytes);
-      late List<int> compressedBytes;
+      if (imageBytes == 'empty') {
+        await pb.collection('projects').create(body: body);
+      } else {
+        final originalImage = img.decodeImage(imageBytes);
+        late List<int> compressedBytes;
 
-      if (originalImage != null) {
-        var resizedImage = originalImage;
-        if (originalImage.width > 800) {
-          resizedImage = img.copyResize(originalImage, width: 800);
+        if (originalImage != null) {
+          var resizedImage = originalImage;
+          if (originalImage.width > 800) {
+            resizedImage = img.copyResize(originalImage, width: 800);
+          }
+
+          compressedBytes = img.encodeJpg(resizedImage, quality: 85);
+        } else {
+          compressedBytes = imageBytes;
         }
 
-        compressedBytes = img.encodeJpg(resizedImage, quality: 85);
-      } else {
-        compressedBytes = imageBytes;
+        await pb.collection('projects').create(
+          body: body,
+          files: [
+            http.MultipartFile.fromBytes(
+              'img',
+              compressedBytes,
+              filename: imageName,
+              contentType: MediaType.parse(mimeType.toString()),
+            ),
+          ],
+        );
       }
 
-      await pb.collection('projects').create(
-        body: body,
-        files: [
-          http.MultipartFile.fromBytes(
-            'img',
-            compressedBytes,
-            filename: imageName,
-            contentType: MediaType.parse(mimeType.toString()),
-          ),
-        ],
+      QuickAlert.show(
+        // ignore: use_build_context_synchronously
+        context: context,
+        width: kIsWeb ? 500 : double.infinity,
+        type: QuickAlertType.success,
+        title: title,
+        text: subtitle,
+        confirmBtnText: 'OK',
+        confirmBtnTextStyle: const TextStyle(
+          color: Colors.white,
+        ),
+        confirmBtnColor: const Color(0xFF163564),
+      );
+    } else {
+      QuickAlert.show(
+        // ignore: use_build_context_synchronously
+        context: context,
+        width: kIsWeb ? 500 : double.infinity,
+        type: QuickAlertType.warning,
+        title: completeDataTitle,
+        text: completeDataSubtitle,
+        confirmBtnText: 'OK',
+        confirmBtnTextStyle: const TextStyle(
+          color: Colors.white,
+        ),
+        confirmBtnColor: const Color(0xFF163564),
       );
     }
-
-    QuickAlert.show(
-      // ignore: use_build_context_synchronously
-      context: context,
-      width: kIsWeb ? 500 : double.infinity,
-      type: QuickAlertType.success,
-      title: title,
-      text: subtitle,
-      confirmBtnText: 'OK',
-      confirmBtnTextStyle: const TextStyle(
-        color: Colors.white,
-      ),
-      confirmBtnColor: const Color(0xFF163564),
-    );
   } catch (e) {
     QuickAlert.show(
       // ignore: use_build_context_synchronously

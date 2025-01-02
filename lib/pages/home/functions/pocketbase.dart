@@ -119,50 +119,6 @@ Future<Map<String, dynamic>> getLastProjects(
 
       return projectsArray;
     } else {
-      /* final resultListEm = await pb.collection('workers_project').getList(
-            page: 1,
-            perPage: 50,
-            filter: 'user = "$model"',
-            expand: 'project, user',
-            sort: '-created',
-          );
-      if (resultListEm.totalItems > 0) {
-        int totals = 0;
-        int pending = 0;
-        int completed = 0;
-        int active = 0;
-        final user = resultListEm.items[0].toJson();
-        for (var i = 0; i < resultListEm.items.length; i++) {
-          dynamic foruser = resultListEm.items[i].toJson();
-          if (foruser['expand']['project']['status'] == 0) {
-            //delete
-            totals += 1;
-          } else if (foruser['expand']['project']['status'] == 1) {
-            //active
-            totals += 1;
-            active += 1;
-          } else if (foruser['expand']['project']['status'] == 2) {
-            //pending
-            totals += 1;
-            pending += 1;
-          } else if (foruser['expand']['project']['status'] == 3) {
-            //complete
-            totals += 1;
-            completed += 1;
-          } else if (foruser['expand']['project']['status'] == 4) {
-            //cancelled
-            totals += 1;
-          }
-        }
-        projectsArray['totals'] = totals.toString();
-        projectsArray['pending'] = pending.toString();
-        projectsArray['completed'] = completed.toString();
-        projectsArray['active'] = active.toString();
-        projectsArray['name'] =
-            '${capitalizeFirstLetter(user['expand']['user']['name'])} ${capitalizeFirstLetter(user['expand']['user']['lastname'])}';
-        projectsArray['data'] = resultListEm.items;
-        projectsArray['description'] = 'employee';
- */
       return projectsArray;
     }
   } catch (e) {

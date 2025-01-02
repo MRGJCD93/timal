@@ -23,11 +23,16 @@ Future<dynamic> loginFunction(String user, String pass) async {
           pass,
         );
 
+    final datalogin = authData.toJson();
     final SharedPreferences prefs = await SharedPreferences.getInstance();
     await prefs.setBool('loginpage', true);
     await prefs.setString('token', pb.authStore.token);
     await prefs.setString('model', pb.authStore.model.id);
     await prefs.setString('email', user);
+    await prefs.setString('type', datalogin['record']['type']);
+    await prefs.setString('name', datalogin['record']['name']);
+    await prefs.setString('lastname', datalogin['record']['lastname']);
+    await prefs.setString('company_id', datalogin['record']['company_id']);
 
     if (!kIsWeb) {
       await OneSignal.User.addTagWithKey('email', user);

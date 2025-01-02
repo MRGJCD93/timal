@@ -140,7 +140,7 @@ Future<String> getProfilePic(
 
       return pic;
     } else {
-      return 'https://app.timaljob.com/assets/assets/images/profile_pic.png';
+      return 'https://api.timaljob.com/api/files/z38n046f3v1ra8c/r1zqneymc87fthx/profile_pic_S0l20MdPKu.png';
     }
   } catch (e) {
     QuickAlert.show(
@@ -187,7 +187,7 @@ Future<List<dynamic>> getChatUserData(
       return response;
     }
 
-    final resultList = await pb.collection('users').getList(
+    final resultList = await pb.collection('user_with_pic').getList(
           page: 1,
           perPage: 500,
           filter: 'id != "$model" && company_id = "$companyId"',
@@ -196,18 +196,13 @@ Future<List<dynamic>> getChatUserData(
     if (resultList.totalItems > 0) {
       for (var i = 0; i < resultList.items.length; i++) {
         var dataItem = resultList.items[i].toJson();
-        final resulPic = await pb.collection('user_pic').getList(
-              page: 1,
-              perPage: 1,
-              filter: 'user = "${dataItem['id']}"',
-            );
         String pic = '';
-        if (resulPic.totalItems > 0) {
-          dynamic picData = resulPic.items[0].toJson();
+        if (dataItem['img'] != null && dataItem['img'].isNotEmpty) {
           pic =
-              'https://api.timaljob.com/api/files/${picData['collectionId']}/${picData['id']}/${picData['img']}';
+              'https://api.timaljob.com/api/files/${dataItem['collectionId']}/${dataItem['id']}/${dataItem['img']}';
         } else {
-          pic = 'https://app.timaljob.com/assets/assets/images/profile_pic.png';
+          pic =
+              'https://api.timaljob.com/api/files/z38n046f3v1ra8c/r1zqneymc87fthx/profile_pic_S0l20MdPKu.png';
         }
         Map<String, String> userArray = {
           'name':
@@ -276,18 +271,13 @@ Future<List<dynamic>> getChatCompanyData(
     if (resultList.totalItems > 0) {
       for (var i = 0; i < resultList.items.length; i++) {
         var dataItem = resultList.items[i].toJson();
-        final resulPic = await pb.collection('user_pic').getList(
-              page: 1,
-              perPage: 1,
-              filter: 'user = "${dataItem['expand']['user']['id']}"',
-            );
         String pic = '';
-        if (resulPic.totalItems > 0) {
-          dynamic picData = resulPic.items[0].toJson();
+        if (dataItem['img'] != null && dataItem['img'].isNotEmpty) {
           pic =
-              'https://api.timaljob.com/api/files/${picData['collectionId']}/${picData['id']}/${picData['img']}';
+              'https://api.timaljob.com/api/files/${dataItem['collectionId']}/${dataItem['id']}/${dataItem['img']}';
         } else {
-          pic = 'https://app.timaljob.com/assets/assets/images/profile_pic.png';
+          pic =
+              'https://api.timaljob.com/api/files/z38n046f3v1ra8c/r1zqneymc87fthx/profile_pic_S0l20MdPKu.png';
         }
         Map<String, String> userArray = {
           'name':

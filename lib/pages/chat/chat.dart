@@ -87,7 +87,7 @@ class _ChatPageState extends State<ChatPage> {
           id: 'startmsg',
           name: 'App system',
           profilePhoto:
-              'https://app.timaljob.com/assets/assets/images/newproject.png',
+              'https://api.timaljob.com/api/files/z38n046f3v1ra8c/gsvky444zbvkeq4/newproject_3FI0qqIwrH.png',
         ),
       ];
       final List<dynamic> chatUsers = await getChatUserData(
@@ -386,162 +386,6 @@ class _ChatPageState extends State<ChatPage> {
     }, filter: 'project = "$projectId"');
   }
 
-  /* [
-          Message(
-            id: '1',
-            message: "Hi!",
-            createdAt: DateTime.now(),
-            sentBy: userData['id'],
-            replyMessage: ReplyMessage(
-              messageId: '',
-              message: '',
-              replyTo: '',
-              replyBy: '',
-              messageType: MessageType.text,
-              voiceMessageDuration: null,
-            ),
-            reaction: Reaction(
-              reactions: [],
-              reactedUserIds: [],
-            ),
-            messageType: MessageType.text,
-            voiceMessageDuration: null,
-            status: MessageStatus.read,
-          ),
-          Message(
-            id: '2',
-            message: "Hi!",
-            createdAt: DateTime.now(),
-            sentBy: '2',
-            status: MessageStatus.read,
-          ),
-          Message(
-            id: '3',
-            message: "We can meet?I am free",
-            createdAt: DateTime.now(),
-            sentBy: userData['id'],
-            status: MessageStatus.read,
-          ),
-          Message(
-            id: '4',
-            message: "Can you write the time and place of the meeting?",
-            createdAt: DateTime.now(),
-            sentBy: userData['id'],
-            status: MessageStatus.read,
-          ),
-          Message(
-            id: '5',
-            message: "That's fine",
-            createdAt: DateTime.now(),
-            sentBy: '2',
-            reaction: Reaction(reactions: [
-              '\u{2764}'
-            ], reactedUserIds: [
-              userData['id'],
-            ]),
-            status: MessageStatus.read,
-          ),
-          Message(
-            id: '6',
-            message: "When to go ?",
-            createdAt: DateTime.now(),
-            sentBy: '3',
-            status: MessageStatus.read,
-          ),
-          Message(
-            id: '7',
-            message: "I guess Simform will reply",
-            createdAt: DateTime.now(),
-            sentBy: '4',
-            status: MessageStatus.read,
-          ),
-          Message(
-            id: '8',
-            message: "https://bit.ly/3JHS2Wl",
-            createdAt: DateTime.now(),
-            sentBy: '2',
-            reaction: Reaction(
-              reactions: ['\u{2764}', '\u{1F44D}', '\u{1F44D}'],
-              reactedUserIds: ['2', '3', '4'],
-            ),
-            status: MessageStatus.read,
-            replyMessage: const ReplyMessage(
-              message: "Can you write the time and place of the meeting?",
-              replyTo: '1cbuaf41pxmrq23',
-              replyBy: '2',
-              messageId: '4',
-            ),
-          ),
-          Message(
-            id: '9dt',
-            message: "Done",
-            createdAt: DateTime.now(),
-            sentBy: userData['id'],
-            status: MessageStatus.read,
-            reaction: Reaction(
-              reactions: [
-                '\u{2764}',
-                '\u{2764}',
-                '\u{2764}',
-              ],
-              reactedUserIds: ['2', '3', '4'],
-            ),
-          ),
-          Message(
-            id: '10',
-            message: "Thank you!!",
-            status: MessageStatus.read,
-            createdAt: DateTime.now(),
-            sentBy: userData['id'],
-            reaction: Reaction(
-              reactions: ['\u{2764}', '\u{2764}', '\u{2764}', '\u{2764}'],
-              reactedUserIds: [
-                '2',
-                '4',
-                '3',
-                userData['id'],
-              ],
-            ),
-          ),
-          Message(
-            id: '11',
-            message: "https://miro.medium.com/max/1000/0*s7of7kWnf9fDg4XM.jpeg",
-            createdAt: DateTime.now(),
-            messageType: MessageType.image,
-            sentBy: userData['id'],
-            reaction: Reaction(reactions: ['\u{2764}'], reactedUserIds: ['2']),
-            status: MessageStatus.read,
-          ),
-          Message(
-            id: '12',
-            message: "🤩🤩",
-            createdAt: DateTime.now(),
-            sentBy: '2',
-            status: MessageStatus.read,
-          ),
-        ]
- */
-  /* void _showHideTypingIndicator() {
-    _chatController.setTypingIndicator = !_chatController.showTypingIndicator;
-  } */
-
-  /* void receiveMessage() async {
-    _chatController.addMessage(
-      Message(
-        id: DateTime.now().toString(),
-        message: 'I will schedule the meeting.',
-        createdAt: DateTime.now(),
-        sentBy: '2',
-      ),
-    );
-    await Future.delayed(const Duration(milliseconds: 500));
-    _chatController.addReplySuggestions([
-      const SuggestionItemData(text: 'Thanks.'),
-      const SuggestionItemData(text: 'Thank you very much.'),
-      const SuggestionItemData(text: 'Great.')
-    ]);
-  } */
-
   Future<void> _onSendTap(
     String message,
     ReplyMessage replyMessage,
@@ -576,18 +420,6 @@ class _ChatPageState extends State<ChatPage> {
       isSending = false;
     }
   }
-
-  /* void _onThemeIconTap() {
-    setState(() {
-      if (isDarkTheme) {
-        theme = LightTheme();
-        isDarkTheme = false;
-      } else {
-        theme = DarkTheme();
-        isDarkTheme = true;
-      }
-    });
-  } */
 
   Future<void> loadMoreChats() async {
     if (context.mounted) {
@@ -739,6 +571,11 @@ class _ChatPageState extends State<ChatPage> {
                 enableReplySnackBar: false,
                 enableSwipeToReply: true,
                 enableSwipeToSeeTime: true,
+                enableCurrentUserProfileAvatar: false,
+                enableChatSeparator: true,
+                enableOtherUserName: true,
+                enableOtherUserProfileAvatar: true,
+                enableTextField: true,
               ),
               scrollToBottomButtonConfig: ScrollToBottomButtonConfig(
                 backgroundColor: theme.textFieldBackgroundColor,

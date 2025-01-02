@@ -73,36 +73,36 @@ Future<List<dynamic>> getCompanyUsers(
     }
 
     // fetch a paginated records list
-    final resultList = await pb.collection('users').getList(
+    final resultList = await pb.collection('selected_workers').getList(
           page: page,
           perPage: perPage,
-          filter: 'company_id = "$companyId"',
-          sort: '-created',
+          filter: 'company_id = "$companyId" && project = "$projectId"',
+          sort: '-id',
         );
 
     if (resultList.items.isNotEmpty) {
       for (var i = 0; i < resultList.items.length; i++) {
         dynamic item = resultList.items[i].toJson();
-        final wList = await pb.collection('workers').getList(
+        /* final wList = await pb.collection('workers').getList(
               page: 1,
               perPage: 1,
               filter: 'user = "${item['id']}" && project = "$projectId"',
             );
         if (wList.items.isNotEmpty) {
-          dynamic witem = wList.items[0].toJson();
-          Map<String, dynamic> user = {
-            "name": "${item['name']} ${item['lastname']}",
-            "userId": item['id'],
-            "workerId": witem['id'],
-            "project": projectId,
-            "userType": item['type'],
-            "companyId": companyId,
-            "selected": witem['selected'],
-            "totalItems": resultList.totalItems,
-            'email': item['email'],
-          };
-          result.add(user);
-        } else {
+          dynamic witem = wList.items[0].toJson(); */
+        Map<String, dynamic> user = {
+          "name": item['name'],
+          "userId": item['id_user'],
+          "workerId": item['id_worker'],
+          "project": projectId,
+          "userType": item['type'],
+          "companyId": companyId,
+          "selected": item['selected'] == 1 ? true : false,
+          "totalItems": resultList.totalItems,
+          'email': item['email'],
+        };
+        result.add(user);
+        /* } else {
           Map<String, dynamic> user = {
             "name": "${item['name']} ${item['lastname']}",
             "userId": item['id'],
@@ -115,7 +115,7 @@ Future<List<dynamic>> getCompanyUsers(
             'email': item['email'],
           };
           result.add(user);
-        }
+        } */
       }
       return result;
     } else {
@@ -246,36 +246,37 @@ Future<List<dynamic>> getCompanyUsersSearch(
     }
 
     // fetch a paginated records list
-    final resultList = await pb.collection('users').getList(
+    final resultList = await pb.collection('selected_workers').getList(
           page: 1,
           perPage: 25,
           filter:
-              '(name ~ "$search" || lastname ~ "$search") && company_id = "$companyId"',
-          sort: '-created',
+              '(name ~ "$search") && company_id = "$companyId" && project = "$projectId"',
+          sort: '-id',
         );
 
     if (resultList.items.isNotEmpty) {
       for (var i = 0; i < resultList.items.length; i++) {
         dynamic item = resultList.items[i].toJson();
-        final wList = await pb.collection('workers').getList(
+        /* final wList = await pb.collection('workers').getList(
               page: 1,
               perPage: 1,
               filter: 'user = "${item['id']}" && project = "$projectId"',
             );
         if (wList.items.isNotEmpty) {
-          dynamic witem = wList.items[0].toJson();
-          Map<String, dynamic> user = {
-            "name": "${item['name']} ${item['lastname']}",
-            "userId": item['id'],
-            "workerId": witem['id'],
-            "project": projectId,
-            "userType": item['type'],
-            "companyId": companyId,
-            "selected": witem['selected'],
-            "totalItems": resultList.totalItems,
-          };
-          result.add(user);
-        } else {
+          dynamic witem = wList.items[0].toJson(); */
+        Map<String, dynamic> user = {
+          "name": item['name'],
+          "userId": item['id_user'],
+          "workerId": item['id_worker'],
+          "project": projectId,
+          "userType": item['type'],
+          "companyId": companyId,
+          "selected": item['selected'] == 1 ? true : false,
+          "totalItems": resultList.totalItems,
+          'email': item['email'],
+        };
+        result.add(user);
+        /* } else {
           Map<String, dynamic> user = {
             "name": "${item['name']} ${item['lastname']}",
             "userId": item['id'],
@@ -287,7 +288,7 @@ Future<List<dynamic>> getCompanyUsersSearch(
             "totalItems": resultList.totalItems,
           };
           result.add(user);
-        }
+        } */
       }
       return result;
     } else {

@@ -24,6 +24,8 @@ Future<void> addNewProject(
   String companyId,
   String btnSave,
   String textSelect,
+  String completeDataTitle,
+  String completeDataSubtitle,
   String searchText, {
   bool first = false,
   dynamic profiePic = 'empty',
@@ -395,6 +397,8 @@ Future<void> addNewProject(
                               clientController.value.text,
                               indexSelectedValue!,
                               companyId,
+                              completeDataTitle,
+                              completeDataSubtitle,
                             );
                             await initload();
                             if (context.mounted) {
