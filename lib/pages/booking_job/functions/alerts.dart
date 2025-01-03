@@ -709,10 +709,10 @@ Future<void> editBookingJob(
                           dropdownColor: Colors.white,
                         ),
                         const SizedBox(height: 16),
-                        userType == 'company'
+                        userType == 'company' || userType == 'manager'
                             ? const SizedBox(height: 20)
                             : Container(),
-                        userType == 'company'
+                        userType == 'company' || userType == 'manager'
                             ? MaterialButton(
                                 padding: const EdgeInsets.symmetric(
                                   vertical: kIsWeb ? 30 : 10,
@@ -759,10 +759,10 @@ Future<void> editBookingJob(
                                 ),
                               )
                             : Container(),
-                        userType == 'company'
+                        userType == 'company' || userType == 'manager'
                             ? const SizedBox(height: 16)
                             : Container(),
-                        userType == 'company'
+                        userType == 'company' || userType == 'manager'
                             ? MaterialButton(
                                 padding: const EdgeInsets.symmetric(
                                   vertical: kIsWeb ? 30 : 10,
@@ -807,7 +807,7 @@ Future<void> editBookingJob(
                                 ),
                               )
                             : Container(),
-                        userType == 'company'
+                        userType == 'company' || userType == 'manager'
                             ? const SizedBox(height: 30)
                             : Container(),
                       ],

@@ -404,10 +404,11 @@ class _BookingJobMobileViewState extends State<BookingJobMobileView> {
                         ),
                 ),
         ),
-        floatingActionButtonLocation: userType == 'company'
-            ? FloatingActionButtonLocation.endFloat
-            : null,
-        floatingActionButton: userType == 'company'
+        floatingActionButtonLocation:
+            userType == 'company' || userType == 'manager'
+                ? FloatingActionButtonLocation.endFloat
+                : null,
+        floatingActionButton: userType == 'company' || userType == 'manager'
             ? FloatingActionButton(
                 onPressed: () {
                   addNewBookingJob(

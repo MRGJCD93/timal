@@ -205,7 +205,8 @@ class _BudgetWebViewState extends State<BudgetWebView>
                                       children: [
                                         Row(
                                           children: [
-                                            userType == 'company'
+                                            userType == 'company' ||
+                                                    userType == 'manager'
                                                 ? InkWell(
                                                     child: const Icon(
                                                       Icons.delete,
@@ -274,7 +275,7 @@ class _BudgetWebViewState extends State<BudgetWebView>
                 ),
         ),
         floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
-        floatingActionButton: userType == 'company'
+        floatingActionButton: userType == 'company' || userType == 'manager'
             ? FloatingActionBubble(
                 // animation controller
                 animation: _animation,

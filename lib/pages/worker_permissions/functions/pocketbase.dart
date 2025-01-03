@@ -41,6 +41,7 @@ Future<void> savePermission(
   void Function(String) changeLang,
   Future<void> Function() initload,
   String companyId,
+  bool manager,
   bool project,
   bool worker,
   bool booking,
@@ -104,6 +105,17 @@ Future<void> savePermission(
         "calendar": calendar,
       });
     }
+    if (manager == true) {
+      await pb.collection('users').update(
+        userId.toString(),
+        body: {"type": "manager"},
+      );
+    } else {
+      await pb.collection('users').update(
+        userId.toString(),
+        body: {"type": "employee"},
+      );
+    }
     QuickAlert.show(
       // ignore: use_build_context_synchronously
       context: context,
@@ -142,6 +154,7 @@ Future<dynamic> getPermission(
   String userId,
 ) async {
   dynamic response = [];
+  dynamic additionalResponse = false;
   try {
     final SharedPreferences prefs = await SharedPreferences.getInstance();
     final String? model = prefs.getString('model');
@@ -154,24 +167,27 @@ Future<dynamic> getPermission(
 
     if (!pb.authStore.isValid) {
       if (!context.mounted) {
-        return response;
+        return [response, additionalResponse];
       }
       closeSession(
         context,
         changeLang,
       );
-      return response;
+      return [response, additionalResponse];
     }
 
     final resultListFirst = await pb.collection('worker_permissions').getList(
           page: 1,
           perPage: 1,
           filter: 'company = "$companyId" && user = "$userId"',
+          expand: 'user',
         );
 
     if (resultListFirst.items.isNotEmpty) {
       response = resultListFirst.items[0].toJson();
-      return response;
+      additionalResponse =
+          response['expand']['user']['type'] == 'manager' ? true : false;
+      return [response, additionalResponse];
     } else {
       final resultList = await pb.collection('permissions').getList(
             page: 1,
@@ -181,9 +197,9 @@ Future<dynamic> getPermission(
 
       if (resultList.items.isNotEmpty) {
         response = resultList.items[0].toJson();
-        return response;
+        return [response, additionalResponse];
       } else {
-        return response;
+        return [response, additionalResponse];
       }
     }
   } catch (e) {
@@ -200,6 +216,6 @@ Future<dynamic> getPermission(
       ),
       confirmBtnColor: const Color(0xFF163564),
     );
-    return response;
+    return [response, additionalResponse];
   }
 }

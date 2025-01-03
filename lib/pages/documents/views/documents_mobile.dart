@@ -322,7 +322,8 @@ class _DocumentsMobileViewState extends State<DocumentsMobileView> {
                                         }
                                       },
                                       onLongPress: () {
-                                        if (userType == 'company') {
+                                        if (userType == 'company' ||
+                                            userType == 'manager') {
                                           nameController.text = item['name'];
                                           editFolderOrFileName(
                                             context,

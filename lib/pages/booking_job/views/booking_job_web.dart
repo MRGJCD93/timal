@@ -387,39 +387,44 @@ class _BookingJobWebViewState extends State<BookingJobWebView> {
                   ),
                 ),
         ),
-        floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
-        floatingActionButton: FloatingActionButton(
-          onPressed: () {
-            addNewBookingJob(
-              context,
-              newJobController,
-              newDescriptionController,
-              newDateController,
-              newHourController,
-              langdata.getValue(route: ['job_name']),
-              langdata.getValue(route: ['job_description']),
-              langdata.getValue(route: ['job_range_date']),
-              langdata.getValue(route: ['job_range_hour']),
-              widget.changeLang,
-              loadBookingJob,
-              langdata.getValue(route: ['saved']),
-              langdata.getValue(route: ['booking_job_saved']),
-              langdata.getValue(route: ['booking_job']),
-              project,
-              langdata.getValue(route: ['save']),
-              langdata.getValue(route: ['select_a_worker']),
-              companyId,
-              emailUser,
-              selectedOption: workers,
-              selectedOptionId: workersId,
-            );
-          },
-          backgroundColor: const Color(0xFF163564),
-          child: const Icon(
-            Icons.add,
-            color: Colors.white,
-          ),
-        ),
+        floatingActionButtonLocation:
+            userType == 'company' || userType == 'manager'
+                ? FloatingActionButtonLocation.endFloat
+                : null,
+        floatingActionButton: userType == 'company' || userType == 'manager'
+            ? FloatingActionButton(
+                onPressed: () {
+                  addNewBookingJob(
+                    context,
+                    newJobController,
+                    newDescriptionController,
+                    newDateController,
+                    newHourController,
+                    langdata.getValue(route: ['job_name']),
+                    langdata.getValue(route: ['job_description']),
+                    langdata.getValue(route: ['job_range_date']),
+                    langdata.getValue(route: ['job_range_hour']),
+                    widget.changeLang,
+                    loadBookingJob,
+                    langdata.getValue(route: ['saved']),
+                    langdata.getValue(route: ['booking_job_saved']),
+                    langdata.getValue(route: ['booking_job']),
+                    project,
+                    langdata.getValue(route: ['save']),
+                    langdata.getValue(route: ['select_a_worker']),
+                    companyId,
+                    emailUser,
+                    selectedOption: workers,
+                    selectedOptionId: workersId,
+                  );
+                },
+                backgroundColor: const Color(0xFF163564),
+                child: const Icon(
+                  Icons.add,
+                  color: Colors.white,
+                ),
+              )
+            : null,
       ),
     );
   }

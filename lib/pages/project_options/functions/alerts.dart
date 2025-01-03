@@ -129,7 +129,8 @@ Future<void> updateProject(
                               right: 5,
                               child: GestureDetector(
                                 onTap: () async {
-                                  if (userType == 'company') {
+                                  if (userType == 'company' ||
+                                      userType == 'manager') {
                                     Uint8List imageBytes;
                                     String? mimeType;
                                     String? imgName;
@@ -173,7 +174,10 @@ Future<void> updateProject(
                         ),
                         const SizedBox(height: 20),
                         TextField(
-                          readOnly: userType == 'company' ? false : true,
+                          readOnly:
+                              userType == 'company' || userType == 'manager'
+                                  ? false
+                                  : true,
                           controller: nameController,
                           decoration: InputDecoration(
                             labelText: labelName,
@@ -201,7 +205,10 @@ Future<void> updateProject(
                         ),
                         const SizedBox(height: 16),
                         TextField(
-                          readOnly: userType == 'company' ? false : true,
+                          readOnly:
+                              userType == 'company' || userType == 'manager'
+                                  ? false
+                                  : true,
                           controller: descriptionController,
                           decoration: InputDecoration(
                             labelText: labelDescription,
@@ -301,7 +308,10 @@ Future<void> updateProject(
                         ),
                         const SizedBox(height: 16),
                         TextField(
-                          readOnly: userType == 'company' ? false : true,
+                          readOnly:
+                              userType == 'company' || userType == 'manager'
+                                  ? false
+                                  : true,
                           controller: clientController,
                           decoration: InputDecoration(
                             labelText: labelClient,
@@ -328,7 +338,7 @@ Future<void> updateProject(
                           ),
                         ),
                         const SizedBox(height: 16),
-                        userType == 'company'
+                        userType == 'company' || userType == 'manager'
                             ? DropdownButtonFormField<String>(
                                 value: selectedValue,
                                 items: [
@@ -344,7 +354,8 @@ Future<void> updateProject(
                                   );
                                 }).toList(),
                                 onChanged: (newValue) {
-                                  if (userType == 'company') {
+                                  if (userType == 'company' ||
+                                      userType == 'manager') {
                                     if (newValue == 'Pending') {
                                       if (context.mounted) {
                                         setState(() {
@@ -411,10 +422,10 @@ Future<void> updateProject(
                               )
                             : Container(),
                         const SizedBox(height: 16),
-                        userType == 'company'
+                        userType == 'company' || userType == 'manager'
                             ? const SizedBox(height: 20)
                             : Container(),
-                        userType == 'company'
+                        userType == 'company' || userType == 'manager'
                             ? MaterialButton(
                                 padding: const EdgeInsets.symmetric(
                                   vertical: kIsWeb ? 30 : 10,
@@ -463,7 +474,7 @@ Future<void> updateProject(
                                 ),
                               )
                             : Container(),
-                        userType == 'company'
+                        userType == 'company' || userType == 'manager'
                             ? const SizedBox(height: 16)
                             : Container(),
                         const SizedBox(height: 20),
@@ -617,10 +628,10 @@ Future<void> savePayProject(
                           ),
                         ),
                         const SizedBox(height: 16),
-                        userType == 'company'
+                        userType == 'company' || userType == 'manager'
                             ? const SizedBox(height: 20)
                             : Container(),
-                        userType == 'company'
+                        userType == 'company' || userType == 'manager'
                             ? MaterialButton(
                                 padding: const EdgeInsets.symmetric(
                                   vertical: kIsWeb ? 30 : 10,
@@ -665,7 +676,7 @@ Future<void> savePayProject(
                                 ),
                               )
                             : Container(),
-                        userType == 'company'
+                        userType == 'company' || userType == 'manager'
                             ? const SizedBox(height: 16)
                             : Container(),
                         const SizedBox(height: 20),

@@ -319,7 +319,8 @@ class _DocumentsWebViewState extends State<DocumentsWebView> {
                                           }
                                         },
                                         onLongPress: () {
-                                          if (userType == 'company') {
+                                          if (userType == 'company' ||
+                                              userType == 'manager') {
                                             nameController.text = item['name'];
                                             editFolderOrFileName(
                                               context,

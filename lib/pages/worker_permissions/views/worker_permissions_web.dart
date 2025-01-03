@@ -22,6 +22,7 @@ class WorkerPermissionsWebView extends StatefulWidget {
 
 class _WorkerPermissionsWebViewState extends State<WorkerPermissionsWebView> {
   bool loading = true;
+  bool manager = false;
   bool project = true;
   bool worker = true;
   bool booking = true;
@@ -76,14 +77,15 @@ class _WorkerPermissionsWebViewState extends State<WorkerPermissionsWebView> {
       if (context.mounted) {
         setState(() {
           companyData = company;
-          project = permission['project'];
-          worker = permission['worker'];
-          booking = permission['booking'];
-          budget = permission['budget'];
-          payment = permission['payment'];
-          documents = permission['documents'];
-          chat = permission['chat'];
-          calendar = permission['calendar'];
+          manager = permission[1];
+          project = permission[0]['project'];
+          worker = permission[0]['worker'];
+          booking = permission[0]['booking'];
+          budget = permission[0]['budget'];
+          payment = permission[0]['payment'];
+          documents = permission[0]['documents'];
+          chat = permission[0]['chat'];
+          calendar = permission[0]['calendar'];
           loading = false;
         });
       }
@@ -134,6 +136,26 @@ class _WorkerPermissionsWebViewState extends State<WorkerPermissionsWebView> {
                     ),
                     child: Column(
                       children: [
+                        ListTile(
+                          leading: const Icon(
+                            Icons.supervised_user_circle_sharp,
+                          ),
+                          title: const Text(
+                            'Manager',
+                          ),
+                          trailing: Checkbox(
+                            value: manager,
+                            activeColor: const Color(0xFF163564),
+                            onChanged: (bool? value) {
+                              if (context.mounted) {
+                                setState(() {
+                                  manager = value ?? false;
+                                });
+                              }
+                            },
+                          ),
+                        ),
+                        const Divider(),
                         ListTile(
                           leading: const Icon(
                             Icons.architecture,
@@ -316,6 +338,7 @@ class _WorkerPermissionsWebViewState extends State<WorkerPermissionsWebView> {
                 widget.changeLang,
                 loadPermission,
                 companyData['id'].toString(),
+                manager,
                 project,
                 worker,
                 booking,
