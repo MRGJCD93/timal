@@ -1,6 +1,5 @@
 import 'package:fast_cached_network_image/fast_cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:timal/pages/home/functions/utils.dart';
 
 class ProjectComponent extends StatelessWidget {
   final String img;
@@ -23,91 +22,95 @@ class ProjectComponent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      onTap: () {
-        goToProjectById(context, id, changeLang, mobileRouter, companyId);
-      },
-      child: Container(
-        decoration: BoxDecoration(
-          color: Colors.white,
-          border: Border.all(
-            color: const Color.fromARGB(255, 238, 238, 238),
-          ),
-          borderRadius: const BorderRadius.all(
-            Radius.circular(8),
-          ),
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        border: Border.all(
+          color: const Color.fromARGB(255, 238, 238, 238),
         ),
-        padding: const EdgeInsets.symmetric(
-          vertical: 10,
-          horizontal: 12,
+        borderRadius: const BorderRadius.all(
+          Radius.circular(8),
         ),
-        margin: const EdgeInsets.symmetric(
-          vertical: 2,
-        ),
-        child: Row(
-          children: [
-            ClipOval(
-              child: img == ''
-                  ? Image.asset(
-                      'assets/images/newproject.png',
-                      height: 60,
-                      width: 60,
-                    )
-                  : FastCachedImage(
-                      url: img,
-                      height: 60,
-                      width: 60,
-                      fit: BoxFit.cover,
-                      fadeInDuration: const Duration(seconds: 1),
-                      errorBuilder: (context, exception, stacktrace) {
-                        return Image.asset(
-                          'assets/images/newproject.png',
-                          height: 60,
-                          width: 60,
-                        );
-                      },
-                      loadingBuilder: (context, progress) {
-                        return Center(
-                          child: SizedBox(
-                            width: 40,
-                            height: 40,
-                            child: CircularProgressIndicator(
-                              color: const Color(0xFF64b5f6),
-                              value: progress.progressPercentage.value,
-                            ),
+      ),
+      padding: const EdgeInsets.symmetric(
+        vertical: 10,
+        horizontal: 12,
+      ),
+      margin: const EdgeInsets.symmetric(
+        vertical: 2,
+      ),
+      child: Row(
+        children: [
+          ClipOval(
+            child: img == ''
+                ? Image.asset(
+                    'assets/images/newproject.png',
+                    height: 60,
+                    width: 60,
+                  )
+                : FastCachedImage(
+                    url: img,
+                    height: 60,
+                    width: 60,
+                    fit: BoxFit.cover,
+                    fadeInDuration: const Duration(seconds: 1),
+                    errorBuilder: (context, exception, stacktrace) {
+                      return Image.asset(
+                        'assets/images/newproject.png',
+                        height: 60,
+                        width: 60,
+                      );
+                    },
+                    loadingBuilder: (context, progress) {
+                      return Center(
+                        child: SizedBox(
+                          width: 40,
+                          height: 40,
+                          child: CircularProgressIndicator(
+                            color: const Color(0xFF64b5f6),
+                            value: progress.progressPercentage.value,
                           ),
-                        );
-                      },
-                    ),
-            ),
-            const SizedBox(
-              width: 12,
-            ),
-            Container(
-              margin: const EdgeInsets.symmetric(
-                horizontal: 10,
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    title,
-                    style: const TextStyle(
-                      fontWeight: FontWeight.w600,
-                      fontSize: 16,
-                    ),
+                        ),
+                      );
+                    },
                   ),
-                  Text(
-                    subtitle,
-                    style: const TextStyle(
-                      color: Colors.grey,
-                    ),
-                  ),
-                ],
-              ),
+          ),
+          const SizedBox(
+            width: 12,
+          ),
+          Container(
+            margin: const EdgeInsets.symmetric(
+              horizontal: 10,
             ),
-          ],
-        ),
+            constraints: BoxConstraints(
+              maxWidth: MediaQuery.of(context).size.width * 0.6,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  title,
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w600,
+                    fontSize: 16,
+                  ),
+                  overflow: TextOverflow.ellipsis,
+                ),
+                const SizedBox(
+                  height: 4,
+                ),
+                Text(
+                  subtitle,
+                  style: const TextStyle(
+                    color: Colors.grey,
+                  ),
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }

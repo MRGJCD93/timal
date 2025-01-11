@@ -34,7 +34,7 @@ class DataBoxComponent extends StatelessWidget {
           Container(
             margin: const EdgeInsets.symmetric(
               vertical: 10,
-              horizontal: 12,
+              horizontal: 8,
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -61,7 +61,7 @@ class DataBoxComponent extends StatelessWidget {
           ),
           Container(
             margin: const EdgeInsets.symmetric(
-              horizontal: 10,
+              horizontal: 8,
             ),
             padding: const EdgeInsets.all(2),
             decoration: const BoxDecoration(

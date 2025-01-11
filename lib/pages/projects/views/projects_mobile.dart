@@ -72,7 +72,7 @@ class _ProjectsMobileViewState extends State<ProjectsMobileView> {
     try {
       final SharedPreferences prefs = await SharedPreferences.getInstance();
       final String? type = prefs.getString('type');
-      final String? companyIdload = prefs.getString('company_id');
+      final String? companyIdload = prefs.getString('companyId');
 
       if (!mounted) return; // Check if still mounted after async call
 
@@ -87,7 +87,7 @@ class _ProjectsMobileViewState extends State<ProjectsMobileView> {
           perPage,
         );
 
-        if (!mounted) return; // Final check before updating the state
+        if (!mounted) return;
 
         setState(() {
           isLast = projectData[0].isNotEmpty
